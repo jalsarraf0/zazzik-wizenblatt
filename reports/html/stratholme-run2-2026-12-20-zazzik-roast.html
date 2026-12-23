@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stratholme Clear 2 — Zazzik Wizenblatt Graded Roast & Audit · Sun, Dec 20, 2026</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.36in 0.42in 0.30in 0.42in;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Grade Colors (F through S+) */
+  .g-s  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); color: #fef08a; border-color: #f59e0b; }
+  .g-a  { background: #d1fae5; color: #065f46; border-color: #34d399; }
+  .g-b  { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+  .g-c  { background: #fef3c7; color: #92400e; border-color: #fbbf24; }
+  .g-d  { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
+  .g-f  { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+  .g-na { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+  /* Cover Banner */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #13382c 68%, #1b4332 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 16px 11px 16px;
+    margin-bottom: 9px;
+    border-bottom: 3px solid #f59e0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-banner-left { flex: 1; }
+  .cover-eyebrow {
+    font-size: 6.9pt;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .cover-title {
+    font-size: 13.8pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.14;
+    margin-bottom: 3px;
+  }
+  .cover-sub {
+    font-size: 7.5pt;
+    color: #cbd5e1;
+  }
+  .auditor-stamp {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid #f59e0b;
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stamp-label {
+    font-size: 6.0pt;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+  }
+  .stamp-name {
+    font-size: 9.8pt;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.18;
+  }
+  .stamp-role {
+    font-size: 6.4pt;
+    color: #cbd5e1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .stat-card.accent-green { border-top-color: #059669; }
+  .stat-card.accent-amber { border-top-color: #d97706; }
+  .stat-card.accent-red   { border-top-color: #dc2626; }
+  .stat-label {
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 1px;
+  }
+  .stat-val {
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .stat-sub {
+    font-size: 6.7pt;
+    color: #475569;
+    margin-top: 1.5px;
+  }
+
+  .encounter-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .enc-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2.5px;
+  }
+  .enc-name {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .enc-tag {
+    font-size: 5.9pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-kill  { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .tag-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .enc-desc {
+    font-size: 6.9pt;
+    color: #475569;
+    line-height: 1.3;
+  }
+
+  .cover-sec-title {
+    font-size: 8.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.15pt;
+    margin-bottom: 4px;
+    border: 1px solid #cbd5e1;
+  }
+  table.roster-table.compact {
+    font-size: 6.95pt;
+  }
+  table.roster-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 5.5px;
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  table.roster-table thead th.num,
+  table.roster-table thead th.center { text-align: center; }
+  table.roster-table thead th.right { text-align: right; }
+  table.roster-table tbody td {
+    padding: 4.5px 5.5px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.roster-table.compact tbody td {
+    padding: 2.9px 5px;
+  }
+  table.roster-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.roster-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.roster-table td.center {
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.roster-table td.col-name { line-height: 1.14; }
+  .sub-spec {
+    font-size: 6.2pt;
+    color: #64748b;
+  }
+  .col-stat {
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .delta-pos { color: #059669; font-weight: 700; }
+  .delta-neg { color: #dc2626; font-weight: 700; }
+  .delta-mid { color: #b45309; font-weight: 700; }
+
+  .grade-pill {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    min-width: 24px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .benchmark-note {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0f766e;
+    border-radius: 4px;
+    padding: 4.5px 8px;
+    font-size: 6.55pt;
+    color: #334155;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .legend-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .legend-chip {
+    display: inline-block;
+    font-size: 5.9pt;
+    font-weight: 800;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+  }
+
+  .table-footnote {
+    font-size: 6.35pt;
+    color: #64748b;
+    margin-bottom: 7px;
+    line-height: 1.28;
+  }
+
+  .cover-roast-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    font-size: 7.75pt;
+    line-height: 1.35;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .takeaway-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 6.5px 8px;
+  }
+  .takeaway-card.tk-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .takeaway-card.tk-navy {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-left-color: #1e3a5f;
+  }
+  .takeaway-card.tk-green {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .tk-num {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #92400e;
+    margin-bottom: 1.5px;
+  }
+  .tk-red .tk-num   { color: #991b1b; }
+  .tk-navy .tk-num  { color: #1e3a5f; }
+  .tk-green .tk-num { color: #065f46; }
+  .tk-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 2px;
+    line-height: 1.18;
+  }
+  .tk-body {
+    font-size: 6.95pt;
+    color: #334155;
+    line-height: 1.32;
+  }
+
+  /* Role Badges */
+  .role-badge {
+    display: inline-block;
+    font-size: 6.0pt;
+    font-weight: 800;
+    padding: 1.5px 5px;
+    border-radius: 10px;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-tank   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .badge-melee  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .badge-ranged { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .badge-healer { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+  /* Player Pages */
+  .player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 9px;
+    gap: 10px;
+  }
+  .player-header-left { flex: 1; }
+  .player-eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-name {
+    font-size: 16.5pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.08;
+    letter-spacing: -0.35px;
+  }
+  .player-meta {
+    font-size: 8.1pt;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .overall-grade-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    text-align: center;
+  }
+  .og-label {
+    font-size: 5.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+  }
+  .og-val {
+    font-size: 20pt;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+
+  /* 5-Category Grade Strip */
+  .grade-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .cat-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5.5px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-name {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #475569;
+    margin-bottom: 3px;
+    line-height: 1.15;
+  }
+  .cat-pill {
+    font-size: 10.5pt;
+    font-weight: 900;
+    padding: 1.5px 9px;
+    border-radius: 5px;
+    border: 1.5px solid transparent;
+    min-width: 36px;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+  .cat-note {
+    font-size: 6.2pt;
+    color: #475569;
+    line-height: 1.18;
+  }
+
+  /* Zazzik Opening Roast */
+  .opener-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4.5px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: 8.45pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin-bottom: 9px;
+  }
+  .opener-tag {
+    display: inline-block;
+    font-size: 6.4pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+
+  /* Per-Run Numbers Table */
+  table.metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.55pt;
+    margin-bottom: 9px;
+    border: 1px solid #cbd5e1;
+  }
+  table.metrics-table thead th {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 6.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    padding: 4.5px 7px;
+    text-align: left;
+  }
+  table.metrics-table tbody td {
+    padding: 5.5px 7px;
+    background: #f8fafc;
+    color: #0f172a;
+    vertical-align: top;
+    border-right: 1px solid #e2e8f0;
+    line-height: 1.3;
+  }
+  table.metrics-table tbody td:last-child { border-right: none; }
+  .m-big {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    display: block;
+  }
+  .m-sub {
+    font-size: 6.65pt;
+    color: #475569;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .section {
+    margin-bottom: 8.5px;
+  }
+  .sec-title {
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-bar {
+    display: inline-block;
+    width: 3.5px;
+    height: 11px;
+    border-radius: 2px;
+  }
+  .bar-navy    { background: #1e3a5f; }
+  .bar-emerald { background: #059669; }
+  .bar-amber   { background: #d97706; }
+  .bar-red     { background: #dc2626; }
+
+  ul.well-list, ol.fix-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+  ul.well-list li {
+    margin-bottom: 4.5px;
+    font-size: 8.15pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  ol.fix-list li {
+    margin-bottom: 6px;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.well-list li strong, ol.fix-list li strong {
+    color: #0f172a;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.6pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / GRADED RUN LEDGER -->
+  <section class="page">
+    <div class="page-inner">
+      <div class="cover-banner">
+        <div class="cover-banner-left">
+          <div class="cover-eyebrow">STEAMWHEEDLE CARTEL AUDIT OFFICE · BOOTY BAY & GADGETZAN · WOW FOREVER (1.60.1)</div>
+          <div class="cover-title">Stratholme Clear 2 — Zazzik’s Graded Roast & Audit</div>
+          <div class="cover-sub">Sun, Dec 20, 2026 (10:03 PM CT) &nbsp;·&nbsp; Full Clear (0 Wipes) &nbsp;·&nbsp; 44:29 Speed Pace &nbsp;·&nbsp; 5-Man &nbsp;·&nbsp; WCL b4NjtX6WRhDmQZAY (fight=14)</div>
+        </div>
+        <div class="auditor-stamp">
+          <div class="stamp-label">Certified Audit By</div>
+          <div class="stamp-name">Zazzik Wizenblatt</div>
+          <div class="stamp-role">Senior Raid &amp; Dungeon Auditor · Steamwheedle Cartel</div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card accent-green">
+              <div class="stat-label">Clear Clock</div>
+              <div class="stat-val">44:29</div>
+              <div class="stat-sub">0 wipes · 10:03 PM CT · Crisp!</div>
+            </div>
+<div class="stat-card ">
+              <div class="stat-label">DPS + Tank Dmg</div>
+              <div class="stat-val">2.25m</div>
+              <div class="stat-sub">842.2 DPS (4 verified players)</div>
+            </div>
+<div class="stat-card accent-amber">
+              <div class="stat-label">Solo Healer</div>
+              <div class="stat-val">355.8k</div>
+              <div class="stat-sub">Sylvie 133.3 HPS · 53.00% OH!</div>
+            </div>
+<div class="stat-card accent-green">
+              <div class="stat-label">Repair Bill</div>
+              <div class="stat-val">1 Death</div>
+              <div class="stat-sub">Sylvie 21:10 Mind Flay · 4 at 0D</div>
+            </div>
+      </div>
+
+      <div class="encounter-strip">
+        <div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Steamwheedle Tempo</span>
+                <span class="enc-tag tag-kill">44:29 · 0 Wipes</span>
+              </div>
+              <div class="enc-desc"><strong>Aludra Vashai (76.78% active, +4.0% vs tank median, 0D)</strong> drove a brisk sub-45-minute clear that finally stopped burning Cartel overtime!</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">WCL Median Reality Check</span>
+                <span class="enc-tag tag-mixed">Only Aludra Beat 50th%</span>
+              </div>
+              <div class="enc-desc"><strong>Sorry (-5.2% @ ilvl 56)</strong> came close, while both Shadow Priests trailed the 251.95 median (<strong>Los Pants -18.1%</strong>, <strong>Pill Papa -28.4%</strong>).</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Two Smudges on the Ledger</span>
+                <span class="enc-tag tag-red">53% OH · 0 Pots</span>
+              </div>
+              <div class="enc-desc"><strong>Sylvie’s 53.00% overheal + 21:10 Mind Flay death</strong> (the run’s sole casualty) and <strong>0 WCL summary potions</strong> across all 5 players kept grades off the ceiling!</div>
+            </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-navy"></span>5-Player Stratholme Clear 2 Graded Payroll & WCL Forever Median Audit (fight=14)</div>
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Player &amp; Spec</th>
+            <th>Role</th>
+            <th class="right">ilvl</th>
+            <th>Run Output vs. WCL Forever 50th%</th>
+            <th class="right">Int.</th>
+            <th class="right">Disp.</th>
+            <th class="right">Deaths</th>
+            <th class="center">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="col-name"><strong>1. Sorry Apslar</strong><div class="sub-spec">Combat Rogue</div></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">56</td>
+          <td class="col-stat">257.1 DPS vs 271.10 <span class='delta-mid'>(-5.2%)</span> · 686.3k</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+          <td class="center"><span class="grade-pill g-b">B+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>2. Los Pants</strong><div class="sub-spec">Shadow Priest</div></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">54–55</td>
+          <td class="col-stat">206.4 DPS vs 251.95 <span class='delta-neg'>(-18.1%)</span> · 551.1k</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+          <td class="center"><span class="grade-pill g-c">C+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>3. Aludra Vashai</strong><div class="sub-spec">Prot Warrior (11/8/32)</div></td>
+          <td><span class="role-badge badge-tank">TANK</span></td>
+          <td class="num">61</td>
+          <td class="col-stat">198.4 DPS vs 190.85 <span class='delta-pos'>(+4.0%)</span> · 76.8% act.</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+          <td class="center"><span class="grade-pill g-a">A-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>4. Pill Papa</strong><div class="sub-spec">Shadow Priest</div></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">53</td>
+          <td class="col-stat">180.3 DPS vs 251.95 <span class='delta-neg'>(-28.4%)</span> · 37.7k VE</td>
+          <td class="num">0</td>
+          <td class="num">4</td>
+          <td class="num">0</td>
+          <td class="center"><span class="grade-pill g-c">C</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>5. Sylvie Stormrider</strong><div class="sub-spec">Resto Druid (5/0/46)</div></td>
+          <td><span class="role-badge badge-healer">HEALER</span></td>
+          <td class="num">57–61</td>
+          <td class="col-stat">133.3 HPS vs 187.93 <span class='delta-neg'>(-29.1%)</span> · 53.0% OH</td>
+          <td class="num">0</td>
+          <td class="num">—*</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C-</span></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="benchmark-note">
+        <strong>Grading Key (F–S+ Scale):</strong>
+        <span class="legend-inline">
+          <span class="legend-chip g-s">S+ / S / S-</span>
+          <span class="legend-chip g-a">A</span>
+          <span class="legend-chip g-b">B</span>
+          <span class="legend-chip g-c">C</span>
+          <span class="legend-chip g-d">D</span>
+          <span class="legend-chip g-f">F</span>
+          <span class="legend-chip g-na">—* / N/A</span>
+        </span>
+        &nbsp;<strong>S+/S/S-</strong> = Cartel Hall of Fame (crushing WCL median + spotless execution); <strong>A</strong> = strong / above median; <strong>B</strong> = solid / near median; <strong>C</strong> = passable / mixed; <strong>D</strong> = below par / leaking gold; <strong>F</strong> = Cartel disaster. Benchmarks are verified 2-week WCL Forever 50th% medians across all ilvls (no ilvl-bracket filter yet); each player’s ilvl is noted alongside their delta.
+      </div>
+
+      <div class="table-footnote">
+        Audited Ledger: WCL Forever <strong>b4NjtX6WRhDmQZAY</strong> (<code>fight=14</code>, Stratholme Clear 2, 10:03 PM CT, Sun Dec 20, 2026; 44:29 / 2,669s; 1 death). *<code>—*</code> marks interrupt/dispel totals not split per run in the WCL summary for multi-session players; <code>0</code> values and Pill Papa’s exact 1-run counts (0 int, 4 disp) are 100% verified for this run. WCL summary Potions column = 0 for all 5 players.
+      </div>
+
+      <div class="cover-roast-box">
+        <strong>Zazzik Wizenblatt’s Verdict:</strong> Now THIS at least looks like a group that understands time is money! <strong>Aludra Vashai’s 76.78% active tanking (+4.0% vs WCL median, 0 deaths)</strong> dragged everyone to a crisp <strong>44:29 full clear</strong>, and <strong>Sorry Apslar (-5.2% at ilvl 56, 0 deaths)</strong> nearly cracked the all-ilvl Rogue median. Before anyone asks for a bonus, though: both Shadow Priests still sat <strong>-18.1% and -28.4% below median</strong>, <strong>Sylvie ate the lone death to Mind Flay while overhealing 53%</strong>, and all five of you still logged <strong>0 WCL potions</strong>!
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-amber"></span>Three Cartel Auditor Takeaways (Stop Burning Time &amp; Copper!)</div>
+      <div class="takeaways-grid">
+        <div class="takeaway-card tk-green">
+              <div class="tk-num">Audit Finding 1 · Tempo Pays Gold</div>
+              <div class="tk-title">76.78% Tank Active = 44:29 Clear</div>
+              <div class="tk-body">Aludra’s relentless chain-pulling kept all four DPS/Tank players between <strong>180 and 257 DPS</strong> with zero wipes—proof that tank pace is the biggest DPS buff in 5-mans!</div>
+            </div>
+<div class="takeaway-card tk-amber">
+              <div class="tk-num">Audit Finding 2 · Shadow Priest Gap</div>
+              <div class="tk-title">Los Pants (-18.1%) & Pill Papa (-28.4%)</div>
+              <div class="tk-body">Lower ilvl (53–55) softens part of the shortfall vs the 251.95 Shadow Priest median, but <strong>0 WCL Mana Pots</strong> and missed multi-DoT uptime left 45–70 DPS on the floor.</div>
+            </div>
+<div class="takeaway-card tk-red">
+              <div class="tk-num">Audit Finding 3 · Lone Healer Slip</div>
+              <div class="tk-title">53.00% Overheal & 21:10 Mind Flay</div>
+              <div class="tk-body">Sylvie kept all 4 teammates 100% deathless, then ate the run’s only death to a <strong>Mind Flay</strong> while pouring over half her healing into full bars—trim OH and kick casters!</div>
+            </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+        <span>Page 1 of 6</span>
+      </footer>
+    </div>
+  </section>
+
+  
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>STRATHOLME CLEAR 2 · PLAYER AUDIT #1</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Sorry Apslar</div>
+            <div class="player-meta">Combat Rogue &nbsp;·&nbsp; ilvl 56 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-b">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">B+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">-5.2% @ ilvl 56</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime & Pace</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">44:29 speed pace</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">0 deaths!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-na">—*</div>
+              <div class="cat-note">Unsplit multi-run</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Prep & Consumes</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 WCL potions</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Alright, <strong>Sorry Apslar</strong> (Combat Rogue, ilvl 56), Zazzik’s pencil is grudgingly impressed: pumping <strong>257.1 DPS (686.3k)</strong> with <strong>0 deaths</strong> puts you just <strong>-5.2% shy of the all-ilvl WCL Forever Stratholme Combat Rogue median (271.10 DPS)</strong> while wearing ilvl 56 gear! That’s solid Booty Bay ROI—so why didn’t you grab an A? Because you STILL printed <strong>0 WCL summary potions</strong>! Spend two silver on consumables next run and you’ll blow right past 271.10!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Per-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility &amp; Consumes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="m-big">686.3k</span><span class="m-sub">257.1 DPS (#1 in run)</span></td>
+<td><span class="m-big">271.10 DPS</span><span class="m-sub">Combat Rogue (n=15,918)</span></td>
+<td><span class="m-big"><span class='delta-mid'>-5.2%</span></span><span class="m-sub">Wearing ilvl 56 gear</span></td>
+<td><span class="m-big">0 Deaths</span><span class="m-sub">Brisk 44:29 sprint</span></td>
+<td><span class="m-big">0 WCL Pots</span><span class="m-sub">Int/Disp —* (unsplit)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What Didn’t Completely Bankrupt Us</h2>
+          <ul class="well-list">
+            <li><strong>Within 5.2% of the all-ilvl Rogue median at ilvl 56 (257.1 DPS, 0 deaths):</strong> Carried #1 damage (+135.2k ahead of #2 Los Pants) without donating a single copper to the repair anvil.</li>
+<li><strong>Matched Aludra’s 44:29 speed pace seamlessly:</strong> Stayed glued to packs so Blade Flurry and Adrenaline Rush paid full dividends.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Zazzik’s Roast &amp; Biggest Fixes (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Spend a few silver on consumables (0 WCL pots!) to crush 271.10 DPS:</strong> You were only 14 DPS short of the all-ilvl median—popping <strong>Thistle Tea (separate 2m CD from Potions!)</strong> and cheap Agility/Mongoose elixirs clears that bar effortlessly.</li>
+<li><strong>Stack WoW Forever double-imbues & Shank into Blade Flurry:</strong> In WoW Forever (1.60.1), <strong>Poisons STACK with Sharpening/Weightstones</strong>, <strong>Expose Armor coexists with Sunder Armor</strong>, and <strong>Shank</strong> feeds free Energy directly into Blade Flurry undead cleaves!</li>
+<li><strong>Kick Stratholme Mind Flays before they flatten your healer:</strong> Sylvie’s lone <strong>21:10 Mind Flay</strong> death could have been stopped cold by a quick Kick or Gouge—protect your healer’s repair bill!</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+          <span>Page 2 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>STRATHOLME CLEAR 2 · PLAYER AUDIT #2</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Los Pants</div>
+            <div class="player-meta">Shadow Priest &nbsp;·&nbsp; ilvl 54–55 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">-18.1% @ ilvl 54–55</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime & Pace</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">Kept 44:29 pace</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">0 deaths!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-na">—*</div>
+              <div class="cat-note">Unsplit multi-run</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Prep & Consumes</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 WCL potions</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Well, <strong>Los Pants</strong> (Shadow Priest, ilvl 54–55)—you kept your robe clean with <strong>0 deaths</strong> and beat co-Shadow Priest Pill Papa by +26.1 DPS, which earns you a polite nod from Zazzik… right before I point at the big red <strong>-18.1%</strong> on your invoice! Pumping <strong>206.4 DPS (551.1k)</strong> still leaves you <strong>45.5 DPS behind the WCL Forever Stratholme Shadow Priest median (251.95 DPS)</strong>. Wearing ilvl 54–55 gear explains part of the gap, sure—printing <strong>0 WCL Mana Potions</strong> on a 44:29 sprint explains the rest!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Per-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility &amp; Consumes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="m-big">551.1k</span><span class="m-sub">206.4 DPS (#2 in run)</span></td>
+<td><span class="m-big">251.95 DPS</span><span class="m-sub">Shadow Priest (n=9,632)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-18.1%</span></span><span class="m-sub">Wearing ilvl 54–55 gear</span></td>
+<td><span class="m-big">0 Deaths</span><span class="m-sub">Clean 44:29 sprint</span></td>
+<td><span class="m-big">0 WCL Pots</span><span class="m-sub">Int/Disp/VE —* (unsplit)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What Didn’t Completely Bankrupt Us</h2>
+          <ul class="well-list">
+            <li><strong>Spotless 0-death shift & #2 party DPS (206.4 DPS / 551.1k):</strong> Zero repair copper spent while keeping pace with a brisk 44:29 clear.</li>
+<li><strong>Out-pumped co-Shadow Priest Pill Papa by +69.8k (+26.1 DPS):</strong> Maintained noticeably stronger cast cadence across the undead packs.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Zazzik’s Roast &amp; Biggest Fixes (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Drink 2m Mana Potions & Runes (0 WCL pots!) to close the -18.1% gap:</strong> A Shadow Priest trying to match a 44:29 chain-pull tank without touching Forever’s <strong>unlimited 2m Mana Potions</strong> (or separate 2m Runes) is forced to wand or drink. Pop a pot on the move and keep blasting!</li>
+<li><strong>Multi-DoT Shadow Word: Pain & weave Mind Blast cleanly:</strong> Stratholme’s multi-mob packs are gold mines for <strong>Shadow Word: Pain</strong>—tag 2–3 targets early, press <strong>Mind Blast</strong> on cooldown, and never clip Mind Flay ticks!</li>
+<li><strong>Pre-shield Aludra freely & Silence enemy Mind Flays:</strong> In WoW Forever (1.60.1), <strong>Power Word: Shield does NOT starve Warrior Rage</strong>—drop shields on Aludra’s openers, and slap <strong>Silence</strong> on caster mobs before they Mind Flay Sylvie!</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+          <span>Page 3 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>STRATHOLME CLEAR 2 · PLAYER AUDIT #3</span>
+              <span class="role-badge badge-tank">TANK</span>
+            </div>
+            <div class="player-name">Aludra Vashai</div>
+            <div class="player-meta">Protection Warrior (11/8/32) &nbsp;·&nbsp; ilvl 61 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-a">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">A-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">+4.0% tank DPS!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime & Pace</div>
+              <div class="cat-pill g-s">S+</div>
+              <div class="cat-note">76.78% → 44:29!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-s">S+</div>
+              <div class="cat-note">0 deaths · 0 wipes</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-na">—*</div>
+              <div class="cat-note">Unsplit multi-run</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Prep & Consumes</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 WCL potions</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Hold everything—did someone actually earn a Cartel gold star?! <strong>Aludra Vashai</strong> (Prot Warrior 11/8/32, ilvl 61) tore through Stratholme at a scorching <strong>76.78% active time</strong>, pumped <strong>198.4 DPS (+4.0% ABOVE the 190.85 WCL Forever Prot Warrior median)</strong> while Main Tanking, kept all four DPS/Tank teammates <strong>100% deathless</strong>, and wrapped the whole dungeon in <strong>44:29</strong>! The ONLY reason Zazzik is stingily holding back an S-tier stamp is your <strong>0 WCL summary potions</strong> and letting one stray <strong>21:10 Mind Flay</strong> flatten Sylvie!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Per-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility &amp; Consumes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="m-big">529.7k</span><span class="m-sub">198.4 DPS (#3 in run!)</span></td>
+<td><span class="m-big">190.85 DPS</span><span class="m-sub">Prot Warrior (n=17,311)</span></td>
+<td><span class="m-big"><span class='delta-pos'>+4.0%</span></span><span class="m-sub">Wearing ilvl 61 gear</span></td>
+<td><span class="m-big">76.78% Act. · 0D</span><span class="m-sub">44:29 speed clear!</span></td>
+<td><span class="m-big">0 WCL Pots</span><span class="m-sub">Int/Disp —* (unsplit)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What Didn’t Completely Bankrupt Us</h2>
+          <ul class="well-list">
+            <li><strong>76.78% active time & +4.0% above WCL Prot Warrior median (198.4 DPS):</strong> Textbook Steamwheedle efficiency—relentless chain-pulling turned Stratholme into a sub-45-minute payday.</li>
+<li><strong>Deathless Main Tanking with 0 wipes & 4 deathless teammates:</strong> Held clean threat across 529.7k damage without ever forcing a reset.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Zazzik’s Roast &amp; Biggest Fixes (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Pop a single potion to turn that A- into an S (0 WCL pots!):</strong> WoW Forever gives <strong>unlimited 2m Potions</strong> and decoupled <strong>15-min Shield Wall / Recklessness</strong>. Keeping a Stoneshield or Healing Pot on hand lets you pull even bigger safely.</li>
+<li><strong>Protect Sylvie from stray caster channels (21:10 Mind Flay):</strong> The run’s lone death was a Mind Flay on your healer—toss a quick <strong>Shield Bash</strong>, <strong>Pummel</strong>, or LoS pull on Strat casters to lock in a flawless 0-death run!</li>
+<li><strong>Maximize Forever’s Defensive Thunder Clap & Shield Slam dispel:</strong> Keep abusing <strong>Defensive Thunder Clap</strong> (+80% Defensive threat) and <strong>Shield Slam’s 50% magic dispel (6s CD)</strong>—and tell both Shadow Priests to pre-shield your Charge since PW:S never starves Rage in 1.60.1!</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+          <span>Page 4 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>STRATHOLME CLEAR 2 · PLAYER AUDIT #4</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Pill Papa</div>
+            <div class="player-meta">Shadow Priest &nbsp;·&nbsp; ilvl 53 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-d">D+</div>
+              <div class="cat-note">-28.4% @ ilvl 53</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime & Pace</div>
+              <div class="cat-pill g-b">B</div>
+              <div class="cat-note">Kept 44:29 pace</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">0 deaths!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">4 disp · 0 kicks</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Prep & Consumes</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 WCL potions</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Drop the confetti—Zazzik doesn’t throw parades for <strong>-28.4% below the WCL Forever median</strong>! Sure, <strong>Pill Papa</strong> (Shadow Priest, ilvl 53) kept a clean <strong>0-death</strong> invoice, pitched in <strong>4 dispels</strong> plus <strong>37.7k passive Vampiric Embrace healing</strong>, and walked in wearing the lowest gear in the 5-man (ilvl 53). That softens the blow—it doesn’t erase the fact that <strong>180.3 DPS</strong> sits <strong>71.6 DPS below the WCL Forever Stratholme Shadow Priest median (251.95 DPS)</strong>, with <strong>0 interrupts</strong> and <strong>0 WCL potions</strong>! Solid survival, below-par damage—that’s a textbook <strong>C</strong>.
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Per-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility &amp; Consumes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="m-big">481.3k</span><span class="m-sub">180.3 DPS (#4 in run)</span></td>
+<td><span class="m-big">251.95 DPS</span><span class="m-sub">Shadow Priest (n=9,632)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-28.4%</span></span><span class="m-sub">Lowest gear: ilvl 53</span></td>
+<td><span class="m-big">0 Deaths</span><span class="m-sub">37.7k VE (58.9% OH)</span></td>
+<td><span class="m-big">4 Disp · 0 Int</span><span class="m-sub">0 WCL Pots (exact 1-run)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What Didn’t Completely Bankrupt Us</h2>
+          <ul class="well-list">
+            <li><strong>Spotless 0-death shift & actual dispel effort (4 dispels + 37.7k VE):</strong> Zero copper paid to the blacksmith, and you actually pressed Dispel Magic/Cure Disease four times while keeping up with a 44:29 blitz.</li>
+<li><strong>Kept moving with Aludra’s 76.78% active tank pace:</strong> Never held up pulls despite wearing ilvl 53 leveling/pre-BiS gear.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Zazzik’s Roast &amp; Biggest Fixes (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Close the -28.4% gap vs the 251.95 Shadow Priest median:</strong> ilvl 53 explains roughly half of a 71.6 DPS deficit—the rest is rotation and mana! Keep <strong>Shadow Word: Pain</strong> rolling across 2–3 mobs per undead pack, press <strong>Mind Blast</strong> on cooldown, and never clip <strong>Mind Flay</strong> ticks.</li>
+<li><strong>Drink 2m Mana Potions (0 WCL pots!) instead of going OOM:</strong> WoW Forever gives <strong>unlimited 2m Potions</strong> plus a separate 2m Rune CD. Popping cheap Mana Pots on the move lets you cast Mind Blast/SW:P nonstop instead of wanding!</li>
+<li><strong>Bind Silence (0 interrupts!) & pre-shield Aludra freely:</strong> 0 interrupts let Sylvie eat a fatal <strong>21:10 Mind Flay</strong>—bind <strong>Silence</strong> to shut down Strat casters! And remember: in WoW Forever (1.60.1), <strong>Power Word: Shield does NOT starve Warrior Rage</strong>, so shield Aludra on openers!</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+          <span>Page 5 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page last-page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>STRATHOLME CLEAR 2 · PLAYER AUDIT #5</span>
+              <span class="role-badge badge-healer">HEALER</span>
+            </div>
+            <div class="player-name">Sylvie Stormrider</div>
+            <div class="player-meta">Restoration Druid (5/0/46) &nbsp;·&nbsp; ilvl 57–61 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">-29.1% · 53.0% OH</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime & Pace</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">Kept 44:29 pace</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">1 death (only one!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-na">—*</div>
+              <div class="cat-note">0 int · —* disp</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Prep & Consumes</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 WCL potions</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Well, <strong>Sylvie Stormrider</strong> (Resto Druid 5/0/46, ilvl 57–61), you kept all four teammates 100% upright on a brisk <strong>44:29</strong> blitz—and then you personally donated the <strong>ONLY death of the entire run to a 21:10 Mind Flay</strong>! Fair Cartel accounting: a clean speed clear takes less raid damage, which naturally lowers effective HPS (<strong>133.3 HPS, -29.1% vs the 187.93 WCL median</strong>)—so Zazzik won’t hang you for low damage taken. What I WILL roast you for is pouring <strong>53.00% overheal</strong> into full bars while drinking <strong>0 WCL potions</strong>!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Per-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility &amp; Consumes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="m-big">355.8k Heal</span><span class="m-sub">133.3 HPS (Solo Healer)</span></td>
+<td><span class="m-big">187.93 HPS</span><span class="m-sub">Resto Druid (n=15,170)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-29.1%</span></span><span class="m-sub">Low dmg taken · ilvl 57–61</span></td>
+<td><span class="m-big">53.00% OH · 1D</span><span class="m-sub">21:10 Mind Flay (sole D!)</span></td>
+<td><span class="m-big">0 Int · 0 Pots</span><span class="m-sub">Dispels —* (unsplit)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What Didn’t Completely Bankrupt Us</h2>
+          <ul class="well-list">
+            <li><strong>Kept all 4 DPS/Tank teammates 100% deathless on a 44:29 speed clear:</strong> Handled Aludra’s relentless 76.78% chain-pulling with zero wipes and zero teammate deaths.</li>
+<li><strong>Kept pace without dragging the clock into overtime:</strong> Matched the party’s sub-45-minute rhythm from gate to Baron.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Zazzik’s Roast &amp; Biggest Fixes (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Stop watering the flagstones! (53.00% overheal is wasteful):</strong> Even factoring WoW Forever’s passive <strong>Bloom</strong> procs when HoTs expire on topped players, <strong>53.00% OH</strong> means over half your spells landed on full health bars. Let HoTs tick—or throw Moonfire/Wrath when everyone is 100%!</li>
+<li><strong>Don’t eat the run’s lone death (21:10 Mind Flay):</strong> If a Stratholme caster locks onto you with Mind Flay, break line-of-sight around a corner, pop <strong>Barkskin</strong> / <strong>Swiftmend</strong>, or yell for a Kick/Silence instead of standing in the purple beam!</li>
+<li><strong>Break the 0 WCL potions habit (unlimited 2m CD!):</strong> Even on fast clears, keeping cheap <strong>Mana & Healing Potions (2m CD)</strong> bound ensures a Mind Flay spike never costs you repair copper and keeps Aludra pulling nonstop.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited & Signed by Zazzik Wizenblatt, Senior Raid & Dungeon Auditor, Steamwheedle Cartel · Stratholme Clear 2 (fight=14) · Dec 20, 2026</span>
+          <span>Page 6 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+</body>
+</html>

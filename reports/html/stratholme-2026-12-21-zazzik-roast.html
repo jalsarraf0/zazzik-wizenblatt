@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Verdant UD Strat — Zazzik Wizenblatt Graded Roast & Audit · Mon, Dec 21, 2026</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.36in 0.42in 0.30in 0.42in;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Grade Colors (F through S+) */
+  .g-s  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); color: #fef08a; border-color: #f59e0b; }
+  .g-a  { background: #d1fae5; color: #065f46; border-color: #34d399; }
+  .g-b  { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+  .g-c  { background: #fef3c7; color: #92400e; border-color: #fbbf24; }
+  .g-d  { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
+  .g-f  { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+  .g-na { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+  /* Cover Banner */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #13382c 68%, #1b4332 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 16px 11px 16px;
+    margin-bottom: 9px;
+    border-bottom: 3px solid #f59e0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-banner-left { flex: 1; }
+  .cover-eyebrow {
+    font-size: 6.9pt;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .cover-title {
+    font-size: 13.8pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.14;
+    margin-bottom: 3px;
+  }
+  .cover-sub {
+    font-size: 7.5pt;
+    color: #cbd5e1;
+  }
+  .auditor-stamp {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid #f59e0b;
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stamp-label {
+    font-size: 6.0pt;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+  }
+  .stamp-name {
+    font-size: 9.8pt;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.18;
+  }
+  .stamp-role {
+    font-size: 6.4pt;
+    color: #cbd5e1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .stat-card.accent-green { border-top-color: #059669; }
+  .stat-card.accent-amber { border-top-color: #d97706; }
+  .stat-card.accent-red   { border-top-color: #dc2626; }
+  .stat-label {
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 1px;
+  }
+  .stat-val {
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .stat-sub {
+    font-size: 6.7pt;
+    color: #475569;
+    margin-top: 1.5px;
+  }
+
+  .encounter-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .enc-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2.5px;
+  }
+  .enc-name {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .enc-tag {
+    font-size: 5.9pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-kill  { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .tag-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .enc-desc {
+    font-size: 6.9pt;
+    color: #475569;
+    line-height: 1.3;
+  }
+
+  .cover-sec-title {
+    font-size: 8.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.15pt;
+    margin-bottom: 4px;
+    border: 1px solid #cbd5e1;
+  }
+  table.roster-table.compact {
+    font-size: 6.95pt;
+  }
+  table.roster-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 5.5px;
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  table.roster-table thead th.num,
+  table.roster-table thead th.center { text-align: center; }
+  table.roster-table thead th.right { text-align: right; }
+  table.roster-table tbody td {
+    padding: 4.5px 5.5px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.roster-table.compact tbody td {
+    padding: 2.9px 5px;
+  }
+  table.roster-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.roster-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.roster-table td.center {
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.roster-table td.col-name { line-height: 1.14; }
+  .sub-spec {
+    font-size: 6.2pt;
+    color: #64748b;
+  }
+  .col-stat {
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .delta-pos { color: #059669; font-weight: 700; }
+  .delta-neg { color: #dc2626; font-weight: 700; }
+  .delta-mid { color: #b45309; font-weight: 700; }
+
+  .grade-pill {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    min-width: 24px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .benchmark-note {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0f766e;
+    border-radius: 4px;
+    padding: 4.5px 8px;
+    font-size: 6.55pt;
+    color: #334155;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .legend-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .legend-chip {
+    display: inline-block;
+    font-size: 5.9pt;
+    font-weight: 800;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+  }
+
+  .table-footnote {
+    font-size: 6.35pt;
+    color: #64748b;
+    margin-bottom: 7px;
+    line-height: 1.28;
+  }
+
+  .cover-roast-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    font-size: 7.75pt;
+    line-height: 1.35;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .takeaway-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 6.5px 8px;
+  }
+  .takeaway-card.tk-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .takeaway-card.tk-navy {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-left-color: #1e3a5f;
+  }
+  .takeaway-card.tk-green {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .tk-num {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #92400e;
+    margin-bottom: 1.5px;
+  }
+  .tk-red .tk-num   { color: #991b1b; }
+  .tk-navy .tk-num  { color: #1e3a5f; }
+  .tk-green .tk-num { color: #065f46; }
+  .tk-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 2px;
+    line-height: 1.18;
+  }
+  .tk-body {
+    font-size: 6.95pt;
+    color: #334155;
+    line-height: 1.32;
+  }
+
+  /* Role Badges */
+  .role-badge {
+    display: inline-block;
+    font-size: 6.0pt;
+    font-weight: 800;
+    padding: 1.5px 5px;
+    border-radius: 10px;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-tank   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .badge-melee  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .badge-ranged { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .badge-healer { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+  /* Player Pages */
+  .player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 9px;
+    gap: 10px;
+  }
+  .player-header-left { flex: 1; }
+  .player-eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-name {
+    font-size: 16.5pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.08;
+    letter-spacing: -0.35px;
+  }
+  .player-meta {
+    font-size: 8.1pt;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .overall-grade-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    text-align: center;
+  }
+  .og-label {
+    font-size: 5.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+  }
+  .og-val {
+    font-size: 20pt;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+
+  /* 5-Category Grade Strip */
+  .grade-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .cat-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5.5px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-name {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #475569;
+    margin-bottom: 3px;
+    line-height: 1.15;
+  }
+  .cat-pill {
+    font-size: 10.5pt;
+    font-weight: 900;
+    padding: 1.5px 9px;
+    border-radius: 5px;
+    border: 1.5px solid transparent;
+    min-width: 36px;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+  .cat-note {
+    font-size: 6.2pt;
+    color: #475569;
+    line-height: 1.18;
+  }
+
+  /* Zazzik Opening Roast */
+  .opener-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4.5px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: 8.45pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin-bottom: 9px;
+  }
+  .opener-tag {
+    display: inline-block;
+    font-size: 6.4pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+
+  /* Per-Run Numbers Table */
+  table.metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.55pt;
+    margin-bottom: 9px;
+    border: 1px solid #cbd5e1;
+  }
+  table.metrics-table thead th {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 6.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    padding: 4.5px 7px;
+    text-align: left;
+  }
+  table.metrics-table tbody td {
+    padding: 5.5px 7px;
+    background: #f8fafc;
+    color: #0f172a;
+    vertical-align: top;
+    border-right: 1px solid #e2e8f0;
+    line-height: 1.3;
+  }
+  table.metrics-table tbody td:last-child { border-right: none; }
+  .m-big {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    display: block;
+  }
+  .m-sub {
+    font-size: 6.65pt;
+    color: #475569;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .section {
+    margin-bottom: 8.5px;
+  }
+  .sec-title {
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-bar {
+    display: inline-block;
+    width: 3.5px;
+    height: 11px;
+    border-radius: 2px;
+  }
+  .bar-navy    { background: #1e3a5f; }
+  .bar-emerald { background: #059669; }
+  .bar-amber   { background: #d97706; }
+  .bar-red     { background: #dc2626; }
+
+  ul.well-list, ol.fix-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+  ul.well-list li {
+    margin-bottom: 4.5px;
+    font-size: 8.15pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  ol.fix-list li {
+    margin-bottom: 6px;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.well-list li strong, ol.fix-list li strong {
+    color: #0f172a;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.6pt;
+    color: #64748b;
+  }
+
+  /* Compact Per-Boss Numbers table (player pages) */
+  table.boss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.9pt;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 2px;
+  }
+  table.boss-table thead th {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 6.0pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 3.2px 5px;
+    text-align: center;
+    line-height: 1.18;
+    white-space: nowrap;
+  }
+  table.boss-table thead th .bt-sub {
+    display: block;
+    font-size: 5.5pt;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #cbd5e1;
+  }
+  table.boss-table thead th.lbl { text-align: left; background: #0f172a; }
+  table.boss-table thead th.wipe { background: #7f1d1d; }
+  table.boss-table thead th.total { background: #0f172a; }
+  table.boss-table tbody td {
+    padding: 3px 5px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    background: #ffffff;
+    line-height: 1.25;
+  }
+  table.boss-table tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.boss-table tbody td.lbl {
+    text-align: left;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f1f5f9 !important;
+    font-size: 6.4pt;
+  }
+  table.boss-table tbody td.total { background: #fffbeb !important; font-weight: 700; }
+  table.boss-table tbody td.wipe { background: #fef2f2 !important; }
+  table.boss-table td .sub { color: #64748b; font-size: 6.2pt; font-weight: 500; }
+  table.boss-table td.best { font-weight: 800; color: #065f46; }
+  .boss-note {
+    font-size: 6.2pt;
+    color: #64748b;
+    line-height: 1.28;
+  }
+
+  /* Cover Boss Ledger */
+  table.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.8pt;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 6px;
+  }
+  table.ledger-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 6.1pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 3.4px 6px;
+    text-align: center;
+  }
+  table.ledger-table thead th.left { text-align: left; }
+  table.ledger-table tbody td {
+    padding: 3.1px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.ledger-table tbody td.left { text-align: left; white-space: normal; }
+  table.ledger-table tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.ledger-table tbody tr.wipe-row td { background: #fef2f2; }
+  .res-pill {
+    display: inline-block;
+    font-size: 5.9pt;
+    font-weight: 800;
+    padding: 0.5px 5px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / GRADED RUN LEDGER -->
+  <section class="page">
+    <div class="page-inner">
+      <div class="cover-banner">
+        <div class="cover-banner-left">
+          <div class="cover-eyebrow">STEAMWHEEDLE CARTEL AUDIT OFFICE · BOOTY BAY &amp; GADGETZAN · WOW FOREVER (1.60.1)</div>
+          <div class="cover-title">Verdant UD Strat — Zazzik’s Graded Roast &amp; Audit</div>
+          <div class="cover-sub">Mon, Dec 21, 2026 (11:13 AM CT) &nbsp;·&nbsp; Stratholme Undead Side &nbsp;·&nbsp; 7/7 Bosses Killed &nbsp;·&nbsp; 1 Wipe &nbsp;·&nbsp; 46:49 &nbsp;·&nbsp; 5&#8209;Man &nbsp;·&nbsp; WCL nMdWzBgwJcm7YTvR (fight=1)</div>
+        </div>
+        <div class="auditor-stamp">
+          <div class="stamp-label">Certified Audit By</div>
+          <div class="stamp-name">Zazzik Wizenblatt</div>
+          <div class="stamp-role">Senior Raid &amp; Dungeon Auditor · Steamwheedle Cartel</div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card ">
+              <div class="stat-label">Clear Clock</div>
+              <div class="stat-val">46:49</div>
+              <div class="stat-sub">49 pulls · avg ilvl 56.40 · 7/7 bosses</div>
+            </div>
+<div class="stat-card accent-green">
+              <div class="stat-label">Party Damage</div>
+              <div class="stat-val">2.20m</div>
+              <div class="stat-sub">784.0 DPS across the whole run</div>
+            </div>
+<div class="stat-card accent-amber">
+              <div class="stat-label">Party Healing</div>
+              <div class="stat-val">566.4k</div>
+              <div class="stat-sub">201.6 HPS · 23.07% overheal</div>
+            </div>
+<div class="stat-card accent-red">
+              <div class="stat-label">Repair Bill</div>
+              <div class="stat-val">5 Deaths · 1 Wipe</div>
+              <div class="stat-sub">Every player died once · Anastari @ 63%</div>
+            </div>
+      </div>
+
+      <div class="encounter-strip">
+        <div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Anastari Wipe (Pull 11)</span>
+                <span class="enc-tag tag-red">4 Deaths in 22s</span>
+              </div>
+              <div class="enc-desc">Baroness sat at <strong>63%</strong> when the party folded: <strong>Sorry 8:03 → Sirena 8:13 → Swipey 8:22 → Pill Papa 8:25</strong>. Re-pull 12 killed her in 1:38.</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">WCL Median Reality Check</span>
+                <span class="enc-tag tag-mixed">0 of 5 Beat 50th%</span>
+              </div>
+              <div class="enc-desc"><strong>Pill Papa (-5.3% HPS)</strong> and <strong>Sorry (-13.4%)</strong> came closest; <strong>Swipey -18.1%</strong>, <strong>Nymphia -33.8%</strong> (at the party’s top ilvl 59!), and <strong>Sirena -37.9%</strong> tank DPS.</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Idle Hands Between Pulls</span>
+                <span class="enc-tag tag-mixed">Nymphia 36.48% Active</span>
+              </div>
+              <div class="enc-desc"><strong>Nymphia</strong> (36.48%) and <strong>Swipey</strong> (47.49%) spent more than half the run not casting—while Nymphia’s <strong>318.6 avg boss DPS</strong> shows the damage is there when she actually casts.</div>
+            </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-navy"></span>5-Player Verdant UD Strat Graded Payroll &amp; WCL Forever Median Audit (fight=1)</div>
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Player &amp; Spec</th>
+            <th>Role</th>
+            <th class="right">ilvl</th>
+            <th>Run Output vs. WCL Forever 50th%</th>
+            <th class="right">Int.</th>
+            <th class="right">Disp.</th>
+            <th class="right">Deaths</th>
+            <th class="center">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="col-name"><strong>1. Sorry Apslar</strong><div class="sub-spec">Combat Rogue (17/34/0)</div></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">57</td>
+          <td class="col-stat">234.7 DPS vs 271.10 <span class='delta-neg'>(-13.4%)</span> · 659.4k</td>
+          <td class="num">24</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-b">B-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>2. Swipey Noswipe</strong><div class="sub-spec">Balance Druid (38/0/13)</div></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">54</td>
+          <td class="col-stat">227.3 DPS vs 277.49 <span class='delta-neg'>(-18.1%)</span> · 638.5k</td>
+          <td class="num">0</td>
+          <td class="num">18</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>3. Nymphia Wínd</strong><div class="sub-spec">Arcane Mage (35/13/3)</div></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">59</td>
+          <td class="col-stat">184.6 DPS vs 278.92 <span class='delta-neg'>(-33.8%)</span> · 518.6k</td>
+          <td class="num">5</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>4. Sirena Celese</strong><div class="sub-spec">Prot Paladin (6/31/14)</div></td>
+          <td><span class="role-badge badge-tank">TANK</span></td>
+          <td class="num">56</td>
+          <td class="col-stat">130.2 DPS vs 209.79 <span class='delta-neg'>(-37.9%)</span> · 59.3% act.</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>5. Pill Papa</strong><div class="sub-spec">Holy Priest (22/29/0)</div></td>
+          <td><span class="role-badge badge-healer">HEALER</span></td>
+          <td class="num">56</td>
+          <td class="col-stat">186.2 HPS vs 196.71 <span class='delta-mid'>(-5.3%)</span> · 21.91% OH</td>
+          <td class="num">0</td>
+          <td class="num">28</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-b">B+</span></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="benchmark-note">
+        <strong>Grading Key (F–S+ Scale):</strong>
+        <span class="legend-inline">
+          <span class="legend-chip g-s">S+ / S / S-</span>
+          <span class="legend-chip g-a">A</span>
+          <span class="legend-chip g-b">B</span>
+          <span class="legend-chip g-c">C</span>
+          <span class="legend-chip g-d">D</span>
+          <span class="legend-chip g-f">F</span>
+        </span>
+        &nbsp;<strong>S+/S/S-</strong> = Cartel Hall of Fame (crushing WCL median + spotless execution); <strong>A</strong> = strong / above median; <strong>B</strong> = solid / near median; <strong>C</strong> = passable / mixed; <strong>D</strong> = below par / leaking gold; <strong>F</strong> = Cartel disaster. Benchmarks are verified 2-week WCL Forever 50th% Stratholme medians across all ilvls (no ilvl-bracket filter yet); each player’s ilvl is noted alongside their delta.
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-red"></span>Boss Ledger — 7 Bosses Killed, 1 Wipe (All Inside Fight 1)</div>
+      <table class="ledger-table">
+        <thead>
+          <tr><th>#</th><th class="left">Boss</th><th>Pull</th><th>Time</th><th>Duration</th><th>Result</th><th class="left">Zazzik’s Note</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+          <td>1</td><td class="left"><strong>Stonespine</strong></td><td>7</td><td>+4:11</td><td>0:30</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Clean opener — Sorry 617.5 DPS led the party</td></tr>
+<tr class="wipe-row">
+          <td>2</td><td class="left"><strong>Baroness Anastari</strong></td><td>11</td><td>+7:30</td><td>1:21</td>
+          <td><span class="res-pill tag-red">WIPE @ 63%</span></td><td class="left"><strong>4 deaths in 22 seconds</strong> (8:03 → 8:25); Sorry opened the collapse</td></tr>
+<tr>
+          <td>2</td><td class="left"><strong>Baroness Anastari</strong></td><td>12</td><td>+11:41</td><td>1:38</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Comeback kill — Swipey topped it at 221.9 DPS</td></tr>
+<tr>
+          <td>3</td><td class="left"><strong>Nerub’enkan</strong></td><td>20</td><td>+17:54</td><td>0:29</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Fastest real boss kill after Ramstein — Sorry 558.3 DPS</td></tr>
+<tr>
+          <td>4</td><td class="left"><strong>Maleki the Pallid</strong></td><td>29</td><td>+26:24</td><td>0:47</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Quiet kill — Sorry 357.1 DPS led</td></tr>
+<tr>
+          <td>5</td><td class="left"><strong>Magistrate Barthilas</strong></td><td>43</td><td>+37:45</td><td>2:29</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Longest boss fight — Nymphia topped it at 400.0 DPS; Pill Papa 397.4 HPS</td></tr>
+<tr>
+          <td>6</td><td class="left"><strong>Ramstein the Gorger</strong></td><td>47</td><td>+43:29</td><td>0:13</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Melted in 13 seconds — Sorry 609.7 DPS</td></tr>
+<tr>
+          <td>7</td><td class="left"><strong>Baron Rivendare</strong></td><td>49</td><td>+45:40</td><td>1:08</td>
+          <td><span class="res-pill tag-kill">KILL</span></td><td class="left">Final boss down — Sorry 424.4, Swipey 386.1 DPS</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-footnote">
+        Audited Ledger: WCL Forever <strong>nMdWzBgwJcm7YTvR</strong> (“Verdant UD Strat”, <code>fight=1</code>, Stratholme Undead Side, 11:13 AM CT, Mon Dec 21, 2026; 46:49 / 2,809.4s; 49 pulls; 5 deaths; 1 wipe). All 7 boss kills happened inside fight 1. Medians are live 2-week WCL Forever 50th-percentile Stratholme (<code>boss=10329</code>) values for each spec; WCL Forever has no ilvl-bracket filter yet, so they are all-ilvl medians. Tank median is from the Tanks table.
+      </div>
+
+      <div class="cover-roast-box">
+        <strong>Zazzik Wizenblatt’s Verdict:</strong> Seven bosses dead, Rivendare in the dirt, and the Undead Side of Stratholme cleared in <strong>46:49</strong>—fine, Zazzik will stamp “PAID.” But don’t reach for a tip! <strong>Baroness Anastari wiped you at 63%</strong> when four of you hit the floor in 22 seconds, <strong>every single one of you died once</strong>, and <strong>not one of you beat your WCL Forever Stratholme median</strong>. The highest-geared goblin in the room, <strong>Nymphia (ilvl 59), posted -33.8%</strong> while active only 36.48% of the run, and the tank’s <strong>130.2 DPS sat -37.9% below the Protection Paladin median</strong>. Time is money, friends—and you left a pile of both on the cobblestones!
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-amber"></span>Three Cartel Auditor Takeaways (Stop Burning Time &amp; Copper!)</div>
+      <div class="takeaways-grid">
+        <div class="takeaway-card tk-red">
+              <div class="tk-num">Audit Finding 1 · The Anastari Collapse</div>
+              <div class="tk-title">Wipe at 63% · 4 Deaths in 22s</div>
+              <div class="tk-body"><strong>Sorry went down first at 8:03</strong> (Shadow Bolt ×2 + melee), then tank <strong>Sirena at 8:13</strong>. With the tank gone, Swipey (8:22) and Pill Papa (8:25) followed. Kick Shadow Bolts and Banshee Wails, and have Sirena’s <strong>Lay on Hands</strong> or <strong>Divine Shield</strong> ready for the spike.</div>
+            </div>
+<div class="takeaway-card tk-amber">
+              <div class="tk-num">Audit Finding 2 · Idle Hands, Empty Purses</div>
+              <div class="tk-title">Nymphia 36.48% · Swipey 47.49% Active</div>
+              <div class="tk-body">Two of three DPS spent more than half the run not casting. Whole-run DPS counts every second of downtime, so <strong>casting through trash and drinking less</strong> is the cheapest DPS upgrade on this invoice.</div>
+            </div>
+<div class="takeaway-card tk-green">
+              <div class="tk-num">Audit Finding 3 · Uneven Utility &amp; Tank Threat</div>
+              <div class="tk-title">Sirena 3 Dispels · -37.9% Tank DPS</div>
+              <div class="tk-body"><strong>Sorry’s 24 interrupts</strong>, <strong>Pill Papa’s 28 dispels</strong>, and <strong>Swipey’s 18 dispels</strong> carried the utility load, but tank <strong>Sirena logged only 3 dispels</strong> despite <strong>Cleanse</strong> covering Magic, Poison, and Disease—and her <strong>130.2 DPS</strong> trails the Protection Paladin median by 37.9%, which is threat left on the table.</div>
+            </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+        <span>Page 1 of 6</span>
+      </footer>
+    </div>
+  </section>
+
+  
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>VERDANT UD STRAT · DEC 21 · PLAYER AUDIT #1</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Sorry Apslar</div>
+            <div class="player-meta">Combat Rogue (17/34/0) &nbsp;·&nbsp; ilvl 57 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-b">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">B-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">-13.4% @ ilvl 57</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Pace</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">52.66% active</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">1 death · first in wipe</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">24 interrupts!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Boss Execution</div>
+              <div class="cat-pill g-b">B</div>
+              <div class="cat-note">#1 on 5/7 · 439.4 avg</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Listen here, <strong>Sorry Apslar</strong> (Combat Rogue 17/34/0, ilvl 57)—you topped the damage charts at <strong>234.7 DPS (659.4k)</strong> and led the party on <strong>5 of the 7 boss kills</strong>. Cute. But Zazzik doesn’t grade on “tallest goblin in the room”: against the WCL Forever Stratholme Combat Rogue median (<strong>271.10 DPS</strong>) you landed <strong>-13.4% in the red</strong>. Your <strong>24 interrupts</strong> are the shiniest line on your invoice—yet you were also the <strong>FIRST to drop in the Anastari wipe (8:03)</strong>, eating two Shadow Bolts and a melee swing with only 27 healing to your name. On bosses you averaged <strong>439.4 DPS</strong>—nearly double your run number—so the damage is there; the wipe is where the gold leaked.
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">234.7 DPS</span><span class="m-sub">659.4k damage · #1 in party</span></td>
+<td><span class="m-big">271.10 DPS</span><span class="m-sub">Combat Rogue (n=15,918)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-13.4%</span></span><span class="m-sub">Wearing ilvl 57 gear</span></td>
+<td><span class="m-big">52.66% Active</span><span class="m-sub">924 casts (19.7/min) · 1 death @ 8:03</span></td>
+<td><span class="m-big">24 Interrupts</span><span class="m-sub">0 dispels · #1 on 5 of 7 bosses</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 7 Stratholme Bosses + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Stonespine<span class="bt-sub">0:30</span></th><th>Anastari<span class="bt-sub">1:38 kill</span></th><th>Nerub’enkan<span class="bt-sub">0:29</span></th><th>Maleki<span class="bt-sub">0:47</span></th><th>Barthilas<span class="bt-sub">2:29</span></th><th>Ramstein<span class="bt-sub">0:13</span></th><th>Rivendare<span class="bt-sub">1:08</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="">617.5</td><td class="">124.1</td><td class="">558.3</td><td class="">357.1</td><td class="">384.6</td><td class="">609.7</td><td class="">424.4</td><td class="total"><strong>234.7</strong> <span class='sub'>vs 271.10</span></td></tr><tr><td class="lbl">Damage</td><td class="">19.1k</td><td class="">22.4k</td><td class="">16.3k</td><td class="">17.0k</td><td class="">15.6k</td><td class="">19.5k</td><td class="">28.7k</td><td class="total"><strong>659.4k</strong></td></tr><tr><td class="lbl">Party Rank / Note</td><td class="best">#1</td><td class="">lowest boss</td><td class="best">#1</td><td class="best">#1</td><td class="">#2</td><td class="best">#1</td><td class="best">#1</td><td class="total"><span class='delta-neg'>-13.4%</span> <span class='sub'>vs median</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Anastari column = the 1:38 kill on pull 12. On the pull 11 wipe you died first at 8:03 (Shadow Bolt ×2 + Melee; 5,552 damage taken, 27 healing received). Party rank compares the three DPS + tank on boss DPS.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Party damage leader at 234.7 DPS (659.4k), #1 on 5 of 7 boss kills:</strong> Stonespine <strong>617.5</strong>, Nerub’enkan <strong>558.3</strong>, Maleki <strong>357.1</strong>, Ramstein <strong>609.7</strong>, and Rivendare <strong>424.4</strong> DPS—your burst on short fights is real.</li>
+<li><strong>24 interrupts—the most in the party by a mile:</strong> Kicked <strong>5 Shadow Bolt, 4 Banshee Wail, 7 Soul Tap, 4 Venom Spit, 2 Cripple</strong>, and more. Every stopped cast is healer mana Zazzik didn’t have to pay for.</li>
+<li><strong>Closest DPS to the median among the three damage dealers:</strong> <strong>-13.4%</strong> beats Swipey (-18.1%) and Nymphia (-33.8%).</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Stop being the first corpse in the wipe (Anastari, 8:03):</strong> Two <strong>Shadow Bolts</strong> plus melee put you down before anyone else, and you received just <strong>27 healing</strong>. <strong>Kick</strong> the Shadow Bolt aimed at you, pop <strong>Evasion</strong> when melee stacks up, and use <strong>Vanish</strong> to drop threat if the hits keep coming.</li>
+<li><strong>Close the -13.4% gap with Forever’s free Energy:</strong> In WoW Forever (1.60.1), <strong>Shank</strong> is an off-hand Energy generator—not a finisher—and it <strong>cleaves with Blade Flurry</strong>, so weave it in on every multi-mob trash pack. Open with <strong>Poised</strong> (next Energy ability costs 10 less out of combat at full Energy), keep <strong>Slice and Dice</strong> up, and use <strong>Adrenaline Rush</strong> on cooldown.</li>
+<li><strong>Stack your weapon buffs and keep Energy flowing on bosses:</strong> Forever lets <strong>Poisons stack with Sharpening/Weightstones</strong>, and <strong>Expose Armor coexists with Sunder</strong>. Your <strong>124.1 DPS on the Anastari kill</strong> was your worst boss by far—keep <strong>Slice and Dice</strong> rolling, spend <strong>Adrenaline Rush</strong>, and use <strong>Thistle Tea</strong> (its own separate 2-minute cooldown) when Energy runs dry.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+          <span>Page 2 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>VERDANT UD STRAT · DEC 21 · PLAYER AUDIT #2</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Swipey Noswipe</div>
+            <div class="player-meta">Balance Druid (38/0/13) &nbsp;·&nbsp; ilvl 54 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">-18.1% @ ilvl 54</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Pace</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">47.49% active</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">1 death · wipe</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">18 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Boss Execution</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">#1 Anastari · 304.8 avg</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Well, well, <strong>Swipey Noswipe</strong> (Balance Druid 38/0/13, ilvl 54)—you brought the lowest gear of the three damage dealers and still beat the ilvl 59 mage by <strong>+119.9k damage</strong>! And on Anastari you were the <strong>#1 damage dealer in the party at 221.9 DPS (40.0k)</strong>. Then Zazzik checks the abacus: <strong>227.3 DPS</strong> is <strong>-18.1% below the WCL Forever Balance Druid median (277.49 DPS)</strong>, you were <strong>casting less than half the run (47.49% active)</strong>, you logged <strong>0 interrupts</strong>, and you died in the wipe at 8:22 with <strong>0 healing received</strong>. Decent hustle, friend—but the Cartel doesn’t pay bonuses for “decent.”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">227.3 DPS</span><span class="m-sub">638.5k damage · #2 in party</span></td>
+<td><span class="m-big">277.49 DPS</span><span class="m-sub">Balance Druid (n=6,210)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-18.1%</span></span><span class="m-sub">Wearing ilvl 54 gear</span></td>
+<td><span class="m-big">47.49% Active</span><span class="m-sub">595 casts (12.7/min) · 1 death @ 8:22</span></td>
+<td><span class="m-big">18 Dispels</span><span class="m-sub">0 interrupts · 3 dispels on Anastari</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 7 Stratholme Bosses + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Stonespine<span class="bt-sub">0:30</span></th><th>Anastari<span class="bt-sub">1:38 kill</span></th><th>Nerub’enkan<span class="bt-sub">0:29</span></th><th>Maleki<span class="bt-sub">0:47</span></th><th>Barthilas<span class="bt-sub">2:29</span></th><th>Ramstein<span class="bt-sub">0:13</span></th><th>Rivendare<span class="bt-sub">1:08</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="">327.6</td><td class="best">221.9</td><td class="">371.6</td><td class="">267.0</td><td class="">326.9</td><td class="">232.6</td><td class="">386.1</td><td class="total"><strong>227.3</strong> <span class='sub'>vs 277.49</span></td></tr><tr><td class="lbl">Damage</td><td class="">10.1k</td><td class="best">40.0k</td><td class="">10.8k</td><td class="">12.7k</td><td class="">13.2k</td><td class="">7.4k</td><td class="">26.1k</td><td class="total"><strong>638.5k</strong></td></tr><tr><td class="lbl">Party Rank / Note</td><td class="">#3</td><td class="best">#1 in party!</td><td class="">#3</td><td class="">#2</td><td class="">#3</td><td class="">#3</td><td class="">#2</td><td class="total"><span class='delta-neg'>-18.1%</span> <span class='sub'>vs median</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Anastari column = the 1:38 kill on pull 12, where you led the whole party (221.9 DPS, 40.0k) and landed 3 of your 18 dispels. In the pull 11 wipe you died at 8:22 (Melee ×2 + Cleave; 5,272 damage taken, 0 healing received).</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>#1 damage on Anastari (221.9 DPS, 40.0k) plus 3 dispels on that fight:</strong> Your best boss, and proof the Moonkin can hang when the fight runs long enough.</li>
+<li><strong>18 dispels—second only to Pill Papa:</strong> Cleared <strong>7 Venom Spit, 6 Piercing Shadow, 3 Banshee Curse, 1 Deadly Poison IV, 1 Slowing Poison</strong>. Curses and poisons are exactly the Druid’s job (<strong>Remove Curse</strong>, <strong>Cure/Abolish Poison</strong>).</li>
+<li><strong>Out-damaged the party’s highest-geared player:</strong> <strong>638.5k vs Nymphia’s 518.6k</strong>, despite wearing ilvl 54 against her ilvl 59.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Cast more than half the time! 47.49% active is leaking gold:</strong> Whole-run DPS counts every idle second. Start casting as the tank pulls, keep <strong>Moonfire</strong> rolling, and cut the downtime between packs—raising active time is your fastest route to the 277.49 median.</li>
+<li><strong>Play the Forever Balance kit fully:</strong> The Nov 25 Balance rework brought <strong>Starlight Wrath</strong>, <strong>Moon and Stars</strong>, <strong>Dreamstate</strong>, and <strong>Wrath crits on Eclipse</strong>, and <strong>Moonkin Form</strong> adds <strong>+10% Arcane &amp; Nature damage</strong>—stay in form and keep your nukes on cooldown. Put <strong>Faerie Fire</strong> on bosses for the party.</li>
+<li><strong>Don’t die unhealed—use your own kit (8:22, 0 healing received):</strong> When the tank fell at 8:13 the melee came to you. Heal yourself and pop <strong>Barkskin</strong>, or <strong>Innervate</strong> the healer. A Druid has the tools to save itself—use them before the melee finishes the job.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+          <span>Page 3 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>VERDANT UD STRAT · DEC 21 · PLAYER AUDIT #3</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Nymphia Wínd</div>
+            <div class="player-meta">Arcane Mage (35/13/3) &nbsp;·&nbsp; ilvl 59 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-d">D</div>
+              <div class="cat-note">-33.8% @ ilvl 59</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Pace</div>
+              <div class="cat-pill g-d">D</div>
+              <div class="cat-note">36.48% active · lowest</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-d">D+</div>
+              <div class="cat-note">1 death · trash @ 1:03</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Kicks/Disp.)</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">5 int · 3 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Boss Execution</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">#1 Barthilas · 318.6 avg</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Oh, <strong>Nymphia Wínd</strong> (Arcane Mage 35/13/3)—you walked into Stratholme wearing the <strong>best gear in the party (ilvl 59)</strong> and walked out with the <strong>lowest DPS of all three damage dealers: 184.6 DPS (518.6k)</strong>! That’s a jaw-dropping <strong>-33.8% below the WCL Forever Arcane Mage median (278.92 DPS)</strong>, and you were <strong>active only 36.48%</strong> of the run—the lowest of any DPS here. You were also the <strong>only player to die outside the Anastari wipe</strong>, face-planting on an early trash pull at <strong>1:03</strong>. Credit where due: you topped Barthilas (400.0 DPS) and threw 5 Counterspell interrupts. But the best-dressed goblin in the room should not be last on the ledger!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">184.6 DPS</span><span class="m-sub">518.6k damage · #3 of 3 DPS</span></td>
+<td><span class="m-big">278.92 DPS</span><span class="m-sub">Arcane Mage (n=13,442)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-33.8%</span></span><span class="m-sub">Wearing ilvl 59 (party best)</span></td>
+<td><span class="m-big">36.48% Active</span><span class="m-sub">902 casts (19.3/min) · 1 death @ 1:03</span></td>
+<td><span class="m-big">5 Int · 3 Dispels</span><span class="m-sub">Counterspell + Decurse utility</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 7 Stratholme Bosses + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Stonespine<span class="bt-sub">0:30</span></th><th>Anastari<span class="bt-sub">1:38 kill</span></th><th>Nerub’enkan<span class="bt-sub">0:29</span></th><th>Maleki<span class="bt-sub">0:47</span></th><th>Barthilas<span class="bt-sub">2:29</span></th><th>Ramstein<span class="bt-sub">0:13</span></th><th>Rivendare<span class="bt-sub">1:08</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="">449.9</td><td class="">147.3</td><td class="">444.6</td><td class="">226.7</td><td class="best">400.0</td><td class="">268.9</td><td class="">292.7</td><td class="total"><strong>184.6</strong> <span class='sub'>vs 278.92</span></td></tr><tr><td class="lbl">Damage</td><td class="">13.9k</td><td class="">26.5k</td><td class="">13.0k</td><td class="">10.8k</td><td class="best">16.2k</td><td class="">8.6k</td><td class="">19.8k</td><td class="total"><strong>518.6k</strong></td></tr><tr><td class="lbl">Party Rank / Note</td><td class="">#2</td><td class="">#2</td><td class="">#2</td><td class="">#3</td><td class="best">#1 in party!</td><td class="">#2</td><td class="">#3</td><td class="total"><span class='delta-neg'>-33.8%</span> <span class='sub'>vs median</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Anastari column = the 1:38 kill on pull 12. Your boss DPS (227–450 on most kills) is far above your 184.6 whole-run DPS, which points to heavy downtime between pulls. You died at 1:03 on an early trash pull (Melee ×3; 10,140 damage taken, 5,258 healing received).</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>#1 damage on Magistrate Barthilas (400.0 DPS, 16.2k):</strong> The longest boss fight of the run (2:29), and you led it—your single-target Arcane burst works when you keep casting.</li>
+<li><strong>5 interrupts and 3 dispels:</strong> <strong>Counterspell</strong> stopped 2 Shadow Bolt, 1 Banshee Wail, 1 Frostbolt, and 1 Stonespine cast, and you cleared 3 Piercing Shadow.</li>
+<li><strong>Strong short-boss burst:</strong> <strong>449.9 DPS on Stonespine</strong> and <strong>444.6 on Nerub’enkan</strong>, both second in the party.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>36.48% active is the whole problem—start casting on the pull:</strong> Your boss DPS shows the damage is there; the run DPS collapses because nearly two-thirds of the clock had you idle. Pre-position, drink in shorter sips, and open on every pack the moment Sirena tags it.</li>
+<li><strong>Run the Forever Arcane rotation:</strong> In WoW Forever (1.60.1), <strong>Arcane Blast</strong> is a 1.5s cast that stacks up to 4 times (18s), each stack adding spell damage equal to <strong>12% of Intellect</strong> (at higher mana cost). Keep stacks rolling on bosses and spend <strong>Arcane Power</strong> on the long fights like Barthilas.</li>
+<li><strong>Stop dying to trash melee (1:03, Melee ×3):</strong> You took <strong>10,140 damage</strong> on that pull. Stay at max range behind the tank, use <strong>Frost Nova</strong> to peel, and pop <strong>Ice Barrier</strong> or <strong>Blink</strong> away before three melee swings stack up.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+          <span>Page 4 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>VERDANT UD STRAT · DEC 21 · PLAYER AUDIT #4</span>
+              <span class="role-badge badge-tank">TANK</span>
+            </div>
+            <div class="player-name">Sirena Celese</div>
+            <div class="player-meta">Protection Paladin (6/31/14) &nbsp;·&nbsp; ilvl 56 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Threat &amp; Tank Damage</div>
+              <div class="cat-pill g-d">D</div>
+              <div class="cat-note">-37.9% @ ilvl 56</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Pace</div>
+              <div class="cat-pill g-b">B</div>
+              <div class="cat-note">59.30% active · 46:49</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">Died 2nd in wipe</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Dispels)</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">3 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Boss Execution</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">154.5 boss avg DPS</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Alright, <strong>Sirena Celese</strong> (Protection Paladin 6/31/14, ilvl 56)—you drove the party through <strong>49 pulls and all 7 bosses in 46:49</strong>, with the highest active time of anyone but the healer (<strong>59.30%</strong>). Zazzik respects a tank who keeps the cart moving. But when <strong>Baroness Anastari</strong> was still at <strong>63%</strong>, you hit the floor at <strong>8:13</strong>—just 10 seconds after Sorry—and the rest of the party followed like coins down a drain. Your <strong>130.2 DPS</strong> sits <strong>-37.9% below the WCL Forever Protection Paladin median (209.79 DPS)</strong>, you logged a measly <strong>3 dispels</strong> while <strong>Cleanse</strong> handles Magic, Poison, AND Disease. A tank who won’t press Cleanse is leaving healer mana on the table!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">130.2 DPS</span><span class="m-sub">365.8k damage · 29.9k self/off-healing</span></td>
+<td><span class="m-big">209.79 DPS</span><span class="m-sub">Prot Paladin, Tanks (n=22,313)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-37.9%</span></span><span class="m-sub">Wearing ilvl 56 gear</span></td>
+<td><span class="m-big">59.30% Active</span><span class="m-sub">758 casts (16.2/min) · 1 death @ 8:13</span></td>
+<td><span class="m-big">3 Dispels</span><span class="m-sub">0 interrupts · Cleanse under-used</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 7 Stratholme Bosses + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Stonespine<span class="bt-sub">0:30</span></th><th>Anastari<span class="bt-sub">1:38 kill</span></th><th>Nerub’enkan<span class="bt-sub">0:29</span></th><th>Maleki<span class="bt-sub">0:47</span></th><th>Barthilas<span class="bt-sub">2:29</span></th><th>Ramstein<span class="bt-sub">0:13</span></th><th>Rivendare<span class="bt-sub">1:08</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="">248.8</td><td class="">68.5</td><td class="">159.2</td><td class="">101.5</td><td class="">165.8</td><td class="">130.8</td><td class="">206.6</td><td class="total"><strong>130.2</strong> <span class='sub'>vs 209.79</span></td></tr><tr><td class="lbl">Damage</td><td class="">7.7k</td><td class="">12.3k</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">—</td><td class="">14.0k</td><td class="total"><strong>365.8k</strong></td></tr><tr><td class="lbl">HPS</td><td class="">12.7</td><td class="">4.5</td><td class="">14.9</td><td class="">4.8</td><td class="">12.8</td><td class="">8.5</td><td class="">25.5</td><td class="total"><strong>10.6</strong> <span class='sub'>29.9k total</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Anastari column = the 1:38 kill on pull 12. In the pull 11 wipe you died second, at 8:13 (Banshee Wail + Melee ×2; 7,472 damage taken, 796 healing received); Swipey (8:22) and Pill Papa (8:25) fell after you. “—” = per-boss damage total not itemized in the extracted data. Tank median is from the WCL Forever Tanks table.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Led 49 pulls to a 7/7 clear in 46:49:</strong> Every boss in the Undead Side died, and the only wipe was recovered on the very next pull.</li>
+<li><strong>59.30% active—best of the four non-healers:</strong> Kept the pace up between packs instead of parking the party.</li>
+<li><strong>29.9k self/off-healing (10.6 HPS):</strong> Topped out at <strong>25.5 HPS on Rivendare</strong>, easing Pill Papa’s load on the final boss.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Survive the spike—don’t be the second corpse (Anastari, 8:13):</strong> <strong>Banshee Wail + Melee ×2</strong> dropped you, and only <strong>796 healing</strong> reached you. Call for kicks on <strong>Banshee Wail</strong>, and use <strong>Lay on Hands</strong> (a <strong>20-minute cooldown</strong> in Forever) on yourself or <strong>Divine Shield</strong> before you hit zero.</li>
+<li><strong>Hold threat the Forever way and push tank damage toward 209.79:</strong> <strong>Righteous Fury</strong> gives <strong>+80% all threat</strong> (+90% extra from Holy), and <strong>Seal of Fury</strong>’s Judgement <strong>taunts from 10 yards</strong> while converting 100% of its damage into an absorb. Keep <strong>Consecration</strong> (baseline, hits the first 4 enemies) and <strong>Holy Strike</strong> rolling, and remember <strong>Judgement no longer consumes your Seal</strong>.</li>
+<li><strong>Press Cleanse more than 3 times in 47 minutes:</strong> <strong>Cleanse</strong> removes Magic, Poison, and Disease. Pill Papa can’t touch poisons and Swipey can’t touch Magic or Disease—so every poison or disease you lift is one less problem for them. And no, there’s no <strong>Blessing of Salvation</strong> in Forever, so threat is on you.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+          <span>Page 5 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page last-page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>VERDANT UD STRAT · DEC 21 · PLAYER AUDIT #5</span>
+              <span class="role-badge badge-healer">HEALER</span>
+            </div>
+            <div class="player-name">Pill Papa</div>
+            <div class="player-meta">Holy Priest (22/29/0) &nbsp;·&nbsp; ilvl 56 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-b">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">B+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">-5.3% HPS @ ilvl 56</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Efficiency</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">71.88% act · 21.91% OH</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">1 death · last in wipe</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility (Dispels)</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">28 dispels!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Boss Execution</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">239.5 boss avg HPS</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          Well, <strong>Pill Papa</strong> (Holy Priest 22/29/0, ilvl 56)—you’re the closest thing to a good investment in this crew! Solo-healing <strong>523.1k (186.2 HPS)</strong> puts you just <strong>-5.3% shy of the WCL Forever Holy Priest median (196.71 HPS)</strong>, with a tidy <strong>21.91% overheal</strong>, <strong>71.88% active time</strong>, and a party-best <strong>28 dispels</strong>. But Zazzik saw the Anastari wipe: when the tank dropped at 8:13, you kept the others up for a few seconds and then went down <strong>last at 8:25</strong> to three melee swings. Last to die is still dead, friend—and your boss healing averaged <strong>239.5 HPS</strong>, so the output is there when the damage spikes; the question is surviving the spike yourself.
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">186.2 HPS</span><span class="m-sub">523.1k healing · 7.2 DPS (20.2k)</span></td>
+<td><span class="m-big">196.71 HPS</span><span class="m-sub">Holy Priest (n=19,633)</span></td>
+<td><span class="m-big"><span class='delta-mid'>-5.3%</span></span><span class="m-sub">Wearing ilvl 56 gear</span></td>
+<td><span class="m-big">71.88% Active</span><span class="m-sub">21.91% OH · 701 casts · 1 death @ 8:25</span></td>
+<td><span class="m-big">28 Dispels</span><span class="m-sub">0 interrupts · 4 dispels on Anastari</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 7 Stratholme Bosses + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Stonespine<span class="bt-sub">0:30</span></th><th>Anastari<span class="bt-sub">1:38 kill</span></th><th>Nerub’enkan<span class="bt-sub">0:29</span></th><th>Maleki<span class="bt-sub">0:47</span></th><th>Barthilas<span class="bt-sub">2:29</span></th><th>Ramstein<span class="bt-sub">0:13</span></th><th>Rivendare<span class="bt-sub">1:08</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">HPS</td><td class="">301.1</td><td class="">125.2</td><td class="">139.1</td><td class="">79.2</td><td class="best">397.4</td><td class="">255.8</td><td class="">378.8</td><td class="total"><strong>186.2</strong> <span class='sub'>vs 196.71</span></td></tr><tr><td class="lbl">Healing</td><td class="">9.3k</td><td class="">22.6k</td><td class="">—</td><td class="">—</td><td class="">16.1k</td><td class="">8.2k</td><td class="">25.6k</td><td class="total"><strong>523.1k</strong></td></tr><tr><td class="lbl">DPS</td><td class="">—</td><td class="">1.1</td><td class="">42.3</td><td class="">18.0</td><td class="">17.3</td><td class="">14.8</td><td class="">27.3</td><td class="total"><strong>7.2</strong> <span class='sub'>20.2k dmg</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Anastari column = the 1:38 kill on pull 12; you landed 4 of your 28 dispels on Anastari. In the pull 11 wipe you were the last to die, at 8:25 (Melee ×3; 6,918 damage taken, 1,154 healing received). “—” = not itemized in the extracted data.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Within 5.3% of the Holy Priest HPS median (186.2 vs 196.71):</strong> The smallest gap to median of anyone in the party.</li>
+<li><strong>28 dispels—the most in the party:</strong> Cleared <strong>13 Ghoul Plague, 5 Soul Tap, 4 Silence, 3 Cripple, 2 Cadaver Worms, 1 Maggot Slime</strong>, including 4 on Anastari.</li>
+<li><strong>Efficient healing: 21.91% overheal and 71.88% active:</strong> Below the party’s 23.07% overheal and far less waste than a healer who blankets full bars; you also chipped in <strong>42.3 DPS on Nerub’enkan</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Plan for the tank dropping (Anastari wipe, 8:25):</strong> After Sirena fell at 8:13 you lasted 12 more seconds. Keep a <strong>Power Word: Shield</strong> on yourself when melee turn on you, and use <strong>Psychic Scream</strong> or <strong>Fade</strong> to buy the seconds you need.</li>
+<li><strong>Use the Forever Holy kit on heavy boss damage:</strong> <strong>Prayer of Mending</strong> is the Holy capstone in WoW Forever, <strong>Renew</strong> stacks, and <strong>Prayer of Healing</strong> heals the target’s party. On Barthilas (397.4 HPS) and Rivendare (378.8 HPS) those tools keep the group stable through spikes.</li>
+<li><strong>Remember your dispel limits and pace your mana:</strong> Priests <strong>cannot dispel Poison</strong>—leave poisons to Swipey (Cure/Abolish Poison) and Sirena (Cleanse). Your lowest boss healing, <strong>79.2 HPS on Maleki</strong> and <strong>125.2 on Anastari</strong>, is where mana pacing and pre-shielding matter most.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Audited &amp; Signed by Zazzik Wizenblatt, Senior Raid &amp; Dungeon Auditor, Steamwheedle Cartel · Verdant UD Strat (fight=1) · Dec 21, 2026</span>
+          <span>Page 6 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+</body>
+</html>

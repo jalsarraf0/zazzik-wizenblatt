@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Temp render output
+*.tmp
+tmp/
+preview/
+*.png
+*-preview*.png
+page-*.png
+out-*.png
+
+# Secrets / local config (never commit)
+.env
+.env.*
+*.pem
+*.key

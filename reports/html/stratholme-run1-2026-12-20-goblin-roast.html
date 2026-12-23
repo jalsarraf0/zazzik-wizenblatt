@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stratholme Clear 1 — Goblin Roast & Cartel Audit · Sunday, Dec 20, 2026</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9.2pt;
+    line-height: 1.4;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.38in 0.44in 0.32in 0.44in;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Cover Page */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 14px 18px 13px 18px;
+    margin-bottom: 10px;
+  }
+  .cover-eyebrow {
+    font-size: 7.2pt;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .cover-title {
+    font-size: 14.4pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.16;
+    margin-bottom: 3px;
+  }
+  .cover-sub {
+    font-size: 7.9pt;
+    color: #cbd5e1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .stat-card.accent-green { border-top-color: #059669; }
+  .stat-card.accent-amber { border-top-color: #d97706; }
+  .stat-card.accent-red { border-top-color: #dc2626; }
+  .stat-label {
+    font-size: 6.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .stat-val {
+    font-size: 12.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .stat-sub {
+    font-size: 6.95pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .encounter-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .enc-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+  }
+  .enc-name {
+    font-size: 8.0pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .enc-tag {
+    font-size: 6.1pt;
+    font-weight: 700;
+    padding: 1px 5.5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-kill { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .tag-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .enc-desc {
+    font-size: 7.1pt;
+    color: #475569;
+    line-height: 1.32;
+  }
+
+  .cover-sec-title {
+    font-size: 8.9pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    margin-bottom: 4.5px;
+    border: 1px solid #cbd5e1;
+  }
+  table.roster-table.compact {
+    font-size: 7.25pt;
+  }
+  table.roster-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4.5px 6px;
+    font-size: 6.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+  table.roster-table thead th.num { text-align: right; }
+  table.roster-table tbody td {
+    padding: 5.5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.roster-table.compact tbody td {
+    padding: 3.4px 5.5px;
+  }
+  table.roster-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.roster-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.roster-table td.col-name { line-height: 1.16; }
+  .sub-spec {
+    font-size: 6.45pt;
+    color: #64748b;
+  }
+  .col-stat {
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+  }
+  .table-footnote {
+    font-size: 6.7pt;
+    color: #64748b;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .cover-roast-box {
+    background: #f1f5f9;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .takeaway-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 7.5px 9px;
+  }
+  .takeaway-card.tk-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .takeaway-card.tk-navy {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-left-color: #1e3a5f;
+  }
+  .takeaway-card.tk-green {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .tk-num {
+    font-size: 6.45pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+  .tk-red .tk-num { color: #991b1b; }
+  .tk-navy .tk-num { color: #1e3a5f; }
+  .tk-green .tk-num { color: #065f46; }
+  .tk-title {
+    font-size: 8.1pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 3px;
+    line-height: 1.18;
+  }
+  .tk-body {
+    font-size: 7.2pt;
+    color: #334155;
+    line-height: 1.32;
+  }
+
+  /* Role Pills */
+  .role-pill {
+    display: inline-block;
+    font-size: 6.1pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 1.5px 5.5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-tank { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .badge-melee { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+  .badge-ranged { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .badge-healer { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+
+  /* Individual Player Pages */
+  .player-header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .ph-eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .ph-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  .ph-title-row h1 {
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+  }
+  .ph-meta {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-bottom: 7px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .kpi-tile {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 5.5px 8px;
+  }
+  .kpi-label {
+    font-size: 6.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #64748b;
+  }
+  .kpi-val {
+    font-size: 11.6pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.16;
+  }
+  .kpi-sub {
+    font-size: 6.85pt;
+    color: #475569;
+  }
+
+  .opener-box {
+    background: #f1f5f9;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 12px;
+    font-size: 8.75pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .section {
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-size: 9.3pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+    padding-bottom: 2.5px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sec-bar {
+    display: inline-block;
+    width: 4px;
+    height: 12.5px;
+    border-radius: 2px;
+  }
+  .bar-navy { background: #1e3a5f; }
+  .bar-emerald { background: #059669; }
+  .bar-amber { background: #d97706; }
+
+  ul.boss-list, ul.well-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.boss-list li {
+    position: relative;
+    padding-left: 11px;
+    margin-bottom: 6px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.boss-list li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #1e3a5f;
+    font-weight: 700;
+  }
+  ul.well-list li {
+    position: relative;
+    padding-left: 13px;
+    margin-bottom: 6px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.well-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #059669;
+    font-weight: 800;
+  }
+  .lead { font-weight: 700; color: #0f172a; }
+  .lead-well { font-weight: 700; color: #065f46; }
+  .lead-fix { font-weight: 700; color: #9a3412; }
+
+  ol.fix-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ol.fix-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6.5px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .fix-num {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    color: #ffffff;
+    font-size: 7.2pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .fix-body {
+    flex: 1;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.8pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / RUN LEDGER -->
+  <section class="page">
+    <div class="page-inner">
+      <div class="cover-banner">
+        <div class="cover-eyebrow">STEAMWHEEDLE CARTEL AUDIT OFFICE · BOOTY BAY & GADGETZAN · WOW FOREVER (1.60.1)</div>
+        <div class="cover-title">Stratholme Clear 1 — Goblin Roast & Cartel Audit · Sun, Dec 20, 2026</div>
+        <div class="cover-sub">“Time is money, friend!” &nbsp;·&nbsp; Full Clear (0 Wipes) &nbsp;·&nbsp; 1:06:29 Logged (8:42 PM CT) &nbsp;·&nbsp; 5-Man Party &nbsp;·&nbsp; WCL b4NjtX6WRhDmQZAY (fight=5)</div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card accent-amber">
+              <div class="stat-label">Clear Time</div>
+              <div class="stat-val">1:06:29</div>
+              <div class="stat-sub">0 wipes · 8:42 PM CT · Overtime!</div>
+            </div>
+<div class="stat-card ">
+              <div class="stat-label">DPS + Tank Dmg</div>
+              <div class="stat-val">2.62m</div>
+              <div class="stat-sub">656.3 DPS (4 verified players)</div>
+            </div>
+<div class="stat-card ">
+              <div class="stat-label">Solo Healer</div>
+              <div class="stat-val">689.3k</div>
+              <div class="stat-sub">Sylvie 172.8 HPS · 48.23% OH</div>
+            </div>
+<div class="stat-card accent-green">
+              <div class="stat-label">Repair Bill</div>
+              <div class="stat-val">1 Death</div>
+              <div class="stat-sub">Los Pants 24:22 Melee · 4 deathless</div>
+            </div>
+      </div>
+
+      <div class="encounter-strip">
+        <div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Overtime Stopwatch</span>
+                <span class="enc-tag tag-mixed">1:06:29 · Slow Pace</span>
+              </div>
+              <div class="enc-desc">Clean survival, sure—but <strong>66 minutes and 29 seconds</strong> for a 5-man Stratholme is burning Cartel overtime! Tank <strong>Nvek Josben</strong> sat at <strong>53.98% active</strong>—too much standing between packs.</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Lone Repair Bill</span>
+                <span class="enc-tag tag-kill">1 Death Total</span>
+              </div>
+              <div class="enc-desc"><strong>Four of five players went 0-death</strong> across the entire 66-minute clear (Sorry, Exige, Nvek, Sylvie). Only <strong>Los Pants (24:22 Melee)</strong> handed the blacksmith any copper!</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Consumable Audit</span>
+                <span class="enc-tag tag-red">0 WCL Pots</span>
+              </div>
+              <div class="enc-desc">WCL’s summary Potions column printed <strong>0 across all 5 players</strong>. In WoW Forever, unlimited 2m-CD Mana/Healing Potions turn sluggish drink-break dungeons into brisk payday clears!</div>
+            </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-navy"></span>5-Player Stratholme Clear 1 Payroll & Performance Ledger (fight=5)</div>
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Player &amp; Spec</th>
+            <th>Role</th>
+            <th class="num">ilvl</th>
+            <th>Verified Run Output</th>
+            <th class="num">Int.</th>
+            <th class="num">Disp.</th>
+            <th class="num">Deaths</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="col-name"><strong>1. Sorry Apslar</strong><br><span class="sub-spec">Combat Rogue</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">56</td>
+          <td class="col-stat">851.2k (213.4 DPS — #1 in run)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>2. Exige Grimshadow</strong><br><span class="sub-spec">Affliction Warlock</span></td>
+          <td><span class="role-pill badge-ranged">RANGED</span></td>
+          <td class="num">52–53</td>
+          <td class="col-stat">680.4k (170.6 DPS — #2 in run)</td>
+          <td class="num">0</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>3. Los Pants</strong><br><span class="sub-spec">Shadow Priest</span></td>
+          <td><span class="role-pill badge-ranged">RANGED</span></td>
+          <td class="num">54–55</td>
+          <td class="col-stat">556.4k (139.5 DPS — #3 in run)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">1</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>4. Nvek Josben</strong><br><span class="sub-spec">Prot Warrior (8/9/34)</span></td>
+          <td><span class="role-pill badge-tank">TANK</span></td>
+          <td class="num">57</td>
+          <td class="col-stat">529.9k (132.8 DPS · 53.98% active)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>5. Sylvie Stormrider</strong><br><span class="sub-spec">Resto Druid (5/0/46)</span></td>
+          <td><span class="role-pill badge-healer">HEALER</span></td>
+          <td class="num">57–61</td>
+          <td class="col-stat">689.3k heal (172.8 HPS · 48.23% OH)</td>
+          <td class="num">0</td>
+          <td class="num">—*</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+      <div class="table-footnote">
+        Audited Ledger: Warcraft Logs Forever report <strong>b4NjtX6WRhDmQZAY</strong> (<code>fight=5</code>, Stratholme Clear 1, 8:42 PM CT, Sun Dec 20, 2026; duration 1:06:29 / 3,989s; 1 death total). *Cells marked <code>—*</code> indicate interrupt/dispel totals not split per run in the WCL summary for players who logged multiple sessions in this report; zero values (<code>0</code>) are 100% verified for this run. WCL summary Potions column = 0 for all 5 players.
+      </div>
+
+      <div class="cover-roast-box"><strong>Cartel Auditor’s Verdict:</strong> Look, friend—we LOVE a <strong>1-death, 0-wipe</strong> repair ledger, and <strong>Sorry Apslar (213.4 DPS)</strong>, <strong>Exige Grimshadow (170.6 DPS at ilvl 52–53)</strong>, and solo-healer <strong>Sylvie Stormrider (689.3k / 172.8 HPS)</strong> put in honest shifts. But <strong>1 hour, 6 minutes, and 29 seconds</strong> for a 5-man Stratholme?! At <strong>53.98% tank active time</strong> and <strong>0 potions</strong> across the whole party, you left 20 minutes of Cartel clock ticking on the pavement. Time is money—chain-pull!</div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-amber"></span>Three Cartel Auditor Takeaways (Stop Burning Time &amp; Copper!)</div>
+      <div class="takeaways-grid">
+        <div class="takeaway-card ">
+              <div class="tk-num">Audit Finding 1 · Overtime Clock</div>
+              <div class="tk-title">1:06:29 Is Burning Cartel Time!</div>
+              <div class="tk-body">Only 1 death happened all run, so wipes didn’t slow you down—<strong>downtime did</strong>! With tank Nvek at <strong>53.98% active</strong> and 0 Mana Potions used, long pauses between undead packs stretched a 45-minute dungeon past an hour.</div>
+            </div>
+<div class="takeaway-card tk-green">
+              <div class="tk-num">Audit Finding 2 · Clean Survival</div>
+              <div class="tk-title">4 of 5 Players Finished Deathless</div>
+              <div class="tk-body"><strong>Sorry, Exige, Nvek, and Sylvie</strong> all posted <strong>0 deaths</strong> across 66 minutes of Stratholme. Only <strong>Los Pants (24:22 Melee)</strong> paid the blacksmith—a tiny repair invoice that proves this group has the control to pull much faster!</div>
+            </div>
+<div class="takeaway-card tk-navy">
+              <div class="tk-num">Audit Finding 3 · Zero Potions</div>
+              <div class="tk-title">0 WCL Summary Potions in 66 Minutes</div>
+              <div class="tk-body">WoW Forever gives <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for <strong>Healthstones/Runes/Thistle Tea</strong>. Drinking cheap Mana Pots instead of sitting after every third pull shaves 15+ minutes off the clock!</div>
+            </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+        <span>Page 1 of 6</span>
+      </footer>
+    </div>
+  </section>
+
+  
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · STRATHOLME CLEAR 1 · #1 OF 5</div>
+            <div class="ph-title-row">
+              <h1>Sorry Apslar</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Combat Rogue &nbsp;·&nbsp; <strong>ilvl 56</strong> &nbsp;·&nbsp; Stratholme Clear 1 (1:06:29 · 5-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Strat 1 Damage</div>
+              <div class="kpi-val">851.2k</div>
+              <div class="kpi-sub">213.4 DPS — #1 in run!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">DPS Share</div>
+              <div class="kpi-val">#1</div>
+              <div class="kpi-sub">+170.8k ahead of #2 Exige</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Deaths</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">Zero repair copper spent!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">WCL Potions</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 WCL summary pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Time is money, friend—and <strong>Sorry Apslar</strong> (Combat Rogue, ilvl 56) did everything in his power to keep this 66-minute Stratholme moving! He claimed <strong>#1 DPS by a mile (213.4 DPS, 851.2k)</strong>—beating #2 Exige by over 170k—and finished completely <strong>deathless (0 deaths)</strong>. The only grumble on the Cartel ledger? A <strong>0-potion</strong> summary column and letting a sluggish pull tempo cap a Rogue who can easily pump even harder when packs stay chained!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>851.2k total damage</strong> (<strong>213.4 DPS — #1 in Stratholme Clear 1</strong>), putting +170.8k distance ahead of #2 Exige Grimshadow and +294.8k ahead of #3 Los Pants.</li>
+<li><span class="lead">Survival & Utility Note:</span> <strong>0 deaths</strong> across all 66 minutes and 29 seconds, <strong>0 WCL summary potions</strong>. Exact single-run interrupt and dispel counts are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Uncontested #1 DPS at ilvl 56 (851.2k / 213.4 DPS):</span> Carried the party’s damage profile from the first undead pack to the final boss without ever falling off the top of the meter.</li>
+<li><span class="lead-well">Spotless 0-death survival:</span> Zero repair bills across more than an hour of Stratholme melee packs, abominations, and boss mechanics.</li>
+<li><span class="lead-well">No-mana endurance kept pressure high:</span> As an Energy class, Sorry never needed drink breaks—giving the party steady cleave and single-target burn whenever Nvek pulled.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Stack WoW Forever double-imbues & Armor shred for faster kills:</span> In WoW Forever (1.60.1), <strong>Poisons STACK with Sharpening/Weightstones</strong>, and <strong>Expose Armor coexists with Sunder Armor</strong>! On a 66-minute clear, every extra 5% DPS shaves minutes off the overtime clock.</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Keep cooldowns & Shank rolling on trash packs:</span> Don’t hoard Blade Flurry and Adrenaline Rush strictly for bosses—trash makes up the bulk of Stratholme’s 1:06:29 clock, and Forever’s <strong>Shank</strong> feeds free Energy into cleave windows.</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Separate your 2m consumable CDs (0 WCL summary pots):</span> In Forever, <strong>Potions (2m CD)</strong> and <strong>Thistle Tea / Healthstones / Runes (separate 2m CD)</strong> never block each other. Pop Thistle Tea or cheap damage pots on big undead pulls!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+          <span>Page 2 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · STRATHOLME CLEAR 1 · #2 OF 5</div>
+            <div class="ph-title-row">
+              <h1>Exige Grimshadow</h1>
+              <span class="role-pill badge-ranged">RANGED</span>
+            </div>
+            <div class="ph-meta">Affliction Warlock &nbsp;·&nbsp; <strong>ilvl 52–53</strong> &nbsp;·&nbsp; Stratholme Clear 1 (1:06:29 · 5-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Strat 1 Damage</div>
+              <div class="kpi-val">680.4k</div>
+              <div class="kpi-sub">170.6 DPS — #2 in run!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Gear Level</div>
+              <div class="kpi-val">ilvl 52–53</div>
+              <div class="kpi-sub">Lowest ilvl in the 5-man!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Deaths</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">Clean 0-death clear!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Interrupts / Pots</div>
+              <div class="kpi-val">0 / 0</div>
+              <div class="kpi-sub">0 Felhunter kicks · 0 WCL pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Now THAT’S how you earn a Cartel paycheck on a budget! <strong>Exige Grimshadow</strong> (Affliction Warlock, ilvl 52–53) walked into Stratholme wearing the <strong>lowest ilvl gear in the entire 5-man</strong>, cranked out <strong>#2 DPS (170.6 DPS, 680.4k)</strong>—beating Shadow Priest Los Pants by +124k—and posted a spotless <strong>0 deaths</strong>! Still, the goblin auditor spotted <strong>0 interrupts</strong> and <strong>0 WCL summary potions/Healthstones</strong> on a 66-minute clock—time to put that Felhunter to work!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>680.4k total damage</strong> (<strong>170.6 DPS — #2 in Stratholme Clear 1</strong>), out-damaging ilvl 54–55 Los Pants by +124.0k despite wearing ilvl 52–53 gear.</li>
+<li><span class="lead">Survival & Utility Note:</span> <strong>0 deaths</strong> across 1:06:29, <strong>0 interrupts</strong>, <strong>0 WCL summary potions</strong>. Exact single-run dispel and damage-taken totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Punched way above ilvl 52–53 gear (#2 DPS at 680.4k / 170.6 DPS):</span> Out-damaged higher-ilvl teammates by riding Affliction’s WoW Forever toolkit—where <strong>Wrack</strong> accelerates Corruption, Siphon Life, and Bane of Agony by 100%!</li>
+<li><span class="lead-well">Spotless 0-death cloth discipline:</span> Navigated 66 minutes of Stratholme undead packs without ever pulling fatal aggro or costing the party a wipe or repair bill.</li>
+<li><span class="lead-well">Sustained multi-DoT value on undead trash:</span> Kept consistent ranged pressure rolling on packs and bosses alike, taking real load off Sorry Apslar.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">0 Interrupts—put your Felhunter’s Spell Lock & Devour Magic to work:</span> Stratholme is packed with necromancers, banshees, and enemy magic buffs. A Felhunter brings <strong>Spell Lock</strong> to stop casts AND <strong>Devour Magic (8s CD)</strong> for both friendly and offensive magic dispels!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Pass out Healthstones & stack Forever Spellstone + Wizard Oil:</span> A Warlock in a 0-potion summary log needs to pass out <strong>Healthstones</strong> (separate 2m CD from Potions in Forever!), use <strong>Curse of the Elements</strong> (Curse of Shadows is gone in Forever!), and stack <strong>Spellstone + Wizard Oil</strong>!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Help speed up the 1:06:29 clock with Life Tap + Mana Pots:</span> Minimize drink downtime between pulls—use Life Tap into Sylvie’s HoTs (she had 48.23% OH!) and keep cheap 2m-CD Mana Potions handy so the party stays moving!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+          <span>Page 3 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · STRATHOLME CLEAR 1 · #3 OF 5</div>
+            <div class="ph-title-row">
+              <h1>Los Pants</h1>
+              <span class="role-pill badge-ranged">RANGED</span>
+            </div>
+            <div class="ph-meta">Shadow Priest &nbsp;·&nbsp; <strong>ilvl 54–55</strong> &nbsp;·&nbsp; Stratholme Clear 1 (1:06:29 · 5-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Strat 1 Damage</div>
+              <div class="kpi-val">556.4k</div>
+              <div class="kpi-sub">139.5 DPS — #3 in run</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Deaths</div>
+              <div class="kpi-val">1</div>
+              <div class="kpi-sub">24:22 Melee — ONLY death in run!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Gear Level</div>
+              <div class="kpi-val">ilvl 54–55</div>
+              <div class="kpi-sub">Trailed ilvl 52 Exige by 31 DPS</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">WCL Potions</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 WCL summary pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Oy, <strong>Los Pants</strong> (Shadow Priest, ilvl 54–55)—four of your teammates walked out of Stratholme without handing the blacksmith a single copper, and YOU had to go pick up the <strong>lone repair bill of the entire run (24:22 Melee)</strong>! Add in <strong>139.5 DPS (556.4k)</strong>—finishing 31.1 DPS behind lower-geared Warlock Exige—and <strong>0 WCL summary potions</strong> on a 1:06:29 clock, and the Steamwheedle auditor has plenty of red ink for this invoice!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>556.4k total damage</strong> (<strong>139.5 DPS — #3 in Stratholme Clear 1</strong>), trailing #2 Exige Grimshadow by 124.0k despite a 2-ilvl gear advantage.</li>
+<li><span class="lead">Deaths & Utility Note:</span> <strong>1 death</strong> (<strong>24:22 Melee</strong> — the ONLY casualty in the entire 66-minute clear!), <strong>0 WCL summary potions</strong>. Exact single-run Vampiric Embrace healing, interrupt, and dispel totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Brought essential Shadow Priest toolkit to Stratholme:</span> In WoW Forever, <strong>Vampiric Embrace</strong> feeds passive party healing (10% of Shadow damage, +100% self) while Shadow Priest carries Dispel Magic, Cure Disease, and universal <strong>Fear Ward</strong> (which doesn’t break Shadowform!).</li>
+<li><span class="lead-well">Clean 42-minute finish after the 24:22 hiccup:</span> Shook off the lone Melee death and stayed upright for the entire back two-thirds of the dungeon through the final boss.</li>
+<li><span class="lead-well">Solid 556.4k total contribution:</span> Still cleared half a million damage to keep the 5-man moving cleanly with 0 wipes.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Don’t be the lone repair bill (24:22 Melee death):</span> With <strong>no Blessing of Salvation in WoW Forever</strong>, opening with Mind Blast before Nvek locks threat gets you smacked. Press <strong>Fade</strong> early and shield yourself—and remember, <strong>Power Word: Shield does NOT starve Warrior tanks of Rage</strong> in Forever!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Push past 139.5 DPS—tighten uptime & weave Shadow Word: Death:</span> At ilvl 54–55, you have the gear to break 180–200+ DPS. Keep DoTs rolling across multi-mob pulls, stack your personal <strong>Shadow Weaving</strong> (3%/stack, benefits only the caster in Forever), and weave <strong>Shadow Word: Death</strong> on executes (watch the 30% backlash!).</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—drink Mana Pots instead of sitting to drink:</span> WoW Forever separates <strong>Mana Potions (2m CD)</strong> from <strong>Dark/Demonic Runes & Healthstones (2m CD)</strong>. Spending a few silver on Mana Pots eliminates drink breaks and cuts that 1:06:29 overtime!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+          <span>Page 4 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · STRATHOLME CLEAR 1 · #4 OF 5</div>
+            <div class="ph-title-row">
+              <h1>Nvek Josben</h1>
+              <span class="role-pill badge-tank">TANK</span>
+            </div>
+            <div class="ph-meta">Protection Warrior (8/9/34) &nbsp;·&nbsp; <strong>ilvl 57</strong> &nbsp;·&nbsp; Stratholme Clear 1 (1:06:29 · Main Tank) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Clear Clock</div>
+              <div class="kpi-val">1:06:29</div>
+              <div class="kpi-sub">Overtime pace for 5-man Strat!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Active Time</div>
+              <div class="kpi-val">53.98%</div>
+              <div class="kpi-sub">Too much downtime between pulls</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Tank Damage</div>
+              <div class="kpi-val">529.9k</div>
+              <div class="kpi-sub">132.8 DPS while tanking</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Deaths / Pots</div>
+              <div class="kpi-val">0 / 0</div>
+              <div class="kpi-sub">0 deaths! · 0 WCL pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          First, hats off for the repair invoice: <strong>Nvek Josben</strong> (Prot Warrior 8/9/34, ilvl 57) tanked all of Stratholme with <strong>0 personal deaths</strong>, <strong>0 wipes</strong>, and only 1 party casualty! Now look at the goblin stopwatch, friend: <strong>1 hour, 6 minutes, and 29 seconds</strong> at just <strong>53.98% active time</strong>?! Almost half the dungeon was spent staring at dead skeletons! Time is money, pal—pick up the pull tempo and push past 132.8 DPS!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Tank Output & Uptime:</span> <strong>529.9k total damage</strong> (<strong>132.8 DPS</strong>) at <strong>53.98% active time</strong>, steering the 5-man to a <strong>1:06:29</strong> full clear.</li>
+<li><span class="lead">Survival & Utility Note:</span> <strong>0 deaths</strong> (4 of 5 party members went deathless!), <strong>0 WCL summary potions</strong>. Exact single-run damage taken, mitigation %, interrupt, and Shield Slam dispel counts are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Deathless Main Tanking (0 deaths, 0 wipes):</span> Kept his own health bar rock-solid across 66 minutes of undead packs, gargoyles, and Stratholme bosses without ever costing the group a wipe.</li>
+<li><span class="lead-well">Protected the party to a 1-death total:</span> Only a single 24:22 Melee hit on Los Pants slipped past across an entire full clear—showing clean defensive control.</li>
+<li><span class="lead-well">Solid Prot toolkit in WoW Forever:</span> With Defensive Stance’s <strong>+80% threat</strong>, Defensive <strong>Thunder Clap</strong>, and <strong>Shield Slam’s 50% magic dispel on a 6s CD</strong>, Nvek has all the tools to anchor much faster clears.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Cut the overtime! (53.98% active time stretched Strat to 1:06:29):</span> Sitting inactive for nearly 46% of a 1-death dungeon means way too much standing around between packs. Check Sylvie’s mana bar (she had 48.23% OH!) and chain-pull the next pack before the current mob hits 10%—time is gold!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Pump Shield Slam, Revenge & Defensive Thunder Clap (132.8 DPS):</span> Higher tank DPS = higher threat + faster kills. Remember <strong>Power Word: Shield does NOT starve Warrior Rage</strong> in WoW Forever—let Los Pants pre-shield your openers while you charge in and cleave!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—keep Stoneshield & Healing Pots on your bar:</span> WoW Forever offers <strong>unlimited potions per fight (2m CD)</strong> and decoupled <strong>15-min Shield Wall / Recklessness</strong>. Popping a cheap pot lets you pull double packs safely and shave 15–20 minutes off the clock!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+          <span>Page 5 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page last-page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · STRATHOLME CLEAR 1 · #5 OF 5</div>
+            <div class="ph-title-row">
+              <h1>Sylvie Stormrider</h1>
+              <span class="role-pill badge-healer">HEALER</span>
+            </div>
+            <div class="ph-meta">Restoration Druid (5/0/46) &nbsp;·&nbsp; <strong>ilvl 57–61</strong> &nbsp;·&nbsp; Stratholme Clear 1 (1:06:29 · Solo Healer) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Effective Healing</div>
+              <div class="kpi-val">689.3k</div>
+              <div class="kpi-sub">172.8 HPS — solo-healed!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Overhealing</div>
+              <div class="kpi-val">48.23%</div>
+              <div class="kpi-sub">Nearly half went to full bars</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Deaths</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">Deathless 66-minute shift!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">WCL Potions</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 WCL summary pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Give <strong>Sylvie Stormrider</strong> (Resto Druid 5/0/46, ilvl 57–61) an iron-lung overtime bonus—and then remind her not to water the Stratholme cobblestones! Sylvie <strong>solo-healed</strong> a full <strong>1:06:29</strong> clear for a hefty <strong>689.3k effective healing (172.8 HPS)</strong> with <strong>0 personal deaths</strong> and only 1 party casualty all run. Still, <strong>48.23% overheal</strong> and <strong>0 WCL summary potions</strong> meant extra mana burn and extra drink breaks on a 66-minute clock!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Solo-Healing Output:</span> <strong>689.3k effective healing</strong> (<strong>172.8 HPS</strong>) with <strong>48.23% overheal</strong> carrying the entire 5-man solo across 1:06:29.</li>
+<li><span class="lead">Survival & Utility Note:</span> <strong>0 deaths</strong>, <strong>0 interrupts</strong>, <strong>0 WCL summary potions</strong>. Exact single-run dispel and damage totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Iron-lung solo healing (689.3k / 172.8 HPS, 0 deaths):</span> Carried a 66-minute Stratholme solo without ever hitting the floor herself, keeping 4 of 5 party members completely deathless.</li>
+<li><span class="lead-well">Zero wipes across the entire clear:</span> Handled every undead pack, disease/curse spike, and boss encounter cleanly from start to finish.</li>
+<li><span class="lead-well">Kept tank Nvek completely upright (0 tank deaths):</span> Smooth HoT coverage gave Nvek total defensive stability—the foundation needed to start chain-pulling faster!</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Trim the 48.23% overheal to cut mana burn:</span> In WoW Forever, Resto Druid’s passive <strong>Bloom</strong> naturally adds some overheal when HoTs expire on topped players—fair accounting!—but <strong>48.23% OH</strong> still means heavy HoT/Wild Growth casting on full bars. Let HoTs tick and save mana so Nvek doesn’t have to wait on drink breaks!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—drink Mana Pots to speed up the 1:06:29 clock:</span> WoW Forever gives <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for Runes/Healthstones. Popping cheap Mana Potions while walking between packs turns 66-minute slogs into brisk 45-minute paydays!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Watch for burst aggro spikes like Los Pants’s 24:22 Melee:</span> Keep a quick Swiftmend or Nature’s Swiftness ready when a caster rips a stray mob—one instant heal would have made this a spotless 0-death clear!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Stratholme Clear 1 (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=5)</span>
+          <span>Page 6 of 6</span>
+        </footer>
+      </div>
+    </section>
+    
+
+</body>
+</html>

@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upper Blackrock Spire — Goblin Roast & Cartel Audit · Sunday, Dec 20, 2026</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9.2pt;
+    line-height: 1.4;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.38in 0.44in 0.32in 0.44in;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Cover Page */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 14px 18px 13px 18px;
+    margin-bottom: 10px;
+  }
+  .cover-eyebrow {
+    font-size: 7.2pt;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .cover-title {
+    font-size: 14.4pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.16;
+    margin-bottom: 3px;
+  }
+  .cover-sub {
+    font-size: 7.9pt;
+    color: #cbd5e1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .stat-card.accent-green { border-top-color: #059669; }
+  .stat-card.accent-amber { border-top-color: #d97706; }
+  .stat-card.accent-red { border-top-color: #dc2626; }
+  .stat-label {
+    font-size: 6.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .stat-val {
+    font-size: 12.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .stat-sub {
+    font-size: 6.95pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .encounter-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .enc-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #ffffff;
+  }
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+  }
+  .enc-name {
+    font-size: 8.0pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .enc-tag {
+    font-size: 6.1pt;
+    font-weight: 700;
+    padding: 1px 5.5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-kill { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .tag-red { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .enc-desc {
+    font-size: 7.1pt;
+    color: #475569;
+    line-height: 1.32;
+  }
+
+  .cover-sec-title {
+    font-size: 8.9pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    margin-bottom: 4.5px;
+    border: 1px solid #cbd5e1;
+  }
+  table.roster-table.compact {
+    font-size: 7.25pt;
+  }
+  table.roster-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4.5px 6px;
+    font-size: 6.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+  table.roster-table thead th.num { text-align: right; }
+  table.roster-table tbody td {
+    padding: 5.5px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.roster-table.compact tbody td {
+    padding: 3.4px 5.5px;
+  }
+  table.roster-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.roster-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.roster-table td.col-name { line-height: 1.16; }
+  .sub-spec {
+    font-size: 6.45pt;
+    color: #64748b;
+  }
+  .col-stat {
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+  }
+  .table-footnote {
+    font-size: 6.7pt;
+    color: #64748b;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .cover-roast-box {
+    background: #f1f5f9;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .takeaway-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 7.5px 9px;
+  }
+  .takeaway-card.tk-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .takeaway-card.tk-navy {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-left-color: #1e3a5f;
+  }
+  .takeaway-card.tk-green {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .tk-num {
+    font-size: 6.45pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+  .tk-red .tk-num { color: #991b1b; }
+  .tk-navy .tk-num { color: #1e3a5f; }
+  .tk-green .tk-num { color: #065f46; }
+  .tk-title {
+    font-size: 8.1pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 3px;
+    line-height: 1.18;
+  }
+  .tk-body {
+    font-size: 7.2pt;
+    color: #334155;
+    line-height: 1.32;
+  }
+
+  /* Role Pills */
+  .role-pill {
+    display: inline-block;
+    font-size: 6.1pt;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 1.5px 5.5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-tank { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .badge-melee { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+  .badge-ranged { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .badge-healer { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+
+  /* Individual Player Pages */
+  .player-header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .ph-eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .ph-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  .ph-title-row h1 {
+    font-size: 17.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+  }
+  .ph-meta {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-bottom: 7px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .kpi-tile {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 5.5px 8px;
+  }
+  .kpi-label {
+    font-size: 6.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #64748b;
+  }
+  .kpi-val {
+    font-size: 11.6pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.16;
+  }
+  .kpi-sub {
+    font-size: 6.85pt;
+    color: #475569;
+  }
+
+  .opener-box {
+    background: #f1f5f9;
+    border-left: 4px solid #1e3a5f;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 12px;
+    font-size: 8.75pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .section {
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    font-size: 9.3pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 6px;
+    padding-bottom: 2.5px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sec-bar {
+    display: inline-block;
+    width: 4px;
+    height: 12.5px;
+    border-radius: 2px;
+  }
+  .bar-navy { background: #1e3a5f; }
+  .bar-emerald { background: #059669; }
+  .bar-amber { background: #d97706; }
+
+  ul.boss-list, ul.well-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.boss-list li {
+    position: relative;
+    padding-left: 11px;
+    margin-bottom: 6px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.boss-list li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #1e3a5f;
+    font-weight: 700;
+  }
+  ul.well-list li {
+    position: relative;
+    padding-left: 13px;
+    margin-bottom: 6px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.well-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #059669;
+    font-weight: 800;
+  }
+  .lead { font-weight: 700; color: #0f172a; }
+  .lead-well { font-weight: 700; color: #065f46; }
+  .lead-fix { font-weight: 700; color: #9a3412; }
+
+  ol.fix-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  ol.fix-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6.5px;
+    font-size: 8.45pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .fix-num {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    color: #ffffff;
+    font-size: 7.2pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .fix-body {
+    flex: 1;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.8pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / RUN LEDGER -->
+  <section class="page">
+    <div class="page-inner">
+      <div class="cover-banner">
+        <div class="cover-eyebrow">STEAMWHEEDLE CARTEL AUDIT OFFICE · BOOTY BAY & GADGETZAN · WOW FOREVER (1.60.1)</div>
+        <div class="cover-title">Upper Blackrock Spire — Goblin Roast & Cartel Audit · Sun, Dec 20, 2026</div>
+        <div class="cover-sub">“Time is money, friend!” &nbsp;·&nbsp; Full Clear (0 Wipes) &nbsp;·&nbsp; 1:02:02 Logged (6:50 PM CT) &nbsp;·&nbsp; 10-Man Raid &nbsp;·&nbsp; WCL b4NjtX6WRhDmQZAY (fight=3)</div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card accent-green">
+              <div class="stat-label">Dungeon Payout</div>
+              <div class="stat-val">Full Clear</div>
+              <div class="stat-sub">0 wipes · 1:02:02 (6:50 PM CT)</div>
+            </div>
+<div class="stat-card ">
+              <div class="stat-label">Total Damage</div>
+              <div class="stat-val">4.91m</div>
+              <div class="stat-sub">1,318.6 DPS · 10-man squad</div>
+            </div>
+<div class="stat-card ">
+              <div class="stat-label">Healer Output</div>
+              <div class="stat-val">1.17m</div>
+              <div class="stat-sub">Sjock 614.4k + Sylvie 555.5k</div>
+            </div>
+<div class="stat-card accent-red">
+              <div class="stat-label">Repair Bill</div>
+              <div class="stat-val">27 Deaths</div>
+              <div class="stat-sub">16 Melee · 3 Conflag · 2 MS</div>
+            </div>
+      </div>
+
+      <div class="encounter-strip">
+        <div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Clock & Tempo</span>
+                <span class="enc-tag tag-mixed">1:02:02 · 0 Wipes</span>
+              </div>
+              <div class="enc-desc">Cleared Blackrock Spire without a single wipe, led by <strong>Sorry Apslar (232.4 DPS)</strong> and <strong>Kaze Moonstalker (211.3 DPS)</strong>—but low DPS active rates (31%–40%) left minutes on the floor.</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Blacksmith’s Jackpot</span>
+                <span class="enc-tag tag-red">27 Deaths</span>
+              </div>
+              <div class="enc-desc">Every single player died at least once! <strong>16 of 27 deaths were pure Melee</strong>, plus <strong>3 Conflagrations</strong>, <strong>2 Mortal Strikes</strong>, <strong>2 Fire Blasts</strong>, 1 Cleave, 1 Shield Charge, 1 Fire Nova, and 1 Shadow Bolt.</div>
+            </div>
+<div class="enc-box">
+              <div class="enc-head">
+                <span class="enc-name">Potions & Utility</span>
+                <span class="enc-tag tag-red">0 WCL Pots*</span>
+              </div>
+              <div class="enc-desc">WCL’s summary Potions column printed <strong>0 across all 10 players</strong> (*Sorry’s cast log proves 4 Healing Pots & 5 Restore Energy). Meanwhile <strong>4 dispellers logged 0 dispels</strong>!</div>
+            </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-navy"></span>10-Player UBRS Cartel Payroll & Performance Ledger (fight=3)</div>
+      <table class="roster-table compact">
+        <thead>
+          <tr>
+            <th>Player &amp; Spec</th>
+            <th>Role</th>
+            <th class="num">ilvl</th>
+            <th>Verified Run Output</th>
+            <th class="num">Int.</th>
+            <th class="num">Disp.</th>
+            <th class="num">Deaths</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="col-name"><strong>1. Sorry Apslar</strong><br><span class="sub-spec">Combat Rogue</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">56</td>
+          <td class="col-stat">865.1k (232.4 DPS #1 · 38.2% act.)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">2</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>2. Kaze Moonstalker</strong><br><span class="sub-spec">BM Hunter</span></td>
+          <td><span class="role-pill badge-ranged">RANGED</span></td>
+          <td class="num">63</td>
+          <td class="col-stat">786.5k (211.3 DPS #2 · 37.3% act.)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>3. Aludra Vashai</strong><br><span class="sub-spec">Fury Warrior</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">62</td>
+          <td class="col-stat">679.2k (182.5 DPS #3 · 40.4% act.)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">3</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>4. Sirena Celese</strong><br><span class="sub-spec">Ret Paladin</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">55</td>
+          <td class="col-stat">604.2k (162.3 DPS · beat twin by 300)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>5. Shadory Santigold</strong><br><span class="sub-spec">Ret Paladin</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">55</td>
+          <td class="col-stat">603.9k (162.3 DPS · 3 Melee deaths)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>6. Lumbro Jack</strong><br><span class="sub-spec">Feral Druid</span></td>
+          <td><span class="role-pill badge-melee">MELEE</span></td>
+          <td class="num">60</td>
+          <td class="col-stat">499.2k (134.1 DPS · 31.3% act. — low)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">4</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>7. Exige Grimshadow</strong><br><span class="sub-spec">Affliction Warlock</span></td>
+          <td><span class="role-pill badge-ranged">RANGED</span></td>
+          <td class="num">52–53</td>
+          <td class="col-stat">469.2k (126.1 DPS · 4 Melee/Cleave D)</td>
+          <td class="num">0</td>
+          <td class="num">—*</td>
+          <td class="num">4</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>8. Nvek Josben</strong><br><span class="sub-spec">Prot Warrior (8/9/34)</span></td>
+          <td><span class="role-pill badge-tank">TANK</span></td>
+          <td class="num">57</td>
+          <td class="col-stat">387.5k (104.1 DPS · Main Tank)</td>
+          <td class="num">—*</td>
+          <td class="num">—*</td>
+          <td class="num">2</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>9. Sjock Sparkypants</strong><br><span class="sub-spec">Resto Shaman (0/10/41)</span></td>
+          <td><span class="role-pill badge-healer">HEALER</span></td>
+          <td class="num">60</td>
+          <td class="col-stat">614.4k heal (165.1 HPS #1 · 33.4% OH)</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>10. Sylvie Stormrider</strong><br><span class="sub-spec">Resto Druid (5/0/46)</span></td>
+          <td><span class="role-pill badge-healer">HEALER</span></td>
+          <td class="num">57–61</td>
+          <td class="col-stat">555.5k heal (149.2 HPS · 53.5% OH)</td>
+          <td class="num">0</td>
+          <td class="num">—*</td>
+          <td class="num">2</td>
+        </tr>
+        </tbody>
+      </table>
+      <div class="table-footnote">
+        Audited Ledger: Warcraft Logs Forever report <strong>b4NjtX6WRhDmQZAY</strong> (<code>fight=3</code>, Upper Blackrock Spire, 6:50 PM CT, Sun Dec 20, 2026; 1:02:02; 4.91m total dmg / 1,318.6 DPS). *Cells marked <code>—*</code> indicate interrupt/dispel counts not split per run in the WCL summary for players who logged additional sessions in this report; zero values (<code>0</code>) are 100% verified for this run. WCL summary Potions column = 0 for all 10, though Sorry Apslar’s cast log confirms 4 Healing Potions, 5 Restore Energy, and 10 Blackhand’s Breadth.
+      </div>
+
+      
+
+      <div class="cover-sec-title"><span class="sec-bar bar-amber"></span>Three Cartel Auditor Takeaways (Stop Burning Time &amp; Copper!)</div>
+      <div class="takeaways-grid">
+        <div class="takeaway-card tk-red">
+              <div class="tk-num">Audit Finding 1 · Repair Gold Bleed</div>
+              <div class="tk-title">27 Deaths — 16 From Pure Melee!</div>
+              <div class="tk-body">Over half the deaths (<strong>16/27</strong>) were pure Melee hits, with <strong>Exige (4)</strong> and <strong>Lumbro (4)</strong> topping the repair invoice. In WoW Forever there is <strong>NO Blessing of Salvation</strong>—wait 2 globals for Nvek’s threat and stand BEHIND Mortal Strike / Cleave mobs!</div>
+            </div>
+<div class="takeaway-card ">
+              <div class="tk-num">Audit Finding 2 · Dispel Freeloaders</div>
+              <div class="tk-title">4 Dispel Classes Logged ZERO Dispels</div>
+              <div class="tk-body"><strong>Sjock (Shaman), Sirena (Paladin), Shadory (Paladin), and Lumbro (Druid)</strong> combined for <strong>0 dispels</strong> across 62 minutes—even while Nvek died at 10:41 under an undispelled <strong>Curse of Thorns</strong>. Press Cleanse, Purge, and Remove Curse!</div>
+            </div>
+<div class="takeaway-card tk-navy">
+              <div class="tk-num">Audit Finding 3 · Penny-Pinching Pots</div>
+              <div class="tk-title">0 WCL Summary Potions in 62 Minutes</div>
+              <div class="tk-body">WoW Forever gives <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for <strong>Healthstones/Runes/Thistle Tea</strong> (and Feral Druids can drink in form!). Props to Sorry’s cast log (4 Healing Pots, 5 Restore Energy)—everyone else, spend 20 silver to save 4 gold!</div>
+            </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+        <span>Page 1 of 11</span>
+      </footer>
+    </div>
+  </section>
+
+  
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #1 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Sorry Apslar</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Combat Rogue &nbsp;·&nbsp; <strong>ilvl 56</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">865.1k</div>
+              <div class="kpi-sub">232.4 DPS — #1 overall!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Active Time</div>
+              <div class="kpi-val">38.21%</div>
+              <div class="kpi-sub">Room to tighten pull uptime</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Consumables (Casts)</div>
+              <div class="kpi-val">4 / 5 / 10</div>
+              <div class="kpi-sub">4 Heal Pots · 5 Energy · 10 BB</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">2</div>
+              <div class="kpi-sub">45:33 Fire Blast · 56:46 MS</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Time is money, friend, and <strong>Sorry Apslar</strong> (Combat Rogue, ilvl 56) is the only contractor on this Blackrock Spire invoice earning his Booty Bay retainer! Despite sitting 6–7 item levels behind the raid’s best-geared melee and hunters, Sorry claimed <strong>#1 overall DPS (232.4 DPS, 865.1k)</strong> and actually popped consumables from his own pockets—though two late repair bills (45:33 Fire Blast, 56:46 Mortal Strike) and a 38.21% active rate keep the Cartel from handing out a gold watch just yet.
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>865.1k total damage</strong> (<strong>232.4 DPS — #1 in UBRS</strong>), beating ilvl 63 Kaze Moonstalker by +78.6k and ilvl 62 Aludra Vashai by +185.9k, at <strong>38.21% active time</strong>.</li>
+<li><span class="lead">Verified Cast-Log Consumables:</span> While WCL’s summary Potions column printed 0, Sorry’s UBRS cast log proves he drank <strong>Healing Potion ×4</strong>, popped <strong>Restore Energy ×5</strong>, and pressed <strong>Blackhand’s Breadth ×10</strong>.</li>
+<li><span class="lead">Deaths & Utility Note:</span> <strong>2 deaths</strong> (45:33 Fire Blast, 56:46 Mortal Strike). Exact UBRS-only interrupt/dispel totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Uncontested #1 DPS at ilvl 56 (865.1k / 232.4 DPS):</span> Out-pumped teammates wearing ilvl 60–63 gear across a chaotic 62-minute clear. That’s lean, high-margin Steamwheedle efficiency!</li>
+<li><span class="lead-well">Actually spent copper on consumables (4 Healing Pots, 5 Restore Energy, 10 Blackhand’s Breadth):</span> The only player in the cast audit proven to be pressing Healing Potions and trinkets on cooldown instead of hoarding them like a miser.</li>
+<li><span class="lead-well">Clean first 45 minutes of Blackrock Spire:</span> Navigated the entire first three-quarters of UBRS—including the early 10-minute melee bloodbath that flattened half the raid—without donating a single copper to the repair anvil.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Stop eating late-UBRS burst (45:33 Fire Blast & 56:46 Mortal Strike):</span> Two deaths in the final 17 minutes put unnecessary gold into the blacksmith’s pocket. With <strong>Evasion</strong>, <strong>Vanish</strong>, and WoW Forever’s 2m-CD Healing Potions, neither a stray Fire Blast nor a Mortal Strike should drop a Rogue.</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Tighten 38.21% active time & stack Forever double-imbues:</span> 38.21% active means plenty of idle seconds between packs. In WoW Forever (1.60.1), <strong>Poisons STACK with Sharpening/Weightstones and Windfury Totem</strong>, and <strong>Expose Armor coexists with Sunder Armor</strong>—stack every copper of damage!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Separate your 2m consumable CDs & feed Blade Flurry with Shank:</span> In Forever, <strong>Potions (2m CD)</strong> and <strong>Thistle Tea / Healthstones / Runes (separate 2m CD)</strong> never block each other, and <strong>Shank</strong> pumps free Energy right into Blade Flurry trash cleaves.</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 2 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #2 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Kaze Moonstalker</h1>
+              <span class="role-pill badge-ranged">RANGED</span>
+            </div>
+            <div class="ph-meta">Beast Mastery Hunter &nbsp;·&nbsp; <strong>ilvl 63</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">786.5k</div>
+              <div class="kpi-sub">211.3 DPS — #2 in UBRS!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Active Time</div>
+              <div class="kpi-val">37.31%</div>
+              <div class="kpi-sub">Room to tighten Auto Shot</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Gear Level</div>
+              <div class="kpi-val">ilvl 63</div>
+              <div class="kpi-sub">Highest ilvl in the 10-man</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">1</div>
+              <div class="kpi-sub">1:00:38 Conflagration (lowest!)</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Well, well—<strong>Kaze Moonstalker</strong> (BM Hunter, ilvl 63) rolled into Blackrock Spire wearing the <strong>highest ilvl gear in the entire 10-man</strong>, cruised to <strong>#2 DPS (211.3 DPS, 786.5k)</strong>, and posted the <strong>lowest repair bill in the raid with just 1 death</strong>! Still, the Steamwheedle bean-counters have sharp eyes: getting out-damaged by an ilvl 56 Rogue (Sorry’s 232.4 DPS) while sitting at <strong>37.31% active</strong> and eating a 1:00:38 Conflagration right at the finish line means you left gold on the table!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>786.5k total damage</strong> (<strong>211.3 DPS — #2 in UBRS</strong>), out-damaging both Ret Paladins by 182k+ and Lumbro Jack by 287k, at <strong>37.31% active time</strong>.</li>
+<li><span class="lead">Deaths & Utility (Exact 1-Run Totals):</span> <strong>1 death</strong> (1:00:38 Conflagration near the very end of the clear—lowest death count in the 27-death raid!), <strong>0 interrupts</strong>, <strong>0 dispels</strong> (fair accounting: BM Hunters lack a short-CD kick, and Tranq Shot is Frenzy-only), <strong>0 WCL summary potions</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Lowest death count in a 27-death bloodbath (1 death):</span> While the UBRS squad averaged 2.7 deaths per player, Kaze survived over an hour of Blackrock Spire chaos before finally getting clipped at <strong>1:00:38</strong>. That’s smart Feign Death and range discipline!</li>
+<li><span class="lead-well">Anchored ranged output (#2 DPS at 786.5k / 211.3 DPS):</span> Kept reliable ranged + pet pressure rolling from start to finish without pulling aggro or stressing the healers.</li>
+<li><span class="lead-well">Strong WoW Forever BM pet scaling:</span> In WoW Forever, BM pets inherit Hunter stats/hit and <strong>Summon Hawk</strong> adds extra punch—letting Kaze deliver top-two damage safely from range.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Earn that ilvl 63 paycheck (37.31% active & behind ilvl 56 Sorry):</span> You out-geared Sorry Apslar by <strong>7 item levels</strong> and still trailed by <strong>21.1 DPS</strong> (211.3 vs 232.4). Tighten pull-to-pull Auto Shot uptime (remember Forever’s <strong>0.5s stand-still rule for Auto Shot</strong>!) and weave <strong>in-combat Explosive/Frost Traps (30s CD)</strong> to surge past 240+ DPS.</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Don’t eat a 1:00:38 Conflagration right at the finish line:</span> Making it 60 full minutes deathless only to fry in Conflagration at 1:00:38 is like dropping your coin purse at the Booty Bay dock! Keep max range on Drakkisath and pre-position away from melee Conflag targets.</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions & Multi-Shot cleave discipline:</span> WoW Forever allows <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for Runes/Healthstones. Remember <strong>Aimed Shot and Multi-Shot share a cooldown</strong> in Forever—pick Multi-Shot on 3+ UBRS trash packs for huge cleave ROI!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 3 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #3 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Aludra Vashai</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Fury Warrior &nbsp;·&nbsp; <strong>ilvl 62</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">679.2k</div>
+              <div class="kpi-sub">182.5 DPS — #3 in UBRS</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Active Time</div>
+              <div class="kpi-val">40.41%</div>
+              <div class="kpi-sub">Highest active % among DPS</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Gear Level</div>
+              <div class="kpi-val">ilvl 62</div>
+              <div class="kpi-sub">#2 highest ilvl in raid</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">3</div>
+              <div class="kpi-sub">10:30 Melee · 45:51 FB · 56:51 Conf.</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Time is money, friend—and <strong>Aludra Vashai</strong> (Fury Warrior, ilvl 62) showed up in the second-highest gear in Blackrock Spire, posted the highest DPS active rate (<strong>40.41%</strong>), and took <strong>#3 DPS (182.5 DPS, 679.2k)</strong>! Now for the Cartel fine: <strong>3 avoidable deaths</strong> (10:30 Melee, 45:51 Fire Blast, 56:51 Conflagration), <strong>0 WCL summary potions</strong>, and trailing an ilvl 56 Rogue by nearly 50 DPS! Stop donating Fury repair gold to the Blackrock anvil!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>679.2k total damage</strong> (<strong>182.5 DPS — #3 in UBRS</strong>), posting <strong>40.41% active time</strong>—the highest uptime among the raid’s DPS corps.</li>
+<li><span class="lead">Deaths & Utility Note:</span> <strong>3 deaths</strong> (10:30 Melee, 45:51 Fire Blast, 56:51 Conflagration), <strong>0 WCL summary potions</strong>. Exact UBRS-only interrupt/dispel and damage-taken figures are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Highest DPS active time in UBRS (40.41%):</span> Out-worked every other DPS on pull-to-pull engagement, staying glued to mobs while others sat in the 31%–38% range.</li>
+<li><span class="lead-well">Solid #3 overall damage (679.2k / 182.5 DPS):</span> Cleaved through UBRS trash packs cleanly enough to put 75k+ distance ahead of both Ret Paladins and 180k ahead of Feral Druid Lumbro Jack.</li>
+<li><span class="lead-well">Brought reliable Warrior melee cleave & Battle Shout value:</span> Kept physical group output humming across a 62-minute 0-wipe full clear.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Stop donating Fury repair gold (3 deaths at ilvl 62):</span> Dying to <strong>10:30 Melee</strong> (ripping aggro with <strong>no Blessing of Salvation in WoW Forever</strong>!), <strong>45:51 Fire Blast</strong>, and <strong>56:51 Conflagration</strong> drained copper and tanked your DPS. Give Nvek 2 globals on pulls and step out of Conflagration!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Drop stale Classic Heroic Strike habits & pump Forever Rage cleanly:</span> In WoW Forever (1.60.1), <strong>Heroic Strike queuing no longer boosts off-hand hit</strong>—spend Fury Rage cleanly on Bloodthirst, Whirlwind, and Cleave, and use your decoupled <strong>15-minute Recklessness / Shield Wall</strong> cooldowns!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—spend a silver to save a gold:</span> WoW Forever grants <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for Healthstones/Runes. A 20-silver Healing Potion at 45:51 or 56:51 beats paying 4 gold at the repair anvil!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 4 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #4 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Sirena Celese</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Retribution Paladin &nbsp;·&nbsp; <strong>ilvl 55</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">604.2k</div>
+              <div class="kpi-sub">162.3 DPS (tied twin Shadory!)</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Cleanse / Dispels</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 Cleanse across 62 minutes!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">3</div>
+              <div class="kpi-sub">10:58 · 55:56 MS · 57:07 Melee</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Potions / Int.</div>
+              <div class="kpi-val">0 / 0</div>
+              <div class="kpi-sub">0 WCL pots · 0 interrupts</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Wait a second—did somebody photocopy the invoice?! <strong>Sirena Celese</strong> (Ret Paladin, ilvl 55) logged <strong>604.2k damage (162.3 DPS)</strong>, <strong>0 dispels</strong>, and <strong>3 deaths</strong>—virtually identical down to the decimal with twin Ret Paladin Shadory Santigold (603.9k)! Solid mid-pack melee output for ilvl 55, sure, but logging <strong>ZERO Cleanse dispels</strong> on a Paladin while eating <strong>3 melee deaths</strong> (including TWO deaths 71 seconds apart at 55:56 and 57:07!) is bleeding Cartel copper!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>604.2k total damage</strong> (<strong>162.3 DPS</strong>, edging out twin Ret Paladin Shadory by literally 300 damage!), beating ilvl 60 Lumbro Jack (+105k) and Warlock Exige (+135k).</li>
+<li><span class="lead">Deaths & Utility (Exact 1-Run Totals):</span> <strong>3 deaths</strong> (10:58 Melee, 55:56 Mortal Strike, 57:07 Melee), <strong>0 dispels</strong>, <strong>0 interrupts</strong> (fair accounting: Ret Paladins lack a short-CD melee kick), <strong>0 WCL summary potions</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Steady mid-pack DPS for ilvl 55 (604.2k / 162.3 DPS):</span> Out-damaged higher-ilvl melee and casters in UBRS, delivering dependable 2H Ret cleave with baseline <strong>Consecration</strong> and <strong>Unsealed Wrath</strong>.</li>
+<li><span class="lead-well">Kept swinging cleanly with Forever’s reworked Seals:</span> In WoW Forever, <strong>Judgement no longer consumes Seals</strong>—letting Sirena maintain constant Holy + physical pressure across a full 62-minute clear.</li>
+<li><span class="lead-well">Won the Twin Ret Paladin tiebreaker by 300 damage:</span> 604.2k vs Shadory’s 603.9k—that’s a 0.05% margin, which in goblin accounting still counts as winning the bet!</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Press Cleanse! (0 dispels on a Paladin is theft of wages):</span> Paladins carry <strong>Cleanse (Magic, Poison, Disease)</strong>—one of the strongest dispel buttons in WoW Forever! Logging <strong>0 dispels</strong> across 62 minutes while healers worked overtime is inexcusable. One GCD of Cleanse saves a death!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Stop dying twice in 71 seconds (55:56 Mortal Strike & 57:07 Melee + 10:58 Melee):</span> Three melee deaths—two back-to-back near the end—mean standing in front of Mortal Strike mobs (parry-hasting them!) or sitting on defensives. Remember <strong>no Blessing of Salvation exists in Forever</strong>—use <strong>Divine Shield</strong>, <strong>Blessing of Protection</strong>, and your <strong>20-minute Lay on Hands</strong>!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—drink a pot before you hit the floor:</span> In WoW Forever, <strong>Healing/Mana/Frenzy Potions are unlimited per fight (2m CD)</strong>. Spending 20 silver on a Healing Potion beats paying 4 gold to the Blackrock repair anvil!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 5 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #5 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Shadory Santigold</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Retribution Paladin &nbsp;·&nbsp; <strong>ilvl 55</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">603.9k</div>
+              <div class="kpi-sub">162.3 DPS (300 behind Sirena!)</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Cleanse / Dispels</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 Cleanse across 62 minutes!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">3</div>
+              <div class="kpi-sub">9:27 · 11:01 · 56:56 (all Melee)</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Potions / Int.</div>
+              <div class="kpi-val">0 / 0</div>
+              <div class="kpi-sub">0 WCL pots · 0 interrupts</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Double vision in Booty Bay! <strong>Shadory Santigold</strong> (Ret Paladin, ilvl 55) turned in the exact twin carbon-copy of Sirena’s ledger: <strong>603.9k damage (162.3 DPS)</strong>, <strong>0 dispels</strong>, and <strong>3 Melee deaths</strong>—including dying TWICE inside the first 11 minutes (9:27 and 11:01)! Respectable ilvl-55 damage once upright, but a Paladin with <strong>0 Cleanse casts</strong> and a hat-trick of pure Melee deaths is subsidizing the blacksmith’s retirement fund!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>603.9k total damage</strong> (<strong>162.3 DPS</strong>, trailing twin Ret Paladin Sirena by just 300 damage), beating ilvl 60 Lumbro Jack (+104.7k) and Warlock Exige (+134.7k).</li>
+<li><span class="lead">Deaths & Utility (Exact 1-Run Totals):</span> <strong>3 deaths</strong> (9:27 Melee, 11:01 Melee, 56:56 Melee — 100% pure Melee killing blows!), <strong>0 dispels</strong>, <strong>0 interrupts</strong> (Ret lacks a short-CD kick), <strong>0 WCL summary potions</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Solid ilvl 55 damage output (603.9k / 162.3 DPS):</span> Matched Sirena hit-for-hit while bringing Paladin Blessings and Auras across a 0-wipe full clear.</li>
+<li><span class="lead-well">45-minute clean streak between 11:01 and 56:56:</span> After a rough opening 11 minutes, Shadory went <strong>45 straight minutes without dying</strong> through Rend and The Beast—proving you CAN play clean melee when you respect tank threat.</li>
+<li><span class="lead-well">Strong baseline WoW Forever Ret value:</span> Kept steady Holy + physical pressure rolling with Forever’s reworked Seals (Judgement no longer consumes Seals) and baseline Consecration.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Two Melee deaths by 11:01 (9:27, 11:01, plus 56:56 Melee):</span> All three deaths were pure <strong>Melee</strong>! With <strong>no Blessing of Salvation in WoW Forever</strong>, opening with heavy Holy burst before Nvek establishes threat gets you flattened. Wait 2 seconds, stand BEHIND mobs (no parry-haste!), and bubble/BoP before kissing the stone!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Bind Cleanse! (0 dispels across 62 minutes):</span> Between Sirena and Shadory, two Paladins logged <strong>ZERO Cleanse casts</strong> in a 62-minute dungeon full of Magic/Poison/Disease debuffs. Cleanse costs pennies in mana and saves gold in repairs!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions & unused 20m Lay on Hands:</span> In WoW Forever, <strong>Lay on Hands is a 20-minute cooldown</strong> (not 1 hour!), and <strong>Potions have an unlimited 2m CD</strong>. You could have popped Lay on Hands three times in UBRS alone—stop hoarding cooldowns!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 6 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #6 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Lumbro Jack</h1>
+              <span class="role-pill badge-melee">MELEE</span>
+            </div>
+            <div class="ph-meta">Feral Druid &nbsp;·&nbsp; <strong>ilvl 60</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Active Time</div>
+              <div class="kpi-val">31.29%</div>
+              <div class="kpi-sub">LOWEST DPS active % in UBRS!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">499.2k</div>
+              <div class="kpi-sub">134.1 DPS at ilvl 60!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">4</div>
+              <div class="kpi-sub">Tied #1 worst repair bill!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Dispels / Int.</div>
+              <div class="kpi-val">0 / 0</div>
+              <div class="kpi-sub">0 Remove Curse · 0 pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          HOO BOY—pull up a chair, because the Steamwheedle Cartel is launching a full tax investigation into <strong>Lumbro Jack</strong> (Feral Druid, ilvl 60)! Showing up in <strong>ilvl 60 gear</strong> (4–5 ilvls above Sorry, Sirena, and Shadory) only to post the <strong>LOWEST DPS active time in UBRS (31.29%)</strong>, <strong>134.1 DPS (499.2k)</strong>, <strong>0 dispels</strong> (leaving tank Nvek to die under Curse of Thorns!), and <strong>4 deaths</strong>—including avoidable Fire Nova AND Conflagration—is a masterclass in burning Cartel time and gold!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Active Time:</span> <strong>499.2k total damage</strong> (<strong>134.1 DPS</strong> — beat only ilvl 52 Exige and Main Tank Nvek), at <strong>31.29% active time (lowest DPS uptime in UBRS!)</strong>.</li>
+<li><span class="lead">Deaths & Utility (Exact 1-Run Totals):</span> <strong>4 deaths</strong> (10:09 Melee, 43:22 Fire Nova, 49:58 Melee, 56:21 Conflagration — tied #1 worst repair bill in the raid!), <strong>0 interrupts</strong>, <strong>0 dispels</strong>, <strong>0 WCL summary potions</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Brought Feral group utility & crossed ~500k:</span> Even on a rough night, Feral Druids bring <strong>Leader of the Pack / Mark of the Wild / Faerie Fire</strong> value and chipped in <strong>499.2k</strong> toward a 0-wipe clear.</li>
+<li><span class="lead-well">Huge upside already sitting in your gear (ilvl 60):</span> You already wear <strong>ilvl 60 gear</strong>—you don’t need a single loot drop to jump from 134 DPS to 200+ DPS. Just staying upright and raising active time from 31% to 50%+ fixes almost the whole invoice!</li>
+<li><span class="lead-well">Survived Rend & The Beast cleanly in the middle stretch:</span> Went over 33 minutes between 10:09 and 43:22 without hitting the floor—proof you can stay alive when you respect cleave and threat.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Get off the floor & wake up! (31.29% active & 4 avoidable deaths):</span> Dying to <strong>10:09 Melee</strong>, <strong>43:22 Fire Nova</strong>, <strong>49:58 Melee</strong>, and <strong>56:21 Conflagration</strong> means you spent half the dungeon inspecting the ceiling! Watch aggro (no Salvation in Forever), step out of Fire Nova/Conflagration, and stay swinging on pull!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">ZERO Dispels while tank Nvek died under Curse of Thorns (10:41):</span> Druids have <strong>Remove Curse</strong> and <strong>Abolish/Cure Poison</strong>—yet you logged <strong>0 dispels</strong> across 62 minutes while Nvek got flattened under an undispelled Curse of Thorns! Shift out for 1 second to decurse your tank!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Use Forever’s Feral QoL (in-form potions & Weapon Stones!):</span> No Classic excuses here! In WoW Forever (1.60.1), <strong>Feral Druids CAN drink potions/runes WITHOUT leaving Cat/Bear form</strong> (unlimited 2m CD!), and <strong>Sharpening Stones / Weightstones scale Feral damage</strong>. Slap a stone on your weapon, pop a pot to live, and earn that ilvl 60 paycheck!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 7 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #7 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Exige Grimshadow</h1>
+              <span class="role-pill badge-ranged">RANGED</span>
+            </div>
+            <div class="ph-meta">Affliction Warlock &nbsp;·&nbsp; <strong>ilvl 52–53</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · 10-man) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">469.2k</div>
+              <div class="kpi-sub">126.1 DPS — lowest DPS in run</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">4</div>
+              <div class="kpi-sub">Tied #1 worst — ALL Melee/Cleave!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Interrupts</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 Felhunter Spell Locks</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Potions / HS</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 WCL summary pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Oy, get the goblin medic—and a bill collector! <strong>Exige Grimshadow</strong> (Affliction Warlock, ilvl 52–53) tied for the <strong>worst repair bill in UBRS with 4 deaths</strong>—ALL FOUR to Melee or Cleave (9:50, 33:15, 53:19, 56:50)—and finished last among DPS at <strong>126.1 DPS (469.2k)</strong>! Wearing ilvl 52–53 cloth explains part of the damage gap, sure, but face-tanking Blackrock trash four times with <strong>0 interrupts</strong> and <strong>0 WCL potions</strong> won’t fly with the Steamwheedle Cartel!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Damage & Ranking:</span> <strong>469.2k total damage</strong> (<strong>126.1 DPS</strong> — lowest among the 7 DPS in UBRS, though also wearing the lowest ilvl gear in the raid at 52–53).</li>
+<li><span class="lead">Deaths & Utility Note:</span> <strong>4 deaths</strong> (9:50 Melee, 33:15 Melee, 53:19 Melee, 56:50 Cleave — 100% Melee/Cleave!), <strong>0 interrupts</strong>, <strong>0 WCL summary potions</strong>. Exact UBRS-only dispel and damage-taken totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Kept contributing through a 0-wipe clear at lowest ilvl (52–53):</span> Despite being 7–11 item levels behind the top DPS, Exige still put <strong>469.2k damage</strong> on the board and helped close out Drakkisath cleanly.</li>
+<li><span class="lead-well">Strong Affliction toolkit ready to scale in WoW Forever:</span> Forever’s <strong>Wrack</strong> (accelerating Corruption, Siphon Life, and Bane of Agony by 100%) gives Affliction massive sustained upside the moment you stop kissing the floor.</li>
+<li><span class="lead-well">Solid 23-minute clean stretch between 9:50 and 33:15:</span> Showed you can stay out of melee trouble for long stretches when you give the tank breathing room on openers.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Stop face-tanking UBRS trash (4 Melee/Cleave deaths!):</span> You’re a cloth caster, not a Prot Warrior! Dying at <strong>9:50 Melee</strong>, <strong>33:15 Melee</strong>, <strong>53:19 Melee</strong>, and <strong>56:50 Cleave</strong> (with <strong>no Blessing of Salvation in Forever</strong>) means dotting before Nvek locks threat or standing inside melee cleave arcs. Give the tank 2 globals!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">0 Interrupts—put your Felhunter to work on UBRS casters:</span> A Felhunter brings <strong>Spell Lock</strong> to shut down Blackhand Dreadweavers and Fireball casters, PLUS <strong>Devour Magic (8s CD)</strong> for both friendly and offensive magic dispels!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">Pass out Healthstones, drink Potions & stack Forever Spellstone:</span> In WoW Forever, <strong>Healthstones share a separate 2m CD from Potions</strong>, <strong>Curse of the Elements</strong> replaces Curse of Shadows (gone in Forever!), and <strong>Spellstone STACKS with Wizard Oil</strong>. Hand out rocks and stop donating repair copper!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 8 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #8 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Nvek Josben</h1>
+              <span class="role-pill badge-tank">TANK</span>
+            </div>
+            <div class="ph-meta">Protection Warrior (8/9/34) &nbsp;·&nbsp; <strong>ilvl 57</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · Main Tank) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Damage</div>
+              <div class="kpi-val">387.5k</div>
+              <div class="kpi-sub">104.1 DPS while Main Tanking</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">2</div>
+              <div class="kpi-sub">10:41 Shadow Bolt · 56:36 Melee</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Clear Result</div>
+              <div class="kpi-val">0 Wipes</div>
+              <div class="kpi-sub">Full 10-man clear in 1:02:02</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">WCL Potions</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 WCL summary pots</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          <strong>Nvek Josben</strong> (Prot Warrior 8/9/34, ilvl 57) stepped up to solo-anchor a rowdy 10-man Blackrock Spire clear with <strong>0 wipes</strong> and only <strong>2 personal deaths</strong> (10:41 Shadow Bolt under an undispelled Curse of Thorns, and 56:36 Melee)—while the raid behind him racked up 25 more! Still, the goblin auditor has notes: <strong>104.1 DPS (387.5k)</strong>, <strong>0 WCL summary potions</strong>, and letting 16 Melee deaths happen to teammates means tighter threat openers and caster LoS pulls will save everyone a pile of repair gold!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Tank Output & Clear:</span> <strong>387.5k total damage</strong> (<strong>104.1 DPS</strong>) anchoring the full <strong>1:02:02</strong> 10-man clear with <strong>0 wipes</strong>.</li>
+<li><span class="lead">Deaths & Autopsy:</span> <strong>2 deaths</strong> — <strong>10:41 Shadow Bolt</strong> (while simultaneously hammered by Blackhand Veterans, an Elite, and a Dreadweaver under an <strong>undispelled Curse of Thorns</strong>) and <strong>56:36 Melee</strong>.</li>
+<li><span class="lead">Utility & Mitigation Note:</span> <strong>0 WCL summary potions</strong>. Exact UBRS-only damage taken, mitigation %, interrupt, and Shield Slam dispel counts are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Kept a 27-death 10-man from ever wiping (0 wipes!):</span> Holding a chaotic UBRS together across Rend, The Beast, and Drakkisath without a single wipe is genuine Cartel grit.</li>
+<li><span class="lead-well">Only 2 personal deaths (below the 2.7 raid average):</span> Outlived six of his teammates while taking the brunt of Blackrock Spire’s bosses and trash.</li>
+<li><span class="lead-well">Not solely at fault for the 10:41 Shadow Bolt death:</span> Yes, Nvek went down at 10:41—but he was sitting under an <strong>undispelled Curse of Thorns</strong> while Lumbro logged 0 dispels and Dreadweaver casters went un-kicked.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Line-of-sight caster packs & bash Dreadweavers aggressively:</span> That 10:41 Shadow Bolt spike happened because Veterans, an Elite, and a Dreadweaver all connected at once. Pull casters around corners and keep <strong>Shield Bash</strong> rolling on Shadow Bolt / Fireball mobs.</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Pump Defensive threat & Shield Slam dispels (104.1 DPS):</span> In WoW Forever (1.60.1), Defensive Stance gives <strong>+80% threat</strong>, <strong>Thunder Clap works in Defensive Stance</strong>, and <strong>Shield Slam has a 50% offensive magic dispel on a 6s CD</strong>. Higher tank DPS/threat directly cuts down those 16 teammate Melee deaths!</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—pop Stoneshield & Healing Pots on big trash:</span> Forever gives <strong>unlimited potions per fight (2m CD)</strong> and decoupled <strong>15-min Shield Wall</strong>. Spend a few silver on a Healing or Stoneshield Potion before the 56:36 Melee spike sends you to the floor!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 9 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #9 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Sjock Sparkypants</h1>
+              <span class="role-pill badge-healer">HEALER</span>
+            </div>
+            <div class="ph-meta">Restoration Shaman (0/10/41) &nbsp;·&nbsp; <strong>ilvl 60</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · Co-Healer) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Healing</div>
+              <div class="kpi-val">614.4k</div>
+              <div class="kpi-sub">165.1 HPS — #1 healer in UBRS!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Overheal / Active</div>
+              <div class="kpi-val">33.42%</div>
+              <div class="kpi-sub">Ultra-clean OH · 55.89% active</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Dispels (Purge/Cure)</div>
+              <div class="kpi-val">0</div>
+              <div class="kpi-sub">0 Purge · 0 Cure Poison/Disease!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths / Int.</div>
+              <div class="kpi-val">3 / 2</div>
+              <div class="kpi-sub">2 Earth Shocks · 3 UBRS deaths</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          First, credit where copper is due: <strong>Sjock Sparkypants</strong> (Resto Shaman 0/10/41, ilvl 60) topped the UBRS healing meters at <strong>165.1 HPS (614.4k)</strong> with razor-sharp <strong>33.42% overheal</strong> and <strong>55.89% active</strong>, plus snuck in <strong>2 Earth Shock interrupts</strong>! Now for the audit smackdown: <strong>ZERO dispels</strong> on a Shaman with Purge and Cure Poison/Disease, plus <strong>3 UBRS deaths</strong> (including a 12:26 Shield Charge!)—that’s leaving half your toolkit in the Booty Bay bank!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Healing & Efficiency:</span> <strong>614.4k effective healing</strong> (<strong>165.1 HPS — #1 healer in UBRS</strong>), <strong>33.42% overheal</strong> (20 percentage points cleaner than Sylvie’s 53.50%!), <strong>55.89% active time</strong>, plus <strong>8.8k damage</strong>.</li>
+<li><span class="lead">Deaths & Utility (Exact 1-Run Totals):</span> <strong>2 interrupts</strong> (Earth Shock), <strong>0 dispels</strong>, <strong>0 WCL summary potions</strong>, <strong>3 deaths</strong> (10:23 Melee, 12:26 Shield Charge, 56:22 Melee).</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">#1 Healer in UBRS with textbook mana efficiency (33.42% OH):</span> Pumped <strong>614.4k healing (165.1 HPS)</strong> while wasting only <strong>33.42%</strong> to overheal—using WoW Forever’s buffed <strong>Riptide → Chain Heal (+50% bonus)</strong> and Water Shield like a seasoned Cartel bookkeeper.</li>
+<li><span class="lead-well">Actually pressed Earth Shock twice (2 interrupts):</span> While multiple DPS players logged 0 interrupts, Sjock snuck in <strong>2 Earth Shock kicks</strong> from the healer slot. Respect!</li>
+<li><span class="lead-well">Solid 55.89% active time despite 3 deaths:</span> Kept heals rolling through UBRS’s 27-death meat grinder and carried the group to a 0-wipe full clear.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Bind Purge, Cure Poison & Cure Disease (0 dispels is robbery!):</span> A Shaman logging <strong>0 dispels</strong> across 62 minutes is criminal negligence! In WoW Forever, <strong>Purge</strong> strips 2 magic buffs at R2, and <strong>Poison/Disease Cleansing Totems</strong> are 1s-GCD fire-and-forget insurance.</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Stop eating Melee & Shield Charge (3 deaths: 10:23, 12:26, 56:22):</span> Three deaths in 62 minutes—including getting trucked by a <strong>12:26 Shield Charge</strong>—means standing too close to loose mobs or healing too early on sloppy pulls. Stay at max range and drop Stoneclaw/Earthbind if aggro breaks.</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions & free Forever Totem QoL:</span> WoW Forever gives <strong>5-minute buff totems</strong>, <strong>1s totem GCD</strong>, <strong>Windfury Totem as a group buff</strong> (stacks with poisons/stones!), and <strong>unlimited 2m-CD potions</strong>. Drink a Mana/Healing Potion to dodge the next repair bill!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 10 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page last-page">
+      <div class="page-inner">
+        <header class="player-header">
+          <div class="ph-left">
+            <div class="ph-eyebrow">STEAMWHEEDLE CARTEL AUDIT · UPPER BLACKROCK SPIRE · #10 OF 10</div>
+            <div class="ph-title-row">
+              <h1>Sylvie Stormrider</h1>
+              <span class="role-pill badge-healer">HEALER</span>
+            </div>
+            <div class="ph-meta">Restoration Druid (5/0/46) &nbsp;·&nbsp; <strong>ilvl 57–61</strong> &nbsp;·&nbsp; Upper Blackrock Spire (1:02:02 · Co-Healer) &nbsp;·&nbsp; Sun, Dec 20, 2026</div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">UBRS Healing</div>
+              <div class="kpi-val">555.5k</div>
+              <div class="kpi-sub">149.2 HPS · Co-healed 10-man</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Active Time</div>
+              <div class="kpi-val">61.05%</div>
+              <div class="kpi-sub">Highest active % in UBRS!</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">Overhealing</div>
+              <div class="kpi-val">53.50%</div>
+              <div class="kpi-sub">20 pts higher than Sjock (33.4%)</div>
+            </div>
+<div class="kpi-tile">
+              <div class="kpi-label">UBRS Deaths</div>
+              <div class="kpi-val">2</div>
+              <div class="kpi-sub">10:59 Melee · 56:51 Melee</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="opener-box">
+          Somebody get <strong>Sylvie Stormrider</strong> (Resto Druid 5/0/46, ilvl 57–61) a Steamwheedle hustle bonus—and then dock her 5% for watering the Blackrock pavement! Sylvie posted the <strong>highest active time in the entire raid (61.05%)</strong> and pumped <strong>555.5k effective healing (149.2 HPS)</strong> with only <strong>2 deaths</strong>, helping carry a 27-death clear without a single wipe. Still, <strong>53.50% overheal</strong> (20 points above co-healer Sjock) and two Melee deaths mean there’s still copper leaking through the floorboards!
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Run Ledger &amp; Verified Numbers</h2>
+          <ul class="boss-list">
+            <li><span class="lead">Healing & Uptime:</span> <strong>555.5k effective healing</strong> (<strong>149.2 HPS</strong>), <strong>61.05% active time (highest in UBRS!)</strong>, <strong>53.50% overheal</strong>.</li>
+<li><span class="lead">Deaths & Utility Note:</span> <strong>2 deaths</strong> (10:59 Melee, 56:51 Melee), <strong>0 interrupts</strong>, <strong>0 WCL summary potions</strong>. Exact UBRS-only dispel and damage totals are not split per run in the WCL summary ledger.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Really Well</h2>
+          <ul class="well-list">
+            <li><span class="lead-well">Highest active time in UBRS (61.05%):</span> Stayed locked in from pull one to Drakkisath, out-working co-healer Sjock on raw activity (61.05% vs 55.89%) to keep a chaotic 10-man upright.</li>
+<li><span class="lead-well">555.5k effective healing through a 27-death meat grinder:</span> Partnered with Sjock to deliver <strong>1.17m combined effective healing</strong> and guarantee a 0-wipe full clear.</li>
+<li><span class="lead-well">Kept personal deaths down to 2 (below the 2.7 raid average):</span> Only got clipped twice during the two big melee chaos windows (10:59 and 56:51)—went 45 straight minutes deathless in between!</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Biggest Fixes for Next Run</h2>
+          <ol class="fix-list">
+            <li><span class="fix-num">1</span><div class="fix-body"><span class="lead-fix">Trim the 53.50% overheal (vs Sjock’s 33.42%):</span> Yes, in WoW Forever Resto Druid’s passive <strong>Bloom</strong> naturally bumps overheal when HoTs expire on topped players—we won’t cook the books on that—but <strong>53.50% OH</strong> still signals heavy HoT/Wild Growth spam on full-HP bars. Downrank or cancel-cast when Sjock already topped them!</div></li>
+<li><span class="fix-num">2</span><div class="fix-body"><span class="lead-fix">Avoid the two Melee ambushes (10:59 & 56:51):</span> Both UBRS deaths were pure Melee hits during messy pulls. Stay at max range behind Nvek, hold HoTs for 1 second on pull, and pop <strong>Barkskin</strong> when loose mobs turn toward healers.</div></li>
+<li><span class="fix-num">3</span><div class="fix-body"><span class="lead-fix">0 WCL Potions—fuel your mana bar on 62-minute clears:</span> WoW Forever gives <strong>unlimited potions per fight (2m CD)</strong> plus a separate 2m CD for Runes/Healthstones. Drinking a cheap Mana Potion instead of sitting to drink keeps pull tempo brisk and saves Cartel time!</div></li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Steamwheedle Cartel Audit · Upper Blackrock Spire (WoW Forever 1.60.1) · Sun, Dec 20, 2026 · WCL b4NjtX6WRhDmQZAY (fight=3)</span>
+          <span>Page 11 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+</body>
+</html>

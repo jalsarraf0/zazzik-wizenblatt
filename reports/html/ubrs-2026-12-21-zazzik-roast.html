@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zazzik Wizenblatt Audit — UBRS (Dec 21, 2026)</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.36in 0.42in 0.30in 0.42in;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Grade Colors (F through S+) */
+  .g-s  { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); color: #fef08a; border-color: #f59e0b; }
+  .g-a  { background: #d1fae5; color: #065f46; border-color: #34d399; }
+  .g-b  { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+  .g-c  { background: #fef3c7; color: #92400e; border-color: #fbbf24; }
+  .g-d  { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
+  .g-f  { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+  .g-na { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+  /* Cover Banner */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #13382c 68%, #1b4332 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 16px 11px 16px;
+    margin-bottom: 9px;
+    border-bottom: 3px solid #f59e0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-banner-left { flex: 1; }
+  .cover-eyebrow {
+    font-size: 6.9pt;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .cover-title {
+    font-size: 13.8pt;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.14;
+    margin-bottom: 3px;
+  }
+  .cover-sub {
+    font-size: 7.5pt;
+    color: #cbd5e1;
+  }
+  .auditor-stamp {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid #f59e0b;
+    border-radius: 6px;
+    padding: 6px 10px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stamp-label {
+    font-size: 6.0pt;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #fcd34d;
+    font-weight: 700;
+  }
+  .stamp-name {
+    font-size: 9.8pt;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.18;
+  }
+  .stamp-role {
+    font-size: 6.4pt;
+    color: #cbd5e1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .stat-card.accent-green { border-top-color: #059669; }
+  .stat-card.accent-amber { border-top-color: #d97706; }
+  .stat-card.accent-red   { border-top-color: #dc2626; }
+  .stat-label {
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 1px;
+  }
+  .stat-val {
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .stat-sub {
+    font-size: 6.7pt;
+    color: #475569;
+    margin-top: 1.5px;
+  }
+
+  .encounter-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .enc-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+  .enc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2.5px;
+  }
+  .enc-name {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .enc-tag {
+    font-size: 5.9pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-kill  { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-mixed { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .tag-red   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .enc-desc {
+    font-size: 6.9pt;
+    color: #475569;
+    line-height: 1.3;
+  }
+
+  .cover-sec-title {
+    font-size: 8.4pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table.roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.15pt;
+    margin-bottom: 4px;
+    border: 1px solid #cbd5e1;
+  }
+  table.roster-table.compact {
+    font-size: 6.95pt;
+  }
+  table.roster-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 5.5px;
+    font-size: 6.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  table.roster-table thead th.num,
+  table.roster-table thead th.center { text-align: center; }
+  table.roster-table thead th.right { text-align: right; }
+  table.roster-table tbody td {
+    padding: 4.5px 5.5px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  table.roster-table.compact tbody td {
+    padding: 2.9px 5px;
+  }
+  table.roster-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.roster-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  table.roster-table td.center {
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.roster-table td.col-name { line-height: 1.14; }
+  .sub-spec {
+    font-size: 6.2pt;
+    color: #64748b;
+  }
+  .col-stat {
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .delta-pos { color: #059669; font-weight: 700; }
+  .delta-neg { color: #dc2626; font-weight: 700; }
+  .delta-mid { color: #b45309; font-weight: 700; }
+
+  .grade-pill {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    min-width: 24px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .benchmark-note {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0f766e;
+    border-radius: 4px;
+    padding: 4.5px 8px;
+    font-size: 6.55pt;
+    color: #334155;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .legend-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+  }
+  .legend-chip {
+    display: inline-block;
+    font-size: 5.9pt;
+    font-weight: 800;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+  }
+
+  .table-footnote {
+    font-size: 6.35pt;
+    color: #64748b;
+    margin-bottom: 7px;
+    line-height: 1.28;
+  }
+
+  .cover-roast-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 7px 10px;
+    font-size: 7.75pt;
+    line-height: 1.35;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .takeaways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .takeaway-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    padding: 6.5px 8px;
+  }
+  .takeaway-card.tk-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .takeaway-card.tk-navy {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    border-left-color: #1e3a5f;
+  }
+  .takeaway-card.tk-green {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: #059669;
+  }
+  .tk-num {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #92400e;
+    margin-bottom: 1.5px;
+  }
+  .tk-red .tk-num   { color: #991b1b; }
+  .tk-navy .tk-num  { color: #1e3a5f; }
+  .tk-green .tk-num { color: #065f46; }
+  .tk-title {
+    font-size: 7.7pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 2px;
+    line-height: 1.18;
+  }
+  .tk-body {
+    font-size: 6.95pt;
+    color: #334155;
+    line-height: 1.32;
+  }
+
+  /* Role Badges */
+  .role-badge {
+    display: inline-block;
+    font-size: 6.0pt;
+    font-weight: 800;
+    padding: 1.5px 5px;
+    border-radius: 10px;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-tank   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .badge-melee  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .badge-ranged { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .badge-healer { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+  /* Player Pages */
+  .player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 9px;
+    gap: 10px;
+  }
+  .player-header-left { flex: 1; }
+  .player-eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-name {
+    font-size: 16.5pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.08;
+    letter-spacing: -0.35px;
+  }
+  .player-meta {
+    font-size: 8.1pt;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .overall-grade-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    text-align: center;
+  }
+  .og-label {
+    font-size: 5.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+  }
+  .og-val {
+    font-size: 20pt;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+
+  /* 5-Category Grade Strip */
+  .grade-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .cat-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5.5px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-name {
+    font-size: 6.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #475569;
+    margin-bottom: 3px;
+    line-height: 1.15;
+  }
+  .cat-pill {
+    font-size: 10.5pt;
+    font-weight: 900;
+    padding: 1.5px 9px;
+    border-radius: 5px;
+    border: 1.5px solid transparent;
+    min-width: 36px;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+  .cat-note {
+    font-size: 6.2pt;
+    color: #475569;
+    line-height: 1.18;
+  }
+
+  /* Zazzik Opening Roast */
+  .opener-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4.5px solid #b45309;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: 8.45pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin-bottom: 9px;
+  }
+  .opener-tag {
+    display: inline-block;
+    font-size: 6.4pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+
+  /* Per-Run Numbers Table */
+  table.metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.55pt;
+    margin-bottom: 9px;
+    border: 1px solid #cbd5e1;
+  }
+  table.metrics-table thead th {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 6.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    padding: 4.5px 7px;
+    text-align: left;
+  }
+  table.metrics-table tbody td {
+    padding: 5.5px 7px;
+    background: #f8fafc;
+    color: #0f172a;
+    vertical-align: top;
+    border-right: 1px solid #e2e8f0;
+    line-height: 1.3;
+  }
+  table.metrics-table tbody td:last-child { border-right: none; }
+  .m-big {
+    font-size: 9.2pt;
+    font-weight: 800;
+    color: #0f172a;
+    display: block;
+  }
+  .m-sub {
+    font-size: 6.65pt;
+    color: #475569;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .section {
+    margin-bottom: 8.5px;
+  }
+  .sec-title {
+    font-size: 8.6pt;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-bar {
+    display: inline-block;
+    width: 3.5px;
+    height: 11px;
+    border-radius: 2px;
+  }
+  .bar-navy    { background: #1e3a5f; }
+  .bar-emerald { background: #059669; }
+  .bar-amber   { background: #d97706; }
+  .bar-red     { background: #dc2626; }
+
+  ul.well-list, ol.fix-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+  ul.well-list li {
+    margin-bottom: 4.5px;
+    font-size: 8.15pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  ol.fix-list li {
+    margin-bottom: 6px;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  ul.well-list li strong, ol.fix-list li strong {
+    color: #0f172a;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6.6pt;
+    color: #64748b;
+  }
+
+  /* Tighter Cover Page overrides so 10-player roster + Loot Goblin Award + 6-boss ledger fit cleanly on 1 US Letter page */
+  .cover-page .cover-banner {
+    padding: 9px 14px;
+    margin-bottom: 7px;
+  }
+  .cover-page .cover-title {
+    font-size: 14.5pt;
+    margin-bottom: 2px;
+  }
+  .cover-page .cover-sub {
+    font-size: 7.4pt;
+  }
+  .cover-page .auditor-stamp {
+    padding: 5px 10px;
+  }
+  .cover-page .stamp-name {
+    font-size: 9.5pt;
+  }
+  .cover-page .summary-grid {
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .cover-page .stat-card {
+    padding: 5px 8px;
+  }
+  .cover-page .stat-val {
+    font-size: 11.5pt;
+  }
+  .cover-page .stat-sub {
+    font-size: 6.2pt;
+  }
+  .cover-page .cover-sec-title {
+    margin-top: 5px;
+    margin-bottom: 3px;
+    font-size: 7.6pt;
+  }
+  .cover-page table.roster-table {
+    font-size: 6.9pt;
+    margin-bottom: 4px;
+  }
+  .cover-page table.roster-table thead th {
+    padding: 3px 5px;
+    font-size: 5.9pt;
+  }
+  .cover-page table.roster-table tbody td {
+    padding: 2.3px 5px;
+    line-height: 1.18;
+  }
+  .cover-page table.roster-table .sub-spec {
+    display: inline;
+    margin-left: 4px;
+    font-size: 6.1pt;
+    color: #64748b;
+  }
+  .cover-page .role-badge {
+    font-size: 5.6pt;
+    padding: 0.5px 4px;
+  }
+  .cover-page .grade-pill {
+    font-size: 6.6pt;
+    padding: 0.8px 5px;
+    min-width: 24px;
+  }
+  .cover-page .benchmark-note {
+    font-size: 6.1pt;
+    padding: 3.5px 7px;
+    margin-bottom: 5px;
+    line-height: 1.25;
+  }
+  .cover-page .table-footnote {
+    font-size: 6.0pt;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+
+  /* Loot Goblin Award highlight box (Cover Page) */
+  .goblin-award-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+  .goblin-card {
+    border-radius: 5px;
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 6.6pt;
+    line-height: 1.26;
+  }
+  .goblin-card.shame {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    border-left: 4px solid #dc2626;
+  }
+  .goblin-card.value {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    border-left: 4px solid #059669;
+  }
+  .goblin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5px;
+  }
+  .goblin-title {
+    font-weight: 800;
+    font-size: 7.0pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .goblin-card.shame .goblin-title { color: #991b1b; }
+  .goblin-card.value .goblin-title { color: #065f46; }
+  .goblin-badge {
+    font-size: 5.7pt;
+    font-weight: 800;
+    padding: 0.5px 5px;
+    border-radius: 8px;
+    text-transform: uppercase;
+  }
+  .goblin-card.shame .goblin-badge { background: #dc2626; color: #ffffff; }
+  .goblin-card.value .goblin-badge { background: #059669; color: #ffffff; }
+
+  /* Cover Boss Ledger */
+  table.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.4pt;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 4px;
+  }
+  table.ledger-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 5.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 2.8px 5px;
+    text-align: center;
+  }
+  table.ledger-table thead th.left { text-align: left; }
+  table.ledger-table tbody td {
+    padding: 2.2px 5px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  table.ledger-table tbody td.left { text-align: left; white-space: normal; }
+  table.ledger-table tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.ledger-table tbody tr.wipe-row td { background: #fef2f2; }
+  .res-pill {
+    display: inline-block;
+    font-size: 5.6pt;
+    font-weight: 800;
+    padding: 0.5px 5px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Compact Per-Boss Numbers table (player pages) */
+  table.boss-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.9pt;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 2px;
+  }
+  table.boss-table thead th {
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 6.0pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 3.2px 5px;
+    text-align: center;
+    line-height: 1.18;
+    white-space: nowrap;
+  }
+  table.boss-table thead th .bt-sub {
+    display: block;
+    font-size: 5.5pt;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #cbd5e1;
+  }
+  table.boss-table thead th.lbl { text-align: left; background: #0f172a; }
+  table.boss-table thead th.wipe { background: #7f1d1d; }
+  table.boss-table thead th.total { background: #0f172a; }
+  table.boss-table tbody td {
+    padding: 3px 5px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    background: #ffffff;
+    line-height: 1.25;
+  }
+  table.boss-table tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.boss-table tbody td.lbl {
+    text-align: left;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f1f5f9 !important;
+    font-size: 6.4pt;
+  }
+  table.boss-table tbody td.total { background: #fffbeb !important; font-weight: 700; }
+  table.boss-table tbody td.wipe { background: #fef2f2 !important; }
+  table.boss-table td .sub { color: #64748b; font-size: 6.2pt; font-weight: 500; }
+  table.boss-table td.best { font-weight: 800; color: #065f46; }
+  table.boss-table td.worst { font-weight: 800; color: #b91c1c; }
+  .boss-note {
+    font-size: 6.2pt;
+    color: #64748b;
+    line-height: 1.28;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / GRADED RUN LEDGER -->
+  <section class="page cover-page">
+    <div class="page-inner">
+      <div class="cover-banner">
+        <div class="cover-banner-left">
+          <div class="cover-eyebrow">STEAMWHEEDLE CARTEL PERFORMANCE &amp; LOOT ROI AUDIT · WOW FOREVER 1.60.1</div>
+          <div class="cover-title">Upper Blackrock Spire (UBRS) — Graded Roast</div>
+          <div class="cover-sub">Mon, Dec 21, 2026 · 10:30 PM CT · WCL Forever htjkBm6fKW2JFVZ7 ("Verdant UBRS 12/21") · 10 Players · 54:26 Clear</div>
+        </div>
+        <div class="auditor-stamp">
+          <div class="stamp-label">Certified Audit By</div>
+          <div class="stamp-name">Zazzik Wizenblatt</div>
+          <div class="stamp-role">Senior Raid &amp; Dungeon Auditor · Steamwheedle Cartel</div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card navy">
+              <div class="stat-label">Clear Time &amp; Pulls</div>
+              <div class="stat-val">54:26</div>
+              <div class="stat-sub">61 pulls · avg ilvl 59.30 · 10 players</div>
+            </div>
+<div class="stat-card emerald">
+              <div class="stat-label">Raid Damage &amp; Healing</div>
+              <div class="stat-val">5.09m / 1.16m</div>
+              <div class="stat-sub">1,559.1 DPS · 354.1 HPS (46.62% OH)</div>
+            </div>
+<div class="stat-card red">
+              <div class="stat-label">Bosses &amp; Deaths</div>
+              <div class="stat-val">5 Killed · 14D</div>
+              <div class="stat-sub">15% Drakkisath wipe (10D) · 0D on kill</div>
+            </div>
+<div class="stat-card amber">
+              <div class="stat-label">Loot Goblin Crown</div>
+              <div class="stat-val">Kaze (ilvl 63)</div>
+              <div class="stat-sub">25.8 DPS on Drakk kill · Aludra co-winner</div>
+            </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-amber"></span>Zazzik’s Loot Goblin Award — Gear ROI / Freeloader Index</div>
+      <div class="goblin-award-box">
+        <div class="goblin-card shame">
+          <div class="goblin-head">
+            <span class="goblin-title">Biggest Gear-Hoarding Freeloaders</span>
+            <span class="goblin-badge">Loot Goblin F</span>
+          </div>
+          <strong>Kaze Moonstalker (ilvl 63, #1 gear — F):</strong> Survived all 61 pulls, barely cleared median (+3.0%), then clocked <strong>25.8 DPS</strong> on the 2:14 Drakkisath kill!<br>
+          <strong>Aludra Vashai (ilvl 62, #2 gear — F):</strong> Pressed buttons #1 fastest (23.1 CPM) yet finished <strong>-34.2%</strong> behind ilvl 56 Sirena.<br>
+          <strong>Sylvie Stormrider (ilvl 61 — D+):</strong> Outhealed by ilvl 57 Pill Papa while dumping <strong>54.3% overheal</strong>.
+        </div>
+        <div class="goblin-card value">
+          <div class="goblin-head">
+            <span class="goblin-title">Best-Value Cartel Contractors</span>
+            <span class="goblin-badge">Top ROI</span>
+          </div>
+          <strong>Gördan Cole (ilvl 60 — S):</strong> Delivered <strong>20.19% of raid damage (+30.0% vs. median)</strong> and #1 DPS on 3 boss pulls.<br>
+          <strong>Sorry Apslar (ilvl 58 — A+):</strong> Below-average ilvl, yet #2 overall (+19.8%), #1 on Solakar &amp; Drakk Kill, and #1 dispels (6).<br>
+          <strong>Pill Papa (ilvl 57 — A) &amp; Sirena (ilvl 56 — B+):</strong> Budget gear carrying 48.1% of healing &amp; beating ilvl 62 Fury!
+        </div>
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-navy"></span>10-Player Graded Roster — Whole-Run Output, Utility, Loot Goblin Index &amp; Overall Grade</div>
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Player &amp; Spec</th>
+            <th>Role</th>
+            <th class="right">ilvl</th>
+            <th>Run Output vs. WCL Forever 50th%</th>
+            <th class="right">Int.</th>
+            <th class="right">Disp.</th>
+            <th class="right">Deaths</th>
+            <th class="center">Loot Goblin</th>
+            <th class="center">Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="col-name"><strong>Gördan Cole</strong><span class="sub-spec">Combat Rogue (16/35/0)</span></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">60</td>
+          <td class="col-stat"><strong>314.8 DPS</strong> <span class='delta-pos'>(+30.0%)</span> vs 242.22</td>
+          <td class="num">13</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-s">S</span></td>
+          <td class="center"><span class="grade-pill g-a">A+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Sorry Apslar</strong><span class="sub-spec">Combat Rogue (17/34/0)</span></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">58</td>
+          <td class="col-stat"><strong>290.1 DPS</strong> <span class='delta-pos'>(+19.8%)</span> vs 242.22</td>
+          <td class="num">9</td>
+          <td class="num">6</td>
+          <td class="num">3</td>
+          <td class="center"><span class="grade-pill g-a">A+</span></td>
+          <td class="center"><span class="grade-pill g-a">A-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Pill Papa</strong><span class="sub-spec">Holy Priest (22/29/0)</span></td>
+          <td><span class="role-badge badge-healer">HEALER</span></td>
+          <td class="num">57</td>
+          <td class="col-stat"><strong>170.4 HPS</strong> <span class='delta-neg'>(-8.5%)</span> vs 186.23 · 37.1% OH</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-a">A</span></td>
+          <td class="center"><span class="grade-pill g-b">B+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Safto Zyn</strong><span class="sub-spec">Enh Shaman (17/34/0)</span></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">60</td>
+          <td class="col-stat"><strong>190.0 DPS</strong> <span class='delta-neg'>(-12.5%)</span> vs 217.13</td>
+          <td class="num">20</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C+</span></td>
+          <td class="center"><span class="grade-pill g-b">B</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Sirena Celese</strong><span class="sub-spec">Ret Paladin (12/8/31)</span></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">56</td>
+          <td class="col-stat"><strong>176.6 DPS</strong> <span class='delta-neg'>(-19.6%)</span> vs 219.72</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">2</td>
+          <td class="center"><span class="grade-pill g-b">B+</span></td>
+          <td class="center"><span class="grade-pill g-c">C</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Nvek Josben</strong><span class="sub-spec">Prot Warrior (8/9/34)</span></td>
+          <td><span class="role-badge badge-tank">TANK</span></td>
+          <td class="num">58</td>
+          <td class="col-stat"><strong>89.9 DPS</strong> <span class='delta-neg'>(-34.8%)</span> vs 137.79 Tank</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-c">C</span></td>
+          <td class="center"><span class="grade-pill g-c">C</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Sylvie Stormrider</strong><span class="sub-spec">Resto Druid (5/0/46)</span></td>
+          <td><span class="role-badge badge-healer">HEALER</span></td>
+          <td class="num">61</td>
+          <td class="col-stat"><strong>149.5 HPS</strong> <span class='delta-neg'>(-20.1%)</span> vs 187.18 · 54.3% OH</td>
+          <td class="num">0</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-d">D+</span></td>
+          <td class="center"><span class="grade-pill g-c">C-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Kaze Moonstalker</strong><span class="sub-spec">BM Hunter (31/20/0)</span></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">63</td>
+          <td class="col-stat"><strong>203.6 DPS</strong> <span class='delta-pos'>(+3.0%)</span> vs 197.59 · 25.8 Drakk!</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="center"><span class="grade-pill g-f">F</span></td>
+          <td class="center"><span class="grade-pill g-c">C-</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Aludra Vashai</strong><span class="sub-spec">Fury Warrior (17/34/0)</span></td>
+          <td><span class="role-badge badge-melee">MELEE</span></td>
+          <td class="num">62</td>
+          <td class="col-stat"><strong>147.2 DPS</strong> <span class='delta-neg'>(-34.2%)</span> vs 223.67</td>
+          <td class="num">4</td>
+          <td class="num">0</td>
+          <td class="num">1</td>
+          <td class="center"><span class="grade-pill g-f">F</span></td>
+          <td class="center"><span class="grade-pill g-d">D+</span></td>
+        </tr>
+
+        <tr>
+          <td class="col-name"><strong>Los Pants</strong><span class="sub-spec">Shadow Priest (14/3/34)</span></td>
+          <td><span class="role-badge badge-ranged">RANGED</span></td>
+          <td class="num">58</td>
+          <td class="col-stat"><strong>139.6 DPS</strong> <span class='delta-neg'>(-37.3%)</span> vs 222.69 · 10.2 VE</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="num">3</td>
+          <td class="center"><span class="grade-pill g-d">D-</span></td>
+          <td class="center"><span class="grade-pill g-d">D</span></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="benchmark-note">
+        <strong>Grading Key (F–S+):</strong>
+        <span class="legend-inline">
+          <span class="legend-chip g-s">S+ / S / S-</span>
+          <span class="legend-chip g-a">A</span>
+          <span class="legend-chip g-b">B</span>
+          <span class="legend-chip g-c">C</span>
+          <span class="legend-chip g-d">D</span>
+          <span class="legend-chip g-f">F</span>
+        </span>
+        &nbsp;<strong>S</strong> = Cartel Hall of Fame; <strong>A</strong> = strong / above median; <strong>B</strong> = solid; <strong>C</strong> = mixed; <strong>D</strong> = leaking gold; <strong>F</strong> = Cartel disaster. <strong>Loot Goblin</strong> grades Gear ROI (S = earned every copper; F = high-ilvl freeloader).
+      </div>
+
+      <div class="cover-sec-title"><span class="sec-bar bar-red"></span>Boss Ledger — 5 Bosses Killed, 1 Wipe at 15% Drakkisath (61 Pulls Total)</div>
+      <table class="ledger-table">
+        <thead>
+          <tr><th>#</th><th class="left">Boss</th><th>Pull</th><th>Time</th><th>Dur.</th><th>Result</th><th class="left">Zazzik’s Audit Note</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+          <td>1</td><td class="left"><strong>Pyroguard Emberseer</strong></td><td>Pull 14</td><td>+7:03</td><td>0:25</td>
+          <td><span class="res-pill tag-ok">KILL</span></td><td class="left">Clean melt after a 0:03 pull-12 reset. Aludra peaked #1 (533.3 DPS); Sylvie led heals (446.7 HPS).</td></tr>
+<tr>
+          <td>2</td><td class="left"><strong>Solakar Flamewreath</strong></td><td>Pull 28</td><td>+15:10</td><td>0:16</td>
+          <td><span class="res-pill tag-ok">KILL</span></td><td class="left">16-second mugging. Sorry exploded for 689.3 DPS (#1) and Kaze hit 546.5 DPS.</td></tr>
+<tr>
+          <td>3</td><td class="left"><strong>Warchief Rend &amp; Gyth</strong></td><td>Pull 42</td><td>+28:15</td><td>0:48</td>
+          <td><span class="res-pill tag-warn">KILL</span></td><td class="left">Gördan (631.6) &amp; Sorry (588.9) carried. Sirena died at 28:39 to Melee + Corrosive Acid Breath.</td></tr>
+<tr>
+          <td>4</td><td class="left"><strong>The Beast</strong></td><td>Pull 54</td><td>+38:43</td><td>1:00</td>
+          <td><span class="res-pill tag-ok">KILL</span></td><td class="left">Zero deaths! Gördan #1 DPS (624.2), Pill Papa #1 HPS (470.0) + 3 dispels; Aludra slipped to 225.7.</td></tr>
+<tr class="wipe-row">
+          <td>5</td><td class="left"><strong>General Drakkisath</strong></td><td>Pull 60</td><td>+46:34</td><td>2:03</td>
+          <td><span class="res-pill tag-bad">WIPE 15%</span></td><td class="left">10 deaths (46:47–48:34): Sorry died twice, Nvek ate 30k dmg, Aludra ate 2x Conflag. Kaze survived.</td></tr>
+<tr>
+          <td>6</td><td class="left"><strong>General Drakkisath</strong></td><td>Pull 61</td><td>+52:11</td><td>2:14</td>
+          <td><span class="res-pill tag-ok">KILL</span></td><td class="left">0 deaths! Sorry #1 (455.1), Safto #2 (338.5), Pill Papa #1 HPS (353.8). Kaze AFK'd at 25.8 DPS.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="table-footnote">
+        <strong>Audit &amp; Loot Goblin Methodology:</strong> Benchmarks are live 2-week WCL Forever 50th-percentile UBRS medians (<code>boss=10255</code>) across all ilvls—WCL Forever has no ilvl-bracket filter yet, so every player’s ilvl is paired directly against their delta. <strong>Loot Goblin Grade:</strong> Because Warcraft Logs records no loot-roll history, Zazzik scores <strong>Loot Goblin</strong> as the <strong>Gear ROI / Freeloader Index</strong>—how much output, uptime, and boss carry you delivered per point of ilvl hoarded (S = earned every copper; F = purple-draped freeloader). <strong>Zero Potion Penalties:</strong> Per house policy, UBRS does not count as a normal raid—nobody is docked or roasted for skipping combat potions or healthstones. Pull 12 was a 0:03 Emberseer reset.
+      </div>
+
+      <footer class="page-footer">
+        <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+        <span>Page 1 of 11</span>
+      </footer>
+    </div>
+  </section>
+
+  
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #1</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Gördan Cole</div>
+            <div class="player-meta">Combat Rogue (16/35/0) &nbsp;·&nbsp; ilvl 60 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-a">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">A+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-s">S-</div>
+              <div class="cat-note">+30.0% vs 242.22; #1 overall</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">51.28% active (#1); 3 boss #1s</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">1 death (48:28 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">13 Kicks (#2 in raid)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">Best Gear ROI in the spire!</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Finally! A contractor who actually earns his invoice! You walked into Upper Blackrock Spire at a respectable <strong>ilvl 60</strong>, dropped <strong>1.03 million damage (20.19% of the entire 10-man raid!)</strong>, crushed the WCL Forever Combat Rogue median by <strong>+30.0%</strong>, and led the whole group in active time. If the rest of these Booty Bay tourists worked half this hard, I’d be retiring to Gadgetzan by Tuesday—just don’t explain why your blades cooled off on the actual Drakkisath kill!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">1.03m Dmg</span><span class="m-sub">314.8 DPS (20.19% raid)</span></td>
+<td><span class="m-big">242.22 DPS</span><span class="m-sub">Combat Rogue (n=23,707)</span></td>
+<td><span class="m-big"><span class='delta-pos'>+30.0%</span></span><span class="m-sub">ilvl 60 (raid avg 59.30)</span></td>
+<td><span class="m-big">51.28% · 1D</span><span class="m-sub">20.2 CPM · 48:28 wipe only</span></td>
+<td><span class="m-big">13 Int · 0 Disp</span><span class="m-sub">#2 Kicks · 1,101 casts</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td>439.7</td><td>413.8</td><td class="best">631.6</td><td class="best">624.2</td><td class="wipe best">556.7</td><td>329.6</td><td class="total">314.8 <span class='sub'>(+30.0%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td>#5 DPS</td><td>#6 DPS</td><td class="best">#1 DPS!</td><td class="best">#1 DPS!</td><td class="wipe best">#1 DPS!</td><td>#3 DPS</td><td class="total">#1 Overall <span class='sub'>(20.2%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Dominated Rend (631.6), The Beast (624.2), and the Drakkisath wipe (556.7) before dipping to 329.6 on the 2:14 Drakkisath kill.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Carried 20.19% of the entire 10-man raid’s damage:</strong> <strong>314.8 DPS (+30.0% over median)</strong> with <strong>#1 raid active time (51.28%)</strong> and #1 DPS on Rend, The Beast, and the Drakk wipe.</li>
+<li><strong>Earned an S in Loot Goblin (Zero Freeloading):</strong> At <strong>ilvl 60</strong>, you out-damaged the ilvl 63 Hunter by <strong>+54.6%</strong> and the ilvl 62 Fury Warrior by <strong>+113.9%</strong>. That’s Steamwheedle gold-standard ROI.</li>
+<li><strong>Reliable caster control &amp; clean trash survival:</strong> <strong>13 interrupts (#2 in raid)</strong> and zero deaths outside the 15% Drakkisath wipe.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Keep your Drakkisath kill tempo matching your wipe tempo (556.7 → 329.6 DPS):</strong> You torched Drakkisath for <strong>556.7 DPS</strong> on Pull 60, then dropped <strong>227 DPS</strong> on Pull 61 while Sorry jumped to 455.1. Sync <strong>Adrenaline Rush</strong> + <strong>Blade Flurry</strong> cleanly onto the add-cleave window and stick on the boss after Conflagration.</li>
+<li><strong>Double-check WoW Forever weapon stacking every pull:</strong> In WoW Forever 1.60.1, <strong>Poisons stack with Sharpening/Weightstones AND Windfury Totem</strong> (Windfury is a group buff!). Keep both Poisons and cheap stones rolling while weaving <strong>Shank</strong> (off-hand Energy generator, cleaves with Blade Flurry) into 5-point finishers.</li>
+<li><strong>Coordinate Expose Armor when Nvek is tanking:</strong> In Forever, <strong>Expose Armor no longer blocks Sunder Armor</strong>—both coexist cleanly, giving your melee stack free armor shred on high-HP bosses like The Beast and Drakkisath.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 2 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #2</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Sorry Apslar</div>
+            <div class="player-meta">Combat Rogue (17/34/0) &nbsp;·&nbsp; ilvl 58 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-a">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">A-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">+19.8% vs 242.22; #2 overall</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">47.26% active; #1 Solakar/Drakk</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-d">D+</div>
+              <div class="cat-note">3 deaths (2 on Drakk wipe!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">9 Kicks + 6 dispels (#1 raid!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-a">A+</div>
+              <div class="cat-note">ilvl 58 carrying #2 DPS!</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Look at this bargain-bin assassin! Below-average <strong>ilvl 58</strong> gear, yet you ripped <strong>290.1 DPS (+19.8% over median)</strong>, topped Solakar at <strong>689.3 DPS</strong>, topped the Drakkisath kill at <strong>455.1 DPS</strong>, AND logged the most dispels in the entire raid (6)! Only one problem, pal: you died <strong>THREE times</strong>—including <em>TWICE</em> on the same Drakkisath wipe! Do you have a punch card at the Spirit Healer?”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">947.5k Dmg</span><span class="m-sub">290.1 DPS (18.60% raid)</span></td>
+<td><span class="m-big">242.22 DPS</span><span class="m-sub">Combat Rogue (n=23,707)</span></td>
+<td><span class="m-big"><span class='delta-pos'>+19.8%</span></span><span class="m-sub">ilvl 58 (below 59.30 avg!)</span></td>
+<td><span class="m-big">47.26% · 3D</span><span class="m-sub">19.8 CPM · 1 trash + 2 wipe</span></td>
+<td><span class="m-big">9 Int · 6 Disp</span><span class="m-sub">#3 Kicks · #1 Dispels!</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td>454.0</td><td class="best">689.3</td><td>588.9</td><td>409.4</td><td class="wipe">251.0</td><td class="best">455.1</td><td class="total">290.1 <span class='sub'>(+19.8%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td>#4 DPS</td><td class="best">#1 DPS!</td><td>#2 DPS</td><td>#3 DPS</td><td class="wipe worst">2 deaths!</td><td class="best">#1 DPS!</td><td class="total">#2 Overall <span class='sub'>(18.6%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Huge boss peaks on Solakar (689.3) and Drakkisath Kill (455.1). Logged 6 dispels (Solakar 1, Rend 1, Drakk wipe 1, Drakk kill 2).</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Elite value-per-ilvl (A+ Loot Goblin):</strong> At <strong>ilvl 58</strong> (below raid average), you delivered <strong>18.60% of raid damage (+19.8% over median)</strong> and finished #1 on both Solakar (689.3) and the final Drakkisath kill (455.1).</li>
+<li><strong>Best all-around Rogue utility in the spire:</strong> <strong>9 Kicks</strong> plus <strong>6 logged dispels</strong> (#1 in the entire 10-man)—staying active across Solakar, Rend, and both Drakkisath pulls.</li>
+<li><strong>Bounced back hard after the wipe:</strong> Shook off two wipe deaths to post a deathless, raid-leading <strong>455.1 DPS</strong> on Pull 61.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Stop donating repair gold to fire mechanics (3 deaths = D+ Survivability):</strong> You ate a <strong>36:09 trash Fire Nova</strong> and then died <strong>13 seconds into the Drakkisath wipe (46:47 Flamestrike)</strong> before getting rezzed and dying again at 48:12 (Melee). Step out of Flamestrike/Fire Nova telegraphs and pop <strong>Evasion / Vanish</strong> before tank-swap chaos hits you!</li>
+<li><strong>Close the 4% active-time gap to Gördan (47.26% vs. 51.28%):</strong> A lot of that gap was floor time from three deaths. Stay upright, keep <strong>Shank</strong> (Energy generator) and <strong>Blade Flurry</strong> rolling on cleave pulls, and you’re contesting #1 overall.</li>
+<li><strong>Leverage Forever’s dual weapon-enhancement stacking:</strong> Keep <strong>Poisons + Sharpening/Weightstones</strong> running together alongside Safto’s <strong>Windfury Totem</strong> (group buff in Forever)—cheap, persistent damage on every single pull.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 3 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #3</span>
+              <span class="role-badge badge-healer">HEALER</span>
+            </div>
+            <div class="player-name">Pill Papa</div>
+            <div class="player-meta">Holy Priest (22/29/0) &nbsp;·&nbsp; ilvl 57 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-b">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">B+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">-8.5% HPS; 48.1% raid heals</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">49.47% active; 37.1% OH</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">1 death (48:22 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">3 dispels (all on The Beast)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-a">A</div>
+              <div class="cat-note">ilvl 57 carrying half the heals!</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Now here’s a healer who respects my overhead! Walking in at <strong>ilvl 57</strong>—second-lowest gear in the whole building—and you still shouldered <strong>48.13% of all raid healing (556.7k)</strong> with a crisp <strong>37.06% overheal</strong> while your ilvl 61 co-healer drowned the cobblestones in 54.3% overheal! Clean up your dispel coverage outside The Beast and you’re billing Cartel executive rates.”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">556.7k Heal</span><span class="m-sub">170.4 HPS (48.13% raid)</span></td>
+<td><span class="m-big">186.23 HPS</span><span class="m-sub">Holy Priest (n=25,980)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-8.5%</span></span><span class="m-sub">ilvl 57 · 2-healer split</span></td>
+<td><span class="m-big">37.06% OH · 1D</span><span class="m-sub">49.47% act · 12.8 CPM</span></td>
+<td><span class="m-big">0 Int · 3 Disp</span><span class="m-sub">All 3 dispels on The Beast</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">HPS</td><td>383.1</td><td>219.9</td><td>372.7</td><td class="best">470.0</td><td class="wipe">328.0</td><td class="best">353.8</td><td class="total">170.4 <span class='sub'>(-8.5%)</span></td></tr><tr><td class="lbl">Healer Rank / Note</td><td>#2 Heal</td><td>#2 Heal</td><td>#2 Heal</td><td class="best">#1 Heal!</td><td class="wipe best">#1 Heal!</td><td class="best">#1 Heal!</td><td class="total">#1 Overall <span class='sub'>(48.1%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Led healing on the three hardest pulls: The Beast (470.0 HPS + 3 dispels), Drakk Wipe (328.0), and the 0-death Drakk Kill (353.8).</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Top healer on the three toughest fights:</strong> Out-healed the ilvl 61 Druid on <strong>The Beast (470.0 HPS)</strong>, <strong>Drakk Wipe (328.0)</strong>, and the <strong>0-death Drakk Kill (353.8)</strong>—carrying 48.13% of total raid healing.</li>
+<li><strong>Disciplined 37.06% overheal &amp; A-tier Loot Goblin ROI:</strong> Beat Sylvie’s efficiency by <strong>17.3 percentage points of overheal</strong> while wearing <strong>ilvl 57</strong> gear. Zero wasted mana.</li>
+<li><strong>Spotless trash survival:</strong> Zero deaths outside the 15% Drakkisath wipe (fell at 48:22 to 3x Melee after the pull collapsed).</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Spread Dispel Magic &amp; Cure Disease beyond The Beast (only 3 dispels in 61 pulls):</strong> All 3 of your dispels came on The Beast. UBRS packs plenty of magic debuffs (Blackrock casters, Rend/Drakk trash)—keep <strong>Dispel Magic</strong> active (remember: Priests <strong>cannot dispel Poison</strong> in Forever; leave poisons to Sylvie/Sirena/Safto).</li>
+<li><strong>Abuse WoW Forever’s Holy toolkit on heavy spikes:</strong> <strong>Prayer of Mending</strong> (Holy capstone) bounces across Conflagration/cleave damage, <strong>Renew</strong> stacks, <strong>Prayer of Healing</strong> can target the melee party directly, and <strong>Power Word: Shield does NOT starve Warrior tanks of Rage</strong> in Forever—pre-shield Nvek before Drakkisath bursts!</li>
+<li><strong>Drop universal Fear Ward on Nvek for The Beast:</strong> In WoW Forever, <strong>Fear Ward is universal to every Priest at lvl 20</strong>—slap it on your tank before The Beast’s fear so melee uptime never stutters.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 4 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #4</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Safto Zyn</div>
+            <div class="player-meta">Enhancement Shaman (17/34/0) &nbsp;·&nbsp; ilvl 60 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-b">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">B</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">-12.5% vs 217.13; #2 Drakk kill</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">47.03% act; low 12.1 CPM</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">1 death (48:30 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">20 Kicks (#1 raid!) + 2 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">ilvl 60; utility saves your ROI</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Twenty interrupts! <strong>TWENTY!</strong> You practically single-handedly kept Blackrock’s casters from turning this spire into a barbecue pit—and you showed up for <strong>#2 DPS on the Drakkisath kill (338.5)</strong>! That utility just saved your ledger, because <strong>12.1 CPM</strong> and <strong>-12.5% overall DPS</strong> at ilvl 60 means your off-GCD storm-finger was taking coffee breaks!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">620.7k Dmg</span><span class="m-sub">190.0 DPS (12.19% raid)</span></td>
+<td><span class="m-big">217.13 DPS</span><span class="m-sub">Enh Shaman (n=22,553)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-12.5%</span></span><span class="m-sub">ilvl 60 (above 59.30 avg)</span></td>
+<td><span class="m-big">47.03% · 1D</span><span class="m-sub">12.1 CPM · 48:30 wipe only</span></td>
+<td><span class="m-big">20 Int · 2 Disp</span><span class="m-sub">#1 Interrupts in raid!</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="best">507.1</td><td>432.1</td><td>275.8</td><td>363.5</td><td class="wipe">264.9</td><td class="best">338.5</td><td class="total">190.0 <span class='sub'>(-12.5%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td>#2 DPS</td><td>#4 DPS</td><td>#6 DPS</td><td>#4 DPS</td><td class="wipe">#2 DPS</td><td class="best">#2 DPS!</td><td class="total">#4 Overall <span class='sub'>(12.2%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Clutch #2 DPS on Emberseer (507.1) and both Drakkisath pulls (264.9 / 338.5), plus raid-leading 20 interrupts and 2 dispels.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Undisputed Interrupt King of UBRS (S Utility):</strong> <strong>20 interrupts</strong>—more than half the entire rest of the raid combined—plus 2 dispels (including 1 during the Drakk wipe) and group totems.</li>
+<li><strong>Showed up when the final boss mattered:</strong> Posted <strong>#2 DPS on both Drakkisath pulls (264.9 wipe / 338.5 kill)</strong> and #2 on Emberseer (507.1), with zero trash deaths.</li>
+<li><strong>Boosted the entire melee stack:</strong> In WoW Forever, your <strong>Windfury Totem</strong> is a group buff that stacks with Rogue poisons and Warrior stones—a huge hidden driver of Gördan &amp; Sorry’s monster parses.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Wake up that 12.1 CPM (657 casts in 54:26):</strong> <strong>12.1 casts per minute</strong> is near healer tempo, not Enhancement melee! Keep <strong>Stormstrike (8s CD)</strong> on strict cooldown, spend <strong>Maelstrom Weapon</strong> stacks on instant/fast <strong>Lightning Bolts</strong> (gains spell hit &amp; dmg per stack in Forever), and weave <strong>Rage of the Farseer</strong>.</li>
+<li><strong>Fix the Rend dip (275.8 DPS) with faster totem resets:</strong> Use Forever’s <strong>Call of the Elements</strong> (1-second totem GCD, 5-minute buff duration) to drop your full bar in one click as soon as waves/bosses shift, and <strong>Totemic Recall</strong> between pulls for free mana.</li>
+<li><strong>Double-stack weapon imbues + stones:</strong> In WoW Forever 1.60.1, <strong>60-minute Weapon Imbues stack with Sharpening/Weightstones AND Windfury/Flametongue Totems</strong>—free DPS that turns -12.5% into green/blue territory.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 5 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #5</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Sirena Celese</div>
+            <div class="player-meta">Retribution Paladin (12/8/31) &nbsp;·&nbsp; ilvl 56 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">-19.6% vs 219.72 (lowest ilvl)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">43.73% act; died mid-Rend</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">2 deaths (Rend kill + Drakk)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">0 Cleanse dispels all night!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">ilvl 56 beat ilvl 62 Aludra!</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Alright, I’ll cut you a small Cartel discount: you wore the <strong>lowest ilvl in the entire raid (56)</strong> and STILL out-damaged an ilvl 62 Fury Warrior by nearly 30 DPS! That’s honest budget labor! Now explain to me how a Paladin—armed with the best three-school <strong>Cleanse</strong> button in Azeroth—logged <strong>ZERO dispels</strong> across 61 pulls AND ate a solo kill-fight death on Rend!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">576.9k Dmg</span><span class="m-sub">176.6 DPS (11.33% raid)</span></td>
+<td><span class="m-big">219.72 DPS</span><span class="m-sub">Ret Paladin (n=19,960)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-19.6%</span></span><span class="m-sub">ilvl 56 (lowest in raid!)</span></td>
+<td><span class="m-big">43.73% · 2D</span><span class="m-sub">16.3 CPM · Rend + Drakk</span></td>
+<td><span class="m-big">0 Int · 0 Disp</span><span class="m-sub">0 Cleanse casts logged!</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="best">494.8</td><td>311.8</td><td class="worst">198.1</td><td>343.3</td><td class="wipe">222.0</td><td>307.6</td><td class="total">176.6 <span class='sub'>(-19.6%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td>#3 DPS</td><td>#7 DPS</td><td class="worst">Died 28:39</td><td>#5 DPS</td><td class="wipe">#5 DPS</td><td>#4 DPS</td><td class="total">#5 Overall <span class='sub'>(11.3%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Strong 494.8 Emberseer and 307.6 Drakkisath Kill at ilvl 56; Rend death (28:39 Melee/Corrosive Acid Breath) tanked that pull to 198.1.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Out-punched your gear bracket (B+ Loot Goblin):</strong> At a raid-low <strong>ilvl 56</strong> (3.3 points below raid avg), you beat both <strong>ilvl 62 Aludra (+29.4 DPS)</strong> and <strong>ilvl 58 Los Pants (+37.0 DPS)</strong>—and peaked at <strong>494.8 DPS on Emberseer</strong>.</li>
+<li><strong>Clean bounce-back on the Drakkisath kill:</strong> Delivered a solid, deathless <strong>307.6 DPS</strong> on Pull 61 while keeping steady 16.3 CPM.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Bind Cleanse before Zazzik confiscates your Libram (0 dispels = F Utility):</strong> Paladin <strong>Cleanse removes Magic, Poison, AND Disease</strong> in one button. Logging <strong>0 dispels</strong> across 54 minutes forces your two healers to burn GCDs on trash debuffs.</li>
+<li><strong>Don’t stand in front of Gyth’s breath (28:39 Rend death):</strong> You were the <strong>only player to die on a boss kill</strong>, eating Melee + <strong>Corrosive Acid Breath</strong> on Rend/Gyth. Stay glued to Gyth’s flank/rear, and keep <strong>Divine Shield</strong> or <strong>Lay on Hands (20m CD in Forever)</strong> ready.</li>
+<li><strong>Maximize WoW Forever Ret rotation &amp; uptime (43.73% active):</strong> Remember: in Forever 1.60.1, <strong>Judgement does NOT consume your Seal</strong> (no wasted re-sealing GCDs!), <strong>Unsealed Wrath</strong> stores Seal copies on melee hits, and <strong>Consecration</strong> is baseline for trash packs. Push active time from 43.7% toward 50%+.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 6 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #6</span>
+              <span class="role-badge badge-tank">TANK</span>
+            </div>
+            <div class="player-name">Nvek Josben</div>
+            <div class="player-meta">Protection Warrior (8/9/34) &nbsp;·&nbsp; ilvl 58 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-d">D+</div>
+              <div class="cat-note">-34.8% vs 137.79 Tank med</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-c">C+</div>
+              <div class="cat-note">48.72% act; 0-death Drakk kill</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">1 death (48:26 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">4 interrupts · 1 dispel</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-c">C</div>
+              <div class="cat-note">ilvl 58; honest work, low DPS</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “You kept the spire moving, cleared 61 pulls in 54:26, and delivered a spotless <strong>zero-death Drakkisath kill</strong>—so I won’t repossess your shield! Still, <strong>89.9 DPS (-34.8% below the Forever Tank median)</strong>—including <strong>86.8 DPS on Rend</strong>—means you’re poking Blackrock warlords with a foam noodle. More Shield Slams, more kicks, faster gold!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">293.7k Dmg</span><span class="m-sub">89.9 DPS (Solo Tank)</span></td>
+<td><span class="m-big">137.79 DPS</span><span class="m-sub">Tank Median (n=27,825)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-34.8%</span></span><span class="m-sub">ilvl 58 (below 59.30 avg)</span></td>
+<td><span class="m-big">48.72% · 1D</span><span class="m-sub">18.5 CPM · 48:26 wipe only</span></td>
+<td><span class="m-big">4 Int · 1 Disp</span><span class="m-sub">1,007 casts · 30k dmg wipe</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="best">212.4</td><td>206.2</td><td class="worst">86.8</td><td>149.9</td><td class="wipe">143.0</td><td>128.8</td><td class="total">89.9 <span class='sub'>(-34.8%)</span></td></tr><tr><td class="lbl">Tank Note</td><td>Clean</td><td>1 dispel</td><td class="worst">Low DPS</td><td>0 deaths</td><td class="wipe worst">30k taken</td><td class="best">0 deaths!</td><td class="total">5/6 Kills <span class='sub'>(1D)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Held a 0-death Drakkisath kill (2:14) and 0 trash deaths. Ate 30,039 dmg (21,955 healed) before falling to Cleave at 48:26 on the wipe.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Zero trash deaths &amp; clean 0-death Drakkisath recovery:</strong> Solo-tanked 61 pulls at <strong>ilvl 58</strong> with only 1 death all night (the 15% Drakk wipe after absorbing 30,039 damage) and locked down Pull 61 cleanly.</li>
+<li><strong>Solid button tempo (48.72% active, 18.5 CPM):</strong> Stayed engaged on pulls with 1,007 casts—your issue is ability priority, not standing around.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Press Shield Slam &amp; Revenge on cooldown to close the -34.8% Tank DPS gap:</strong> At <strong>89.9 DPS</strong> (and <strong>86.8 on Rend</strong>), you’re leaving huge threat and clear speed behind. In WoW Forever, <strong>Defensive Stance gives +80% threat</strong> and <strong>Thunder Clap works in Defensive Stance</strong>—weave Shield Slam, Revenge, Thunder Clap, and Sunder aggressively.</li>
+<li><strong>Use Shield Bash / Pummel more than 4 times in 61 pulls:</strong> Four interrupts across an entire UBRS full of Blackrock Summoners, Flameweavers, and Pyromancers puts extra strain on Safto and the Rogues. Kick caster packs to pull them cleanly into melee.</li>
+<li><strong>Lean on Forever’s 15-minute decoupled Shield Wall on Drakkisath:</strong> In WoW Forever 1.60.1, <strong>Shield Wall has a 15-minute CD</strong> (decoupled from Recklessness/Retaliation), and <strong>Power Word: Shield does NOT starve your Rage</strong>—call for Pill Papa’s pre-shield and pop Shield Wall when Conflagration spikes hit.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 7 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #7</span>
+              <span class="role-badge badge-healer">HEALER</span>
+            </div>
+            <div class="player-name">Sylvie Stormrider</div>
+            <div class="player-meta">Restoration Druid (5/0/46) &nbsp;·&nbsp; ilvl 61 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">-20.1% HPS; 54.32% overheal!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">11.2 CPM (raid-low!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-a">A-</div>
+              <div class="cat-note">1 death (48:31 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">4 dispels (#2 in raid)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-d">D+</div>
+              <div class="cat-note">ilvl 61 outhealed by ilvl 57!</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Hey! Do you get paid by the gallon to water Blackrock’s flagstones?! You’re wearing the <strong>3rd-highest ilvl in the raid (61)</strong>, yet you finished <strong>-20.1% below the Resto Druid median</strong>, logged the <strong>lowest CPM in the entire 10-man (11.2)</strong>, and poured <strong>54.32% of your healing straight into overheal</strong> while ilvl 57 Pill Papa did the heavy lifting on Beast and Drakkisath!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">488.5k Heal</span><span class="m-sub">149.5 HPS (42.23% raid)</span></td>
+<td><span class="m-big">187.18 HPS</span><span class="m-sub">Resto Druid (n=19,356)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-20.1%</span></span><span class="m-sub">ilvl 61 (#3 highest ilvl!)</span></td>
+<td><span class="m-big">54.32% OH · 1D</span><span class="m-sub">48.41% act · 11.2 CPM</span></td>
+<td><span class="m-big">0 Int · 4 Disp</span><span class="m-sub">#2 Dispels · 608 casts</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">HPS</td><td class="best">446.7</td><td class="best">232.3</td><td class="best">415.8</td><td>389.9</td><td class="wipe">297.2</td><td>327.9</td><td class="total">149.5 <span class='sub'>(-20.1%)</span></td></tr><tr><td class="lbl">Healer Rank / Note</td><td class="best">#1 Heal!</td><td class="best">#1 Heal!</td><td class="best">#1 Heal!</td><td>#2 Heal</td><td class="wipe">#2 Heal</td><td>#2 Heal</td><td class="total">#2 Overall <span class='sub'>(42.2%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Led heals on Emberseer (446.7), Solakar (232.3), and Rend (415.8), then trailed ilvl 57 Pill Papa on The Beast and both Drakkisath pulls.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Strong opening half across the first three bosses:</strong> Out-healed Pill Papa on <strong>Emberseer (446.7 HPS)</strong>, <strong>Solakar (232.3)</strong>, and <strong>Rend (415.8)</strong>.</li>
+<li><strong>Active on dispels &amp; clean trash survival:</strong> <strong>4 dispels (#2 in raid)</strong> and zero deaths outside the 15% Drakkisath wipe (fell late at 48:31).</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Cut the 54.32% overheal—stop blanketing topped health bars:</strong> Yes, WoW Forever’s passive <strong>Bloom</strong> talent procs when Rejuvenation/Regrowth expire naturally on full targets—so some OH is normal—but <strong>54.32% OH</strong> means over half your mana evaporated on 100% HP bars. Save HoTs for active tank/cleave targets and throw Wrath/Moonfire when the raid is full!</li>
+<li><strong>Fix the raid-low 11.2 CPM &amp; late-raid fade (Beast &amp; Drakk):</strong> <strong>608 casts in 54:26 (11.2 CPM)</strong> is why ilvl 57 Pill Papa beat you on the hardest bosses. Plant your feet for <strong>Wild Growth</strong> (3s cast, cannot move while casting unless paired with <strong>Nature’s Swiftness</strong>) right as Conflagration/cleave lands.</li>
+<li><strong>Earn that ilvl 61 badge with Cure/Abolish Poison &amp; Remove Curse:</strong> You had 4 dispels, which is a start—keep <strong>Abolish Poison / Remove Curse</strong> rolling on trash so Pill Papa (who can’t dispel Poison) never has to heal through ticking debuffs.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 8 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #8</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Kaze Moonstalker</div>
+            <div class="player-meta">Beast Mastery Hunter (31/20/0) &nbsp;·&nbsp; ilvl 63 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-c">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">C-</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-b">B-</div>
+              <div class="cat-note">+3.0% overall; strong early</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-d">D-</div>
+              <div class="cat-note">25.8 DPS on Drakk Kill!!</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-s">S</div>
+              <div class="cat-note">0 deaths (ONLY deathless!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-d">D</div>
+              <div class="cat-note">0 interrupts · 0 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">CROWNED LOOT GOBLIN (#1 ilvl)</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “STOP THE PRESSES! Ring the Booty Bay alarm! We have our <strong>OFFICIAL LOOT GOBLIN OF THE NIGHT!</strong> You walked in wearing the <strong>HIGHEST ilvl in the entire 10-man (63!)</strong>, stayed <strong>100% alive</strong> through the whole spire—even Feigning your way out of the Drakkisath wipe—and then on the actual 2:14 Drakkisath KILL you clocked <strong>TWENTY-FIVE POINT EIGHT (25.8) DPS!!</strong> Did you shoot him with a wet noodle while picking out your loot?”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">665.0k Dmg</span><span class="m-sub">203.6 DPS (13.06% raid)</span></td>
+<td><span class="m-big">197.59 DPS</span><span class="m-sub">BM Hunter (n=11,802)</span></td>
+<td><span class="m-big"><span class='delta-pos'>+3.0%</span></span><span class="m-sub">ilvl 63 (#1 HIGHEST ilvl!)</span></td>
+<td><span class="m-big">43.78% · 0D</span><span class="m-sub">19.2 CPM · ONLY 0-death!</span></td>
+<td><span class="m-big">0 Int · 0 Disp</span><span class="m-sub">1,045 casts · 25.8 Drakk!</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td>413.7</td><td class="best">546.5</td><td>487.9</td><td>464.7</td><td class="wipe">217.9</td><td class="worst">25.8</td><td class="total">203.6 <span class='sub'>(+3.0%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td>#6 DPS</td><td class="best">#2 DPS!</td><td>#3 DPS</td><td class="best">#2 DPS!</td><td class="wipe">#6 DPS</td><td class="worst">AFK?! (0D)</td><td class="total">#3 Overall <span class='sub'>(13.1%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Crushed Solakar (546.5) and The Beast (464.7), then mysteriously vanished to 25.8 DPS on the 2:14 Drakkisath kill despite 0 deaths!</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Only deathless player in the entire raid (S Survivability):</strong> <strong>0 deaths across 61 pulls</strong>—including surviving the 15% Drakkisath wipe when all 9 teammates hit the floor.</li>
+<li><strong>Strong first four bosses:</strong> Finished <strong>#2 DPS on Solakar (546.5)</strong> and <strong>#2 on The Beast (464.7)</strong>, plus 487.9 on Rend—finishing +3.0% above the all-ilvl BM Hunter median.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Explain 25.8 DPS on the 2:14 Drakkisath kill (F Loot Goblin!):</strong> You didn’t die! Whether you forgot to re-summon/send your pet, sat in Feign Death, or kited Drakkisath/adds without firing, <strong>25.8 DPS at ilvl 63</strong> is peak Loot Goblin embezzlement. Even while kiting or repositioning, keep <strong>Auto Shot</strong>, <strong>Summon Hawk</strong> (attacks even when pet is Passive in Forever!), and pet uptime rolling!</li>
+<li><strong>Push active time from 43.78% to 50%+ on trash &amp; bosses:</strong> At <strong>ilvl 63</strong>, +3.0% over an all-ilvl median is leaving massive gear value on the floor. Use WoW Forever’s <strong>in-combat Traps (30s shared CD)</strong> on trash packs and keep <strong>Aimed Shot / Multi-Shot</strong> (shared CD in Forever) + <strong>Bestial Wrath</strong> synced.</li>
+<li><strong>Check ammo, pet attack macros, and ranged hit scaling:</strong> In WoW Forever 1.60.1, pets inherit hit from your <strong>Ranged Hit</strong> and can crit—make sure your pet is actually on the boss after every pull reset!</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 9 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #9</span>
+              <span class="role-badge badge-melee">MELEE</span>
+            </div>
+            <div class="player-name">Aludra Vashai</div>
+            <div class="player-meta">Fury Warrior (17/34/0) &nbsp;·&nbsp; ilvl 62 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-d">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">D+</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-d">D-</div>
+              <div class="cat-note">-34.2% vs 223.67; #6 DPS</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">50.32% act; #1 CPM (23.1!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-b">B+</div>
+              <div class="cat-note">1 death (48:20 Drakk wipe)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-c">C-</div>
+              <div class="cat-note">4 interrupts · 0 dispels</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">CO-LOOT GOBLIN (ilvl 62!)</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “CO-LOOT GOBLIN ALERT! Call the Gadgetzan repo crew! You’re strutting around in the <strong>2nd-highest ilvl in the raid (62!)</strong>, smashing buttons faster than anyone else in the spire (<strong>23.1 CPM — #1 in raid!</strong>), and after peaking at <strong>#1 on Emberseer (533.3 DPS)</strong> you fell off a cliff to <strong>136.9 and 161.2 DPS on Drakkisath</strong>! An ilvl 56 Ret Paladin beat you by 30 DPS! That’s a lot of furious cardio for 9.44% of raid damage!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">480.9k Dmg</span><span class="m-sub">147.2 DPS (9.44% raid)</span></td>
+<td><span class="m-big">223.67 DPS</span><span class="m-sub">Fury Warrior (n=18,129)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-34.2%</span></span><span class="m-sub">ilvl 62 (#2 HIGHEST ilvl!)</span></td>
+<td><span class="m-big">50.32% · 1D</span><span class="m-sub">23.1 CPM (#1!) · 48:20 wipe</span></td>
+<td><span class="m-big">4 Int · 0 Disp</span><span class="m-sub">1,258 casts (#1 in raid!)</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td class="best">533.3</td><td>455.3</td><td>279.9</td><td>225.7</td><td class="wipe worst">136.9</td><td class="worst">161.2</td><td class="total">147.2 <span class='sub'>(-34.2%)</span></td></tr><tr><td class="lbl">Boss Rank / Note</td><td class="best">#1 DPS!</td><td>#3 DPS</td><td>#5 DPS</td><td>#7 DPS</td><td class="wipe worst">#7 DPS</td><td class="worst">#6 DPS</td><td class="total">#6 Overall <span class='sub'>(9.4%)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Proved the gear works on Emberseer (#1 at 533.3) and Solakar (455.3), then collapsed on The Beast (225.7) and Drakkisath (136.9 / 161.2).</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Raid-leading tempo &amp; #1 Emberseer burst:</strong> <strong>#1 CPM in the entire raid (23.1 / 1,258 casts)</strong>, <strong>#2 active time (50.32%)</strong>, and <strong>#1 DPS on Emberseer (533.3)</strong>—zero laziness here.</li>
+<li><strong>Clean trash survival:</strong> Zero deaths outside the 15% Drakkisath wipe (fell at 48:20 after eating Melee + 2x Conflagration for 11,610 damage taken).</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Fix the second-half boss collapse (533.3 Emberseer → 161.2 Drakk Kill):</strong> High CPM with low DPS screams <strong>Rage starvation, wrong stance/off-target downtime, or hitting from the front (Parry/Dodge!)</strong>. Stand behind Drakkisath and The Beast, prioritize <strong>Bloodthirst</strong> + <strong>Whirlwind</strong> on cooldown, and only dump excess Rage on Heroic Strike/Cleave (never try Classic HS-queuing—it’s removed in Forever!).</li>
+<li><strong>Pop Recklessness separately from Defensive CDs:</strong> In WoW Forever 1.60.1, <strong>Recklessness, Retaliation, and Shield Wall no longer share a cooldown</strong>—burn <strong>Recklessness</strong> on The Beast or Drakkisath’s Execute phase to erase that -34.2% shortfall!</li>
+<li><strong>Use Pummel more than 4 times &amp; stop eating double Conflag:</strong> With baseline <strong>Tactical Mastery</strong> (keep 10 Rage on stance swap), you can Pummel Blackrock casters without bricking your rotation—and back off if Conflagration targets your melee cluster.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 10 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+    <section class="page last-page">
+      <div class="page-inner">
+        <div class="player-header">
+          <div class="player-header-left">
+            <div class="player-eyebrow">
+              <span>UBRS 10-MAN · DEC 21, 2026 · PLAYER AUDIT #10</span>
+              <span class="role-badge badge-ranged">RANGED</span>
+            </div>
+            <div class="player-name">Los Pants</div>
+            <div class="player-meta">Shadow Priest (14/3/34) &nbsp;·&nbsp; ilvl 58 &nbsp;·&nbsp; Audited by Zazzik Wizenblatt</div>
+          </div>
+          <div class="overall-grade-box g-d">
+            <span class="og-label">Overall Grade</span>
+            <span class="og-val">D</span>
+          </div>
+        </div>
+
+        <div class="grade-strip">
+          <div class="cat-card">
+              <div class="cat-name">Output vs. Median</div>
+              <div class="cat-pill g-f">F</div>
+              <div class="cat-note">-37.3% vs 222.69 (last DPS)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Uptime &amp; Execution</div>
+              <div class="cat-pill g-d">D-</div>
+              <div class="cat-note">41.28% act (raid-low!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Survivability</div>
+              <div class="cat-pill g-d">D</div>
+              <div class="cat-note">3 deaths (2 on trash!)</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Utility</div>
+              <div class="cat-pill g-d">D-</div>
+              <div class="cat-note">1 Silence · 0 dispels · VE</div>
+            </div>
+<div class="cat-card">
+              <div class="cat-name">Loot Goblin</div>
+              <div class="cat-pill g-d">D-</div>
+              <div class="cat-note">ilvl 58; unpaid intern ROI</div>
+            </div>
+        </div>
+
+        <div class="opener-box">
+          <div class="opener-tag">Zazzik Wizenblatt’s Opening Roast</div><br>
+          “Someone check if Los Pants actually zoned into Upper Blackrock Spire! <strong>41.28% active time</strong>—dead last in the raid—and <strong>139.6 DPS (-37.3% below the Shadow Priest median)</strong>, with <strong>THREE deaths</strong> including two avoidable trash splats at 9:24 and 35:57! Your Vampiric Embrace healed the party for 33.4k (85.7 HPS on the Drakk kill), which is the only reason Zazzik isn’t sending you a bill for oxygen!”
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-navy"></span>Whole-Run Numbers &amp; WCL Forever 50th% Benchmark</h2>
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Run Output</th>
+                <th>WCL Forever 50th%</th>
+                <th>Delta % (ilvl)</th>
+                <th>Uptime / OH / Deaths</th>
+                <th>Utility (Kicks / Dispels)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><span class="m-big">456.0k Dmg</span><span class="m-sub">139.6 DPS (8.95% raid)</span></td>
+<td><span class="m-big">222.69 DPS</span><span class="m-sub">Shadow Priest (n=10,783)</span></td>
+<td><span class="m-big"><span class='delta-neg'>-37.3%</span></span><span class="m-sub">ilvl 58 · +33.4k VE heal</span></td>
+<td><span class="m-big">41.28% · 3D</span><span class="m-sub">12.6 CPM · 2 trash + 1 wipe</span></td>
+<td><span class="m-big">1 Int · 0 Disp</span><span class="m-sub">0 Dispel Magic/Disease</span></td></tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-amber"></span>Per-Boss Numbers — All 6 UBRS Boss Pulls + Whole-Run Median Check</h2>
+          <table class="boss-table">
+            <thead><tr><th class="lbl">Per-Boss Numbers</th><th>Emberseer<span class="bt-sub">0:25 kill</span></th><th>Solakar<span class="bt-sub">0:16 kill</span></th><th>Rend & Gyth<span class="bt-sub">0:48 kill</span></th><th>The Beast<span class="bt-sub">1:00 kill</span></th><th class="wipe">Drakkisath<span class="bt-sub">2:03 WIPE</span></th><th>Drakkisath<span class="bt-sub">2:14 kill</span></th><th class="total">Whole Run<span class="bt-sub">vs WCL 50th%</span></th></tr></thead>
+            <tbody><tr><td class="lbl">DPS</td><td>336.3</td><td class="best">419.7</td><td>301.9</td><td>279.4</td><td class="wipe worst">226.2</td><td>279.7</td><td class="total">139.6 <span class='sub'>(-37.3%)</span></td></tr><tr><td class="lbl">VE HPS</td><td>2.9</td><td>11.7</td><td>67.8</td><td>29.9</td><td class="wipe">25.7</td><td class="best">85.7</td><td class="total">10.2 HPS <span class='sub'>(57.9% OH)</span></td></tr></tbody>
+          </table>
+          <div class="boss-note">Solid 419.7 DPS on Solakar and clutch 85.7 VE HPS on the Drakkisath kill, but raid-low 41.28% active time and 2 trash deaths crushed overall output.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-emerald"></span>What They Did Well (Without Bankrupting Us)</h2>
+          <ul class="well-list">
+            <li><strong>Meaningful Vampiric Embrace party healing on bosses:</strong> Contributed <strong>33.4k VE healing</strong> across the run—including <strong>67.8 HPS on Rend</strong> and <strong>85.7 HPS on the Drakkisath kill</strong> (Forever VE heals party for 10% Shadow dmg + 100% self).</li>
+<li><strong>Stayed alive on all 5 boss kills:</strong> Zero boss-kill deaths; all three deaths were two trash pulls and the 15% Drakk wipe.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="sec-title"><span class="sec-bar bar-red"></span>Biggest Fixes — Zazzik’s Roast (WoW Forever 1.60.1)</h2>
+          <ol class="fix-list">
+            <li><strong>Fix the raid-low 41.28% active time &amp; 12.6 CPM (F Output):</strong> You were idle nearly 60% of the clear! Start casting as soon as Nvek establishes threat, stack <strong>Shadow Weaving</strong> (3% Shadow dmg/stack for you in Forever), keep <strong>Shadow Word: Pain</strong> + <strong>Devouring Plague</strong> (universal to all Priests in Forever) rolling, and channel <strong>Improved Mind Flay</strong> (+18/25% tick dmg).</li>
+<li><strong>Stop dying on trash (9:24 Melee, 35:57 Fire Blast x2):</strong> Two trash deaths cost you massive uptime and repair copper. Watch threat with <strong>Fade</strong>, pre-shield yourself, and watch <strong>Shadow Word: Death</strong> backlash (30% max HP if the target survives!).</li>
+<li><strong>Press Dispel Magic &amp; Silence more than once all night:</strong> You logged <strong>0 dispels</strong> and <strong>1 interrupt</strong> across 61 pulls. <strong>Fear Ward</strong> doesn’t even break Shadowform in WoW Forever, and dropping a quick Silence or Dispel Magic saves the healers tons of mana.</li>
+          </ol>
+        </div>
+
+        <footer class="page-footer">
+          <span>Zazzik Wizenblatt Audit · Verdant UBRS 12/21 (WCL htjkBm6fKW2JFVZ7) · WoW Forever 1.60.1 · No Dungeon/UBRS Potion Penalties</span>
+          <span>Page 11 of 11</span>
+        </footer>
+      </div>
+    </section>
+    
+
+</body>
+</html>
