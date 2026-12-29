@@ -12,8 +12,8 @@ This repository keeps **Zazzik Wizenblatt's** personality, standing grading rule
 | [`RULES.md`](RULES.md) | Standing audit & grading rules (Tank Index, 90/10 raid consumables, no dungeon/UBRS potion penalties, spec-swap fairness, no Loot Goblin, etc.) |
 | [`ROSTER.md`](ROSTER.md) | Standing in-game character dossier for recurring roasts |
 | [`skill/SKILL.md`](skill/SKILL.md) | The Zazzik Wizenblatt Report skill (workflow used to build each report) |
-| [`reports/`](reports/) | The 7 updated v2 roast PDFs, organized by run date |
-| [`scripts/`](scripts/) | The shared v2 engine, the 7 v2 generators, and the 2 shared helper modules they import |
+| [`reports/`](reports/) | The 9 updated v2 roast PDFs, organized by run date |
+| [`scripts/`](scripts/) | The shared v2 engine, the 9 v2 generators, and the 2 shared helper modules they import |
 
 ## Roast archive — Report v2 (updated Zazzik standard)
 
@@ -28,6 +28,8 @@ All reports are WoW Forever (`1.60.1`) audits built from public Warcraft Logs Fo
 | 2026-12-21 | Upper Blackrock Spire | [`htjkBm6fKW2JFVZ7`](https://www.warcraftlogs.com/reports/htjkBm6fKW2JFVZ7) | [reports/2026-12-21/ubrs-2026-12-21-zazzik-roast-v2.pdf](reports/2026-12-21/ubrs-2026-12-21-zazzik-roast-v2.pdf) (12 pages) | [scripts/generate_ubrs_2026_12_21_zazzik_roast_v2.py](scripts/generate_ubrs_2026_12_21_zazzik_roast_v2.py) |
 | 2026-12-21 | Stratholme (Undead side, 5-man) | [`nMdWzBgwJcm7YTvR`](https://www.warcraftlogs.com/reports/nMdWzBgwJcm7YTvR) | [reports/2026-12-21/stratholme-2026-12-21-zazzik-roast-v2.pdf](reports/2026-12-21/stratholme-2026-12-21-zazzik-roast-v2.pdf) (7 pages) | [scripts/generate_strat_2026_12_21_zazzik_roast_v2.py](scripts/generate_strat_2026_12_21_zazzik_roast_v2.py) |
 | 2026-12-22 | The Barrow Deeps (10-man) | [`vwdmXjQR84Z9nrTp`](https://www.warcraftlogs.com/reports/vwdmXjQR84Z9nrTp) | [reports/2026-12-22/barrow-deeps-2026-12-22-zazzik-roast-v2.pdf](reports/2026-12-22/barrow-deeps-2026-12-22-zazzik-roast-v2.pdf) (13 pages) | [scripts/generate_barrow_deeps_2026_12_22_zazzik_roast_v2.py](scripts/generate_barrow_deeps_2026_12_22_zazzik_roast_v2.py) |
+| 2026-12-28 | Upper Blackrock Spire (10-man) | [`gz2drmtBJpGCLxh4`](https://forever.warcraftlogs.com/reports/gz2drmtBJpGCLxh4) (fights 1–3) | [reports/2026-12-28/ubrs-2026-12-28-zazzik-roast-v2.pdf](reports/2026-12-28/ubrs-2026-12-28-zazzik-roast-v2.pdf) (13 pages) | [scripts/generate_ubrs_2026_12_28_zazzik_roast_v2.py](scripts/generate_ubrs_2026_12_28_zazzik_roast_v2.py) |
+| 2026-12-28 | Stratholme (Live side, 5-man) | [`gz2drmtBJpGCLxh4`](https://forever.warcraftlogs.com/reports/gz2drmtBJpGCLxh4) (fights 4 and 6) | [reports/2026-12-28/stratholme-2026-12-28-zazzik-roast-v2.pdf](reports/2026-12-28/stratholme-2026-12-28-zazzik-roast-v2.pdf) (8 pages) | [scripts/generate_strat_2026_12_28_zazzik_roast_v2.py](scripts/generate_strat_2026_12_28_zazzik_roast_v2.py) |
 
 ### Scripts
 
