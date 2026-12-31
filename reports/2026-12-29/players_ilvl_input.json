@@ -1,0 +1,502 @@
+[
+ {
+  "player": "Aludra Vashai",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 127.4
+ },
+ {
+  "player": "Nvek Josben",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 62,
+  "amount": 171.5
+ },
+ {
+  "player": "Lumbro Jack",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Druid",
+  "spec": "Feral",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 423.3
+ },
+ {
+  "player": "Swipey Noswipe",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Druid",
+  "spec": "Balance",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 452.5
+ },
+ {
+  "player": "Sirena Celese",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Paladin",
+  "spec": "Retribution",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 417.3
+ },
+ {
+  "player": "Gördan Cole",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Rogue",
+  "spec": "Subtlety",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 660.9
+ },
+ {
+  "player": "Sorry Apslar",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 59,
+  "amount": 492.1
+ },
+ {
+  "player": "Exige Grimshadow",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Warlock",
+  "spec": "Affliction",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 443.8
+ },
+ {
+  "player": "Sylvie Stormrider",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Druid",
+  "spec": "Restoration",
+  "role": "Healer",
+  "ilvl": 61,
+  "amount": 576.0
+ },
+ {
+  "player": "Los Pants",
+  "fight": 8,
+  "boss_id": 3491,
+  "class": "Priest",
+  "spec": "Holy",
+  "role": "Healer",
+  "ilvl": 59,
+  "amount": 429.2
+ },
+ {
+  "player": "Aludra Vashai",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 201.0
+ },
+ {
+  "player": "Nvek Josben",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 62,
+  "amount": 191.9
+ },
+ {
+  "player": "Lumbro Jack",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Druid",
+  "spec": "Feral",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 538.7
+ },
+ {
+  "player": "Swipey Noswipe",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Druid",
+  "spec": "Balance",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 435.0
+ },
+ {
+  "player": "Kaze Moonstalker",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Hunter",
+  "spec": "Beast Mastery",
+  "role": "DPS",
+  "ilvl": 63,
+  "amount": 681.9
+ },
+ {
+  "player": "Gördan Cole",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Rogue",
+  "spec": "Subtlety",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 742.9
+ },
+ {
+  "player": "Sorry Apslar",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 59,
+  "amount": 520.3
+ },
+ {
+  "player": "Exige Grimshadow",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Warlock",
+  "spec": "Affliction",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 457.8
+ },
+ {
+  "player": "Sylvie Stormrider",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Druid",
+  "spec": "Restoration",
+  "role": "Healer",
+  "ilvl": 61,
+  "amount": 513.2
+ },
+ {
+  "player": "Los Pants",
+  "fight": 20,
+  "boss_id": 3484,
+  "class": "Priest",
+  "spec": "Holy",
+  "role": "Healer",
+  "ilvl": 59,
+  "amount": 435.7
+ },
+ {
+  "player": "Aludra Vashai",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 235.4
+ },
+ {
+  "player": "Lumbro Jack",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Druid",
+  "spec": "Feral",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 389.3
+ },
+ {
+  "player": "Swipey Noswipe",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Druid",
+  "spec": "Balance",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 407.1
+ },
+ {
+  "player": "Kaze Moonstalker",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Hunter",
+  "spec": "Beast Mastery",
+  "role": "DPS",
+  "ilvl": 63,
+  "amount": 565.4
+ },
+ {
+  "player": "Daemon Grimveil",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Mage",
+  "spec": "Arcane",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 432.8
+ },
+ {
+  "player": "Gördan Cole",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 487.3
+ },
+ {
+  "player": "Sorry Apslar",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 59,
+  "amount": 503.6
+ },
+ {
+  "player": "Nvek Josben",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Warrior",
+  "spec": "Fury",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 347.0
+ },
+ {
+  "player": "Sylvie Stormrider",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Druid",
+  "spec": "Restoration",
+  "role": "Healer",
+  "ilvl": 61,
+  "amount": 423.9
+ },
+ {
+  "player": "Los Pants",
+  "fight": 32,
+  "boss_id": 3486,
+  "class": "Priest",
+  "spec": "Holy",
+  "role": "Healer",
+  "ilvl": 59,
+  "amount": 375.3
+ },
+ {
+  "player": "Aludra Vashai",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 232.2
+ },
+ {
+  "player": "Lumbro Jack",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Druid",
+  "spec": "Feral",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 342.2
+ },
+ {
+  "player": "Swipey Noswipe",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Druid",
+  "spec": "Balance",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 406.4
+ },
+ {
+  "player": "Kaze Moonstalker",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Hunter",
+  "spec": "Beast Mastery",
+  "role": "DPS",
+  "ilvl": 63,
+  "amount": 494.3
+ },
+ {
+  "player": "Daemon Grimveil",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Mage",
+  "spec": "Frost",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 388.3
+ },
+ {
+  "player": "Gördan Cole",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Rogue",
+  "spec": "Subtlety",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 552.4
+ },
+ {
+  "player": "Sorry Apslar",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 59,
+  "amount": 446.3
+ },
+ {
+  "player": "Nvek Josben",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Warrior",
+  "spec": "Fury",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 251.9
+ },
+ {
+  "player": "Sylvie Stormrider",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Druid",
+  "spec": "Restoration",
+  "role": "Healer",
+  "ilvl": 61,
+  "amount": 509.0
+ },
+ {
+  "player": "Pill Papa",
+  "fight": 40,
+  "boss_id": 3489,
+  "class": "Priest",
+  "spec": "Holy",
+  "role": "Healer",
+  "ilvl": 62,
+  "amount": 596.1
+ },
+ {
+  "player": "Lumbro Jack",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Druid",
+  "spec": "Guardian",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 449.6
+ },
+ {
+  "player": "Aludra Vashai",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Warrior",
+  "spec": "Protection",
+  "role": "Tank",
+  "ilvl": 61,
+  "amount": 224.6
+ },
+ {
+  "player": "Swipey Noswipe",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Druid",
+  "spec": "Balance",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 543.5
+ },
+ {
+  "player": "Kaze Moonstalker",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Hunter",
+  "spec": "Beast Mastery",
+  "role": "DPS",
+  "ilvl": 63,
+  "amount": 703.9
+ },
+ {
+  "player": "Daemon Grimveil",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Mage",
+  "spec": "Arcane",
+  "role": "DPS",
+  "ilvl": 60,
+  "amount": 526.5
+ },
+ {
+  "player": "Gördan Cole",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Rogue",
+  "spec": "Subtlety",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 965.1
+ },
+ {
+  "player": "Sorry Apslar",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Rogue",
+  "spec": "Combat",
+  "role": "DPS",
+  "ilvl": 59,
+  "amount": 771.1
+ },
+ {
+  "player": "Nvek Josben",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Warrior",
+  "spec": "Fury",
+  "role": "DPS",
+  "ilvl": 61,
+  "amount": 434.3
+ },
+ {
+  "player": "Sylvie Stormrider",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Druid",
+  "spec": "Restoration",
+  "role": "Healer",
+  "ilvl": 61,
+  "amount": 830.7
+ },
+ {
+  "player": "Pill Papa",
+  "fight": 53,
+  "boss_id": 3483,
+  "class": "Priest",
+  "spec": "Holy",
+  "role": "Healer",
+  "ilvl": 62,
+  "amount": 837.5
+ }
+]
